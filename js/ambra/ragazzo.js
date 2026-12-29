@@ -1,6 +1,7 @@
 // ===== RAGAZZO: il corpo low-poly da cui nascono tutti i lottatori. Volto, stoffe, busto, braccia, gambe =====
 // PZ.creaRagazzo(scena) restituisce le parti, gli snodi e posa(...), che piega gomiti e ginocchia da sola (cinematica inversa).
-PZ.creaRagazzo = function (scena) {
+// E' un lavoro a tappe: a ogni yield chi lo chiama puo' lasciar passare un fotogramma.
+PZ.creaRagazzo = function* (scena) {
   const C = PZ.CONFIG.colori;
   const giallo = new THREE.MeshPhongMaterial({ color: C.giallo, emissive: 0x161b00, specular: 0x000000, flatShading: true });
   const oro = new THREE.MeshPhongMaterial({ color: 0xd9a81e, emissive: 0x2a1c00, specular: 0x8a7030, shininess: 40, flatShading: true });
@@ -164,20 +165,23 @@ PZ.creaRagazzo = function (scena) {
   })();
   const volto = new THREE.MeshPhongMaterial({ map: VOLTO.tex, specular: 0x000000, shininess: 0, flatShading: true });
 
+  yield;
   // ---------- Stoffe (stesso stile del volto: texture dipinte a pixel, pieghe e cuciture) ----------
   const S = PZ.sartoria;
   const F = [0x06070b, 0x0c0e15, 0x13161f, 0x1d212d];            // felpa nera (appena bluastra)
   const PA = [0x0c0f17, 0x131825, 0x1b2132, 0x262d41];           // pantaloni larghi blu notte
   // (fase 143) la felpa GREENLIGHT (src/felpa.js): le stesse stoffe tinte di giallo, dipinte solo se la indossa
   const FG = [0x7d5c02, 0xb8920a, 0xd6b012, 0xecca2a], ricette = new Map();
-  function stoffaFelpa(o, colore) { const m = S.materiale(o, colore); ricette.set(m.map, { o: o, nera: m.map, gialla: null }); return m; }
+  function stoffaFelpa(o, colore) { const m = S.comune(o, colore); ricette.set(m.map, { o: o, nera: m.map, gialla: null }); return m; }
   const felpaBusto = stoffaFelpa({ colori: F, pieghe: 16, piegheIn: [0.05, 0.75], pendenza: 0.6, coste: 3,
     cuciture: [0.25, 0.75], seme: 11 }, 0x11141c);
   const felpaManica = stoffaFelpa({ colori: F, pieghe: 14, pendenza: 0.9, seme: 12 }, 0x11141c);
+  yield;
   const felpaPolsino = stoffaFelpa({ colori: F, pieghe: 12, piegheIn: [0.2, 0.6], pendenza: 0.7, coste: 4, seme: 13 }, 0x11141c);
   const felpaTasca = stoffaFelpa({ colori: F, pieghe: 5, seme: 14, dipingi: function (m, C, L) {
     for (let j = 0; j < L; j++) { m(0, j, C[0]); m(L - 1, j, C[0]); }               // bordi cuciti della tasca
   } }, 0x11141c);
+  yield;
   // cappuccio: dentro (davanti, attorno al viso) è quasi nero; fuori pieghe e la cucitura centrale
   const felpaCappuccio = stoffaFelpa({ colori: F, pieghe: 12, pendenza: 0.8, seme: 15,
     dipingi: function (m, C, L) {
@@ -187,15 +191,18 @@ PZ.creaRagazzo = function (scena) {
         if (k > 0) m(i, j, C[1][0] > 90 ? [30, 21, 3] : [3, 3, 5], Math.min(1, k * 1.4));
       }
     } }, 0x11141c);
+  yield;
   const felpaBordo = stoffaFelpa({ colori: F, pieghe: 6, pendenza: 0.2, seme: 16 }, 0x11141c);
-  const pantCoscia = S.materiale({ colori: PA, pieghe: 13, piegheIn: [0, 0.4], pendenza: 0.9, cuciture: [0.25, 0.75], seme: 21 }, 0x1a2030);
-  const pantGamba = S.materiale({ colori: PA, pieghe: 18, piegheIn: [0, 0.35], pendenza: 0.5, cuciture: [0.25, 0.75], seme: 22,
+  const pantCoscia = S.comune({ colori: PA, pieghe: 13, piegheIn: [0, 0.4], pendenza: 0.9, cuciture: [0.25, 0.75], seme: 21 }, 0x1a2030);
+  const pantGamba = S.comune({ colori: PA, pieghe: 18, piegheIn: [0, 0.35], pendenza: 0.5, cuciture: [0.25, 0.75], seme: 22,
     dipingi: function (m, C, L, rnd) {                                    // pieghe dietro al ginocchio
       for (let f = 0; f < 4; f++) { const j = 2 + f * 2; for (let i = 12; i < 21; i++) if (rnd() < 0.8) m(i + f % 2, j, C[0], 0.8); }
     } }, 0x1a2030);
-  const pantBacino = S.materiale({ colori: PA, pieghe: 8, seme: 23, cuciture: [0.5] }, 0x1a2030);
+  yield;
+  const pantBacino = S.comune({ colori: PA, pieghe: 8, seme: 23, cuciture: [0.5] }, 0x1a2030);
+  yield;
   // scarpe: tomaia grigio scuro, lacci chiari sopra (il centro della texture), punta e tallone rinforzati
-  const scarpe = S.materiale({ colori: [0x101216, 0x181b20, 0x22262d, 0x30353e], pieghe: 3, seme: 31,
+  const scarpe = S.comune({ colori: [0x101216, 0x181b20, 0x22262d, 0x30353e], pieghe: 3, seme: 31,
     dipingi: function (m, C, L) {
       for (let j = 0; j < L; j++) {
         const v = 1 - (j + 0.5) / L;
@@ -208,7 +215,8 @@ PZ.creaRagazzo = function (scena) {
       }
     } }, 0x1e2127);
   // mani: la stessa pelle del volto (un po' più chiara, fuori dall'ombra del cappuccio), nocche più scure
-  const pelle = S.materiale({ materia: 'pelle', colori: [0x5c5862, 0x76717c, 0x837e89, 0x908b96], pieghe: 0, seme: 41,
+  yield;
+  const pelle = S.comune({ materia: 'pelle', colori: [0x5c5862, 0x76717c, 0x837e89, 0x908b96], pieghe: 0, seme: 41,
     dipingi: function (m, C, L, rnd) {
       for (let j = 0; j < L; j++) for (let i = 0; i < L; i++) if (rnd() < 0.08) m(i, j, C[0], 0.4);
     } }, 0x8c8792);
@@ -254,6 +262,7 @@ PZ.creaRagazzo = function (scena) {
   }
   const parti = {};   // ogni pezzo del corpo, con un nome (serve alla dissoluzione nel fumo)
 
+  yield;
   // ---------- Corpo ----------
   // Ogni pezzo è una forma "a sezioni" (vedi sartoria.js) disegnata nelle coordinate della sua articolazione.
   const L = S.loft;
@@ -358,6 +367,7 @@ PZ.creaRagazzo = function (scena) {
 
   function segno(v) { return v < 0 ? -1 : 1; }
 
+  yield;
   // ---------- Braccia e gambe ----------
   function arto(genitore, x, y, z, l1, l2) {
     const sup = gruppo(genitore, x, y, z);
@@ -426,6 +436,7 @@ PZ.creaRagazzo = function (scena) {
   dita.position.set(0, -0.098, 0.012);
   braccia.dx.fine.add(dita);
 
+  yield;
   // ---------- Dissoluzione nel fumo ----------
   // Ogni parte ha un valore da 0 (intera) a 1 (sparita). La superficie è divisa in cubetti di 3,5 cm che
   // scompaiono in ordine casuale; dove il materiale si sta consumando il bordo diventa giallo acceso.
@@ -468,8 +479,9 @@ PZ.creaRagazzo = function (scena) {
   }
 
   // ---------- (fase 143) Felpa nera o felpa GREENLIGHT ----------
-  const scritte = [PZ.felpa.scritta(parti.busto.geometry, 1, 0.163, 0.29, 0.056), PZ.felpa.scritta(parti.busto.geometry, -1, 0.31, 0.32, 0.068)];
-  scritte.forEach(function (m) { m.visible = false; busto.add(m); });
+  // le due scritte seguono la curva della stoffa punto per punto (un raggio per ognuno): si fanno solo per chi indossa la gialla
+  let scritte = [];
+  function creaScritte() { scritte = [PZ.felpa.scritta(parti.busto.geometry, 1, 0.163, 0.29, 0.056), PZ.felpa.scritta(parti.busto.geometry, -1, 0.31, 0.32, 0.068)]; scritte.forEach(function (m) { busto.add(m); }); }
   const stoffe = [];
   Object.keys(parti).forEach(function (n) { const m = parti[n].material, r = m && ricette.get(m.map); if (r) stoffe.push([m, r]); });
   const cordini = [parti.cordinoSx.material, parti.cordinoDx.material], C_CORDINO = cordini[0].color.clone(), E_CORDINO = cordini[0].emissive.clone();
@@ -477,9 +489,9 @@ PZ.creaRagazzo = function (scena) {
   function vesti(gialla) {
     stoffe.forEach(function (x) { const r = x[1]; if (gialla && !r.gialla) r.gialla = S.tessuto(Object.assign({}, r.o, { colori: FG })); x[0].map = gialla ? r.gialla : r.nera; x[0].color.setScalar(gialla ? tintaFelpa : 1); });
     cordini.forEach(function (m) { if (gialla) { m.color.setHex(0xf2ead8); m.emissive.setHex(0x14120e); } else { m.color.copy(C_CORDINO); m.emissive.copy(E_CORDINO); } });   // cordini chiari sul giallo
+    if (gialla && !scritte.length) creaScritte();
     scritte.forEach(function (m) { m.visible = gialla; });
   }
-  PZ.felpa.segui(vesti);
 
   // ---------- Cinematica inversa a due segmenti ----------
   const M = new THREE.Matrix4();
@@ -666,7 +678,7 @@ PZ.creaRagazzo = function (scena) {
 
   return {
     conferma: conferma, luceFelpa: function (k) { tintaFelpa = k; vesti(PZ.felpa.addosso()); },
-    gruppo: radice, posa: posa, parti: parti, dissolvi: dissolvi, bocca: bocca, dita: dita, testa: testa,
+    gruppo: radice, vesti: vesti, posa: posa, parti: parti, dissolvi: dissolvi, bocca: bocca, dita: dita, testa: testa,
     mano: function (n) { return braccia[n].fine; },
     misure: { anca: [0.1, -0.05], coscia: 0.44, gamba: 0.42, caviglia: 0.077, spalla: [0.185, 0.5], braccio: 0.29, avambraccio: 0.27 }
   };

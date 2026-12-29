@@ -51,7 +51,7 @@
   const TORNEI = { luce: { nome: 'Torneo Luce', boss: 'etapo', arena: 6, mem: 'torneo', camp: 'campioni', premio: 'Hai sbloccato Etapo e il Cielo etapico!', sfida: 'Ha creato tutto questo. Si lascia battere solo per umiltà.' }, ombre: { nome: 'Torneo Ombre', boss: 'mubarak', arena: 7, mem: 'torneo-ombre', camp: 'campioni-ombre', premio: 'Hai sbloccato Mubarak e Alessandria in ombra!', sfida: 'Ti stava aspettando al buio. Prepara un cendino.' } }, BOSSI = ['etapo', 'mubarak'];
   const sbloccato = function (b) { return !!SB.tuttoAperto || !!memoria.leggi(b); }, chiuso = function (id) { return BOSSI.indexOf(id) >= 0 && !sbloccato(id); }, liberi = function () { return IDS.filter(function (id) { return !chiuso(id); }); }, delBoss = function (id) { return id === 'mubarak' ? TORNEI.ombre : TORNEI.luce; };
   const LUCCHETTO = '<svg class="lucchetto" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 10.5h15v11h-15z" fill="currentColor"/><path d="M12 14.2v3.6" stroke="#140e20" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  let inVetrina = false, scaldati = [];
+  let inVetrina = false;
   const mini = function (k) { return SB.mini ? SB.mini[k] : SB.ritratti[k].replace('ritratti/', 'ritratti/mini/'); };
   // ---------- scorte: le immagini della prossima schermata si scaricano prima, una alla volta, per non togliere rete a chi serve adesso ----------
   const scorta = {}; let fila = Promise.resolve();
@@ -85,7 +85,19 @@
     if (inVetrina) mettiVetrina(recita);
   }
   // la tela del gioco si sposta sulla pedana del menu e poi torna nell'arena
-  function mettiVetrina(recita) { const id = scelta[turno]; SB.vista.vesti(0, id, abito[turno]); SB.vista.vetrina.metti(id, COLORE[id], shotVisto, recita); const L9 = IDS, n = L9.indexOf(id); scaldati = [L9[(n + 1) % L9.length], L9[(n + L9.length - 1) % L9.length]]; }
+  function mettiVetrina(recita) {
+    const id = scelta[turno], ab = abito[turno], V9 = SB.vista.vetrina;
+    V9.chiama(id, ab, function () { SB.vista.vesti(0, id, ab); V9.metti(id, COLORE[id], shotVisto, recita); });
+    V9.allestisci(inFila(id));
+  }
+  const SENZA_TELA = ['menu', 'come', 'tornei', 'difficolta', 'online'];      // schermate dove la tela non si vede: li' si preparano i lottatori della vetrina
+  // in che ordine preparare i lottatori: chi e' scelto e l'altro suo abito, i vicini di lista, gli altri; per ultimi quelli ancora bloccati
+  function inFila(id) {
+    const n = IDS.indexOf(id), giro = IDS.map(function (x, i) { return IDS[(n + (i % 2 ? (i + 1) / 2 : -i / 2) + IDS.length) % IDS.length]; }), L9 = [];
+    giro.filter(function (x) { return !chiuso(x); }).concat(giro.filter(chiuso)).forEach(function (x) { L9.push([x, indosso(x)]); });
+    if (COSTUMI[id] && comprato(id)) L9.splice(1, 0, [id, indosso(id) ? '' : COSTUMI[id].k]);
+    return L9;
+  }
   function vetrina(si) {
     if (si === inVetrina) return; if (si) { anticipo++; SB.suoni.richiudi(); } inVetrina = si; const t = $('#tela');
     if (si) { $('#palco').prepend(t); SB.vista.vetrina.entra(); misura(); mettiVetrina(true); } else { $('#scena').prepend(t); SB.vista.vetrina.esci(); }
@@ -446,7 +458,7 @@
   let didaT = '', didaA = '', inFilm = false, filmN = 0, filmT = 0;
   function ciclo(ora) {
     requestAnimationFrame(ciclo); const vero = Math.min(0.1, (ora - ultimo) / 1000 || 0.016); ultimo = ora;
-    if (inVetrina) { SB.vista.vetrina.disegna(vero, !calmo); if (scaldati.length && SB.vista.vetrina.F.t > 0.5 && !SB.vista.vetrina.F.fine) SB.vista.vetrina.scalda(scaldati.shift()); return; }
+    if (inVetrina) { SB.vista.vetrina.disegna(vero, !calmo); return; } if (SENZA_TELA.indexOf(stato) >= 0) { SB.vista.vetrina.avanti(6); return; }
     if (stato === 'replay' && RE) { cicloReplay(vero); return; }
     if (stato !== 'lotta' || !P || ferma) return;
     // se il telefono fatica si abbassa la risoluzione
@@ -613,7 +625,7 @@
   function via() {
     pulsanti(); sfida(); requestAnimationFrame(balla); setTimeout(function () { SB.suoni.avvia(); }, 400);
     try { SB.vista.avvia($('#tela')); } catch (e) { $('#errore').hidden = false; $('#errore').textContent = 'Questo browser non riesce a disegnare il 3D. Prova con Safari o Chrome aggiornati.'; return; }
-    dpr = Math.min(2, window.devicePixelRatio || 1); mostra('menu'); requestAnimationFrame(ciclo);
+    dpr = Math.min(2, window.devicePixelRatio || 1); SB.vista.vetrina.allestisci(inFila(scelta[0])); mostra('menu'); requestAnimationFrame(ciclo);
     const presto = toccoPresto.basta(); if (presto) $('#' + presto).click();
     setTimeout(function () { scorte(Object.keys(SB.mini).map(function (k) { return SB.mini[k]; })); }, 500);
   }

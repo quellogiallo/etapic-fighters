@@ -157,11 +157,18 @@ PZ.sartoria = (function () {
     return t;
   }
   function materiale(o, colore) {
-    const m = new THREE.MeshPhongMaterial({ map: tessuto(o), specular: 0x000000, shininess: 0, flatShading: true });
+    return conTela(tessuto(o), o, colore);
+  }
+  // le stoffe che tutti i corpi hanno uguali: si dipingono una volta e la tela e' la stessa per tutti. Le riconosce dal seme e
+  // dalle tinte, quindi va bene solo per ricette fisse, con un seme ciascuna
+  const comuni = {};
+  function comune(o, colore) { const k = o.seme + '/' + o.colori.join(); return conTela(comuni[k] || (comuni[k] = tessuto(o)), o, colore); }
+  function conTela(tela, o, colore) {
+    const m = new THREE.MeshPhongMaterial({ map: tela, specular: 0x000000, shininess: 0, flatShading: true });
     m.userData.colore = colore;
     return o.grezzo ? m : PZ.materia(m, o.materia || 'stoffa');
   }
-  return { loft: loft, anello: anello, tessuto: tessuto, materiale: materiale, caso: caso };
+  return { loft: loft, anello: anello, tessuto: tessuto, materiale: materiale, comune: comune, caso: caso };
 })();
 
 // (fase 143) LA FELPA GREENLIGHT: nell'armadio della cameretta c'è la felpa gialla che lui le aveva regalato, e la può
@@ -171,11 +178,11 @@ PZ.sartoria = (function () {
 //  - in Arcade vale l'ultima scelta fatta davanti all'armadio.
 // Sul telefono: "ambra.felpa" = { s: storia in corso, a: Arcade }. Non cambia niente nel gioco: è solo un vestito.
 PZ.felpa = (function () {
-  const K = 'ambra.felpa', modelli = [];
+  const K = 'ambra.felpa';
   let ora = false, mem = { s: 0, a: 0 };
   try { const d = JSON.parse(localStorage.getItem(K) || 'null'); if (d) mem = { s: d.s ? 1 : 0, a: d.a ? 1 : 0 }; } catch (e) {}
   function tieni() { try { localStorage.setItem(K, JSON.stringify(mem)); } catch (e) {} }
-  function metti(v) { ora = !!v; modelli.forEach(function (f) { f(ora); }); }
+  function metti(v) { ora = !!v; }
 
   // la scritta GREENLIGHT appoggiata su una forma (segue la curva della stoffa). lato: 1 davanti, -1 dietro
   let tex = null;
@@ -203,7 +210,6 @@ PZ.felpa = (function () {
   }
   return {
     scritta: scritta,
-    segui: function (f) { modelli.push(f); f(ora); },                      // ogni modello del ragazzo si iscrive qui
     addosso: function () { return ora; },
     indossa: function (v) { metti(v); mem.a = v ? 1 : 0; tieni(); },       // la scelta davanti all'armadio
     daCapo: function () { metti(false); },                                 // si scrive solo quando la corsa nuova comincia davvero

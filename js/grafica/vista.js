@@ -3,7 +3,7 @@
 // Le sezioni, in ordine (si trovano cercando "// ------"):
 //   luci e vita di ogni arena     mettiArena(n), e VITA: passanti, animali, lampade di ogni posto
 //   effetti                       scintille, macchie, aloni, fumo
-//   un lottatore in scena         attore(i, id): il corpo, preso dal magazzino o costruito
+//   un lottatore in scena         attore(i, id): il corpo, preso dal magazzino o costruito un pezzetto alla volta
 //   l'occorrente                  tutto quello che puo' comparire in una partita, creato PRIMA che cominci
 //   Ricky, Von                    la tela, le bombe
 //   Umiliazione Letale            la regia, poi una sezione per ogni umiliazione
@@ -290,41 +290,51 @@ SB.vista = (function () {
   // ---------- un lottatore in scena ----------
   function prendi(tipo, slot) { const k = tipo + slot; if (!magazzino[k]) { magazzino[k] = U[tipo](); } return magazzino[k]; }
   let abiti = [{}, {}];      // il costume indossato da ognuno dei due
+  const cantiere = {};       // i lottatori cominciati e non ancora finiti
+  function nomeCorpo(i, id, gialla, ab) { return 'corpo-' + id + '-' + i + (gialla ? '-gialla' : '') + (ab ? '-' + ab : ''); }
   function attore(i, id, gialla) {
-    const ab = !gialla && abiti[i] && abiti[i][id] || '', k = 'corpo-' + id + '-' + i + (gialla ? '-gialla' : '') + (ab ? '-' + ab : ''); let A = magazzino[k];
-    if (!A) {
-      const c = SB.corpi.corpo(id, gialla, ab); A = magazzino[k] = { c: c, id: id, i: i, ora: SB.pose.guardia[id].slice(), armi: {}, extra: {}, lampo: 0, fase: rn() * 6, specchio: false };
-      const dentro = function (n) { const o = U[n](); o.visible = false; c.perno.add(o); A.armi[n] = o; };
-      if (id === 'genos') { if (ab === 'neon') { [['ombrello', 'lancetta'], ['aperto', 'quadranteG']].forEach(function (q) { const o = U[q[1]](); o.visible = false; c.perno.add(o); A.armi[q[0]] = o; }); } else { dentro('ombrello'); dentro('aperto'); }
+    const ab = !gialla && abiti[i] && abiti[i][id] || '', k = nomeCorpo(i, id, gialla, ab); while (!magazzino[k]) avantiCorpo(k, i, id, gialla, ab);
+    const A = magazzino[k]; if (A.fuori) { A.fuori.forEach(function (o) { S.add(o); }); A.fuori = null; }
+    return A;
+  }
+  // un pezzetto di costruzione: chi ha tempo ne fa uno per fotogramma, chi ha bisogno subito del lottatore li fa tutti di fila
+  function avantiCorpo(k, i, id, gialla, ab) { const q = (cantiere[k] || (cantiere[k] = costruisci(i, id, gialla, ab))).next(); if (q.done) { magazzino[k] = q.value; delete cantiere[k]; } }
+  function* costruisci(i, id, gialla, ab) {
+      const c = yield* SB.corpi.aTappe(id, gialla, ab); yield;
+      const A = { c: c, id: id, i: i, ora: SB.pose.guardia[id].slice(), armi: {}, extra: {}, lampo: 0, fase: rn() * 6, specchio: false, fuori: [] };
+      // quello che finisce in scena (scie, aure, raggi) ci resta solo quando il lottatore serve: a ogni sosta si mette da parte, e lo riporta attore()
+      let primi = S.children.length; const raccogli = function () { S.children.slice(primi).forEach(function (o) { S.remove(o); A.fuori.push(o); }); };
+      const sosta = function* () { raccogli(); yield; primi = S.children.length; }, dentro = function* (n) { const o = U[n](); o.visible = false; c.perno.add(o); A.armi[n] = o; yield* sosta(); };
+      if (id === 'genos') { if (ab === 'neon') { [['ombrello', 'lancetta'], ['aperto', 'quadranteG']].forEach(function (q) { const o = U[q[1]](); o.visible = false; c.perno.add(o); A.armi[q[0]] = o; }); } else { yield* dentro('ombrello'); yield* dentro('aperto'); }
         // la scia della lancetta: un ventaglio di luce che insegue l'ombrello
         A.scia = new THREE.Group(); const sm = new THREE.Mesh(new THREE.RingGeometry(0.1, 1.0, 40, 1, 0, 2.5), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: 2, ...SOMMA, uniforms: { k: { value: 1 } }, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 p;uniform float k;void main(){float a=atan(p.y,p.x);if(a<0.)a+=6.2832;float r=length(p);float c=pow(max(0.,1.-a/2.5),1.7);vec3 q=mix(vec3(1.,.62,.05),vec3(1.,1.,.25),c);gl_FragColor=vec4(q*1.5,k*c*smoothstep(.1,.35,r)*(.45+.9*smoothstep(.55,.98,r)));}' })); A.scia.add(sm); A.scia.visible = false; S.add(A.scia);
         A.quadroL = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: texQV, color: 0xffd21a, transparent: true, depthWrite: false, ...SOMMA })); A.quadroL.visible = false; S.add(A.quadroL); const g = new THREE.Group(); A.catena = g; const am = SB.corpi.M(0xffbe14, 0x5a3c00), tg = new THREE.TorusGeometry(0.0165, 0.0065, 4, 6); for (let j = 0; j < 16; j++) g.add(new THREE.Mesh(tg, am)); g.visible = false; S.add(g); const o = SB.corpi.fondi((function () { const q = new THREE.Group(), a = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.06, 14), am); a.rotation.x = Math.PI / 2; q.add(a); const f = new THREE.Mesh(new THREE.CircleGeometry(0.165, 14), new THREE.MeshBasicMaterial({ color: 0xffff9a })); f.position.z = 0.032; q.add(f); return q; })()); o.visible = false; S.add(o); A.grande = o; }
-      if (id === 'herzeg') { dentro('bandiera'); dentro('lama');
+      if (id === 'herzeg') { yield* dentro('bandiera'); yield* dentro('lama');
         // Patria: il cerchio a terra dentro cui incassa meno
         const zg = new THREE.RingGeometry(0.93, 1, 56), sp = 24; zg.rotateX(-Math.PI / 2); A.zona = new THREE.Group(); A.zona.add(new THREE.Mesh(zg, new THREE.MeshBasicMaterial({ color: 0x2f62ff, transparent: true, depthWrite: false, side: 2, ...SOMMA })));
         for (let j = 0; j < sp; j++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.035, 4), A.zona.stelle || (A.zona.stelle = new THREE.MeshBasicMaterial({ color: 0xffd21a, transparent: true, depthWrite: false, side: 2, ...SOMMA }))); m.rotation.x = -Math.PI / 2; m.position.set(Math.cos(j / sp * 6.2832) * 0.86, 0, Math.sin(j / sp * 6.2832) * 0.86); A.zona.add(m); }
         A.zona.visible = false; S.add(A.zona); A.lucePatria = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ALONE, color: 0x2f55e0, transparent: true, depthWrite: false, ...SOMMA })); A.lucePatria.rotation.x = -Math.PI / 2; A.lucePatria.visible = false; S.add(A.lucePatria); }
-      if (id === 'johan') { dentro('pistola'); dentro('canna'); A.lego = []; for (let j = 0; j < 22; j++) { const m = U.mattone(j); m.visible = false; S.add(m); A.lego.push(m); } A.legoV = null; }
-      if (id === 'patryk') { dentro('bottiglia'); dentro('coltellino'); dentro('bicchierino'); A.cerchi = []; for (let j = 0; j < 9; j++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 36), new THREE.MeshBasicMaterial({ color: 0xffe0a0, transparent: true, depthWrite: false, side: 2, ...SOMMA })); m.visible = false; S.add(m); A.cerchi.push(m); } A.filo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ALONE, color: 0xe8f4ff, transparent: true, depthWrite: false, side: 2, ...SOMMA })); A.filo.visible = false; S.add(A.filo); }
+      if (id === 'johan') { yield* dentro('pistola'); yield* dentro('canna'); A.lego = []; for (let j = 0; j < 22; j++) { const m = U.mattone(j); m.visible = false; S.add(m); A.lego.push(m); if (j % 8 === 7) yield* sosta(); } A.legoV = null; }
+      if (id === 'patryk') { yield* dentro('bottiglia'); yield* dentro('coltellino'); yield* dentro('bicchierino'); A.cerchi = []; for (let j = 0; j < 9; j++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 36), new THREE.MeshBasicMaterial({ color: 0xffe0a0, transparent: true, depthWrite: false, side: 2, ...SOMMA })); m.visible = false; S.add(m); A.cerchi.push(m); } A.filo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ALONE, color: 0xe8f4ff, transparent: true, depthWrite: false, side: 2, ...SOMMA })); A.filo.visible = false; S.add(A.filo); }
       if (id === 'lorenza') { A.filo = []; A.cerchi = []; for (let j = 0; j < 10; j++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 36), new THREE.MeshBasicMaterial({ color: 0xff8a6a, transparent: true, depthWrite: false, side: 2, ...SOMMA })); m.visible = false; S.add(m); A.cerchi.push(m); } }
-      if (id === 'mubarak') { dentro('spadone'); dentro('canna'); dentro('accendino'); }
-      if (id === 'etapo') { ['ascia', 'lama', 'spada', 'bombaM', 'microfono', 'kalash', 'coltellino', 'canna', 'cellulare'].forEach(dentro); luceEtapo(A); [[1.13, 1.5, 1.7, 0xbcd0ff, 0.34], [1.13, 0.8, 1.2, 0xffffff, 0.3], [0.4, 0.34, 1.9, 0xffe9c8, 0.3]].forEach(function (h, j) { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: ALONE, color: h[3], opacity: h[4], transparent: true, depthWrite: false, ...SOMMA })); p.position.set(0, h[0], j < 2 ? 0.28 : 0); p.scale.set(h[1], j < 2 ? h[2] : 0.5, 1); A.armi.ascia.add(p); }); }
-      if (id === 'von') { dentro('telescopio'); dentro('bombaM'); dentro('bibbia');
+      if (id === 'mubarak') { yield* dentro('spadone'); yield* dentro('canna'); yield* dentro('accendino'); }
+      if (id === 'etapo') { for (const n of ['ascia', 'lama', 'spada', 'bombaM', 'microfono', 'kalash', 'coltellino', 'canna', 'cellulare']) yield* dentro(n); luceEtapo(A); [[1.13, 1.5, 1.7, 0xbcd0ff, 0.34], [1.13, 0.8, 1.2, 0xffffff, 0.3], [0.4, 0.34, 1.9, 0xffe9c8, 0.3]].forEach(function (h, j) { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: ALONE, color: h[3], opacity: h[4], transparent: true, depthWrite: false, ...SOMMA })); p.position.set(0, h[0], j < 2 ? 0.28 : 0); p.scale.set(h[1], j < 2 ? h[2] : 0.5, 1); A.armi.ascia.add(p); }); }
+      if (id === 'von') { yield* dentro('telescopio'); yield* dentro('bombaM'); yield* dentro('bibbia');
         // il raggio completamente nero: un nucleo che spegne tutto e un bordo bianco che lo stacca dal buio
         const cil = function (c, o, som, ord) { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 14, 1, true), new THREE.MeshBasicMaterial(Object.assign({ color: c, transparent: true, opacity: o, depthWrite: false, side: som ? 1 : 0 }, som ? SOMMA : {}))); m.visible = false; m.frustumCulled = false; m.renderOrder = ord; S.add(m); return m; };
         A.nero = [cil(0x8f8f9a, 0.35, true, 5), cil(0xffffff, 0.9, true, 5), cil(0x000000, 1, false, 6)]; A.bocca = new THREE.Sprite(new THREE.SpriteMaterial({ map: ALONE, color: 0x000000, transparent: true, depthWrite: false })); A.bocca.renderOrder = 7; A.bocca.visible = false; S.add(A.bocca); }
       if (id === 'arbi') { A.pelle = SB.corpi.pelleTirata(); c.r.testa.add(A.pelle); A.tira = 0; A.largo = 0; A.meta = new THREE.Vector3(0, 0, 0); }
       if (id === 'emma') { // le unghie lasciano quattro scie sottili
         A.scie = ['sx', 'dx'].map(function (n) { const m = nastro(14, SCIA_UNGHIE); return { m: m, giunto: c.mani[n].giunto, L: n === 'sx' ? 1 : -1, punti: [], k: 0 }; }); A.brillio = [0, 1].map(function () { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: ALONE, color: 0xff2a78, ...SOMMA, transparent: true, depthWrite: false })); p.visible = false; S.add(p); return p; }); }
-      if (id === 'ricky') { dentro('spada');
+      if (id === 'ricky') { yield* dentro('spada');
         A.lama = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.075, 0.68, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xff3322, transparent: true, opacity: 0.6, depthWrite: false, side: 2, ...SOMMA })); A.lama.scale.z = 0.5; A.lama.position.y = 0.52; A.lama.visible = false; A.armi.spada.add(A.lama);
         // la pennellata: una striscia di vernice che segue la punta
         const n = 16, gb = new THREE.BufferGeometry(); gb.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); const uv = new Float32Array(n * 4), ix = []; for (let j = 0; j < n; j++) { uv.set([j / (n - 1), 0, j / (n - 1), 1], j * 4); if (j) ix.push(j * 2 - 2, j * 2 - 1, j * 2, j * 2, j * 2 - 1, j * 2 + 1); } gb.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); gb.setIndex(ix);
         A.striscia = new THREE.Mesh(gb, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: 2, uniforms: { c: { value: new THREE.Color(0x18cdbf) }, k: { value: 0 } }, vertexShader: 'varying vec2 w;void main(){w=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform float k;varying vec2 w;float h(float x){return fract(sin(x*91.7)*437.5);}void main(){float s=floor(w.y*13.),r=h(s);float a=smoothstep(1.,.55+.4*r,w.x)*(.55+.45*r)*smoothstep(0.,.06,w.y)*smoothstep(1.,.9,w.y);if(h(s+7.)<.16)a*=.25;gl_FragColor=vec4(c*(.75+.75*r)+.12*r,a*k);}' })); A.striscia.frustumCulled = false; A.striscia.visible = false; S.add(A.striscia); A.punti = []; }
-      if (id === 'kevin') { dentro('rame'); dentro('cellulare'); A.mucchio = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffa05a })); A.mucchio.visible = false; S.add(A.mucchio); }
-      if (id === 'peter') { ['machete', 'ferro', 'kalash', 'spray', 'accendino'].forEach(dentro); A.roba = [U.spray(), U.accendino(), U.pallina(1), U.bicchierino()]; A.roba.forEach(function (m) { m.visible = false; S.add(m); }); A.rete = []; for (let j = 0; j < 9; j++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe4eaf4, transparent: true, opacity: 0.9, depthWrite: false, side: 2 })); m.visible = false; S.add(m); A.rete.push(m); } A.bozzolo = U.bozzolo(); A.bozzolo.visible = false; S.add(A.bozzolo); }
-      if (id === 'kiai') { dentro('microfono'); A.palline = [0, 1, 2].map(function (k) { const m = U.pallina(k); m.visible = false; S.add(m); return m; }); A.dose = new THREE.Mesh(new THREE.IcosahedronGeometry(0.026, 1), new THREE.MeshBasicMaterial({ color: 0xffffff })); A.dose.visible = false; S.add(A.dose); }
-      if (id === 'cappels') { dentro('panino'); dentro('cannone');
+      if (id === 'kevin') { yield* dentro('rame'); yield* dentro('cellulare'); A.mucchio = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffa05a })); A.mucchio.visible = false; S.add(A.mucchio); }
+      if (id === 'peter') { for (const n of ['machete', 'ferro', 'kalash', 'spray', 'accendino']) yield* dentro(n); A.roba = [U.spray(), U.accendino(), U.pallina(1), U.bicchierino()]; A.roba.forEach(function (m) { m.visible = false; S.add(m); }); A.rete = []; for (let j = 0; j < 9; j++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xe4eaf4, transparent: true, opacity: 0.9, depthWrite: false, side: 2 })); m.visible = false; S.add(m); A.rete.push(m); } yield* sosta(); A.bozzolo = U.bozzolo(); A.bozzolo.visible = false; S.add(A.bozzolo); yield* sosta(); }
+      if (id === 'kiai') { yield* dentro('microfono'); A.palline = [0, 1, 2].map(function (k) { const m = U.pallina(k); m.visible = false; S.add(m); return m; }); A.dose = new THREE.Mesh(new THREE.IcosahedronGeometry(0.026, 1), new THREE.MeshBasicMaterial({ color: 0xffffff })); A.dose.visible = false; S.add(A.dose); }
+      if (id === 'cappels') { yield* dentro('panino'); yield* dentro('cannone');
         // Extrabeat: barre da equalizzatore che saltano a ogni sillaba
         A.barre = []; A.livelli = []; for (let j = 0; j < 14; j++) { const g = new THREE.PlaneGeometry(0.11, 1); g.translate(0, 0.5, 0); const p = g.attributes.position, c = new Float32Array(12); for (let w = 0; w < 4; w++) { const su = p.getY(w) > 0.5; c.set(su ? [1, 0.16, 0.5] : [1, 0.42, 0.06], w * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, ...SOMMA })); m.visible = false; S.add(m); A.barre.push(m); A.livelli.push(0); } }
       A.raggi = [tubo(id === 'johan' ? 0xff2222 : 0xffc400, 0.3), tubo(id === 'johan' ? 0xff2222 : 0xf0ff1a, 0.6), tubo(id === 'johan' ? 0xffe0e0 : 0xffffe8, 0.95)];
@@ -332,8 +342,7 @@ SB.vista = (function () {
       A.quadro = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: texQ, color: 0xffe81a, transparent: true, depthWrite: false, ...SOMMA })); A.quadro.visible = false; S.add(A.quadro);
       A.stelle = [0, 1, 2, 3, 4].map(function () { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.035, 0), new THREE.MeshBasicMaterial({ color: 0xffd23a })); m.visible = false; S.add(m); return m; });
       A.anello = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.5, 30), new THREE.MeshBasicMaterial({ color: 0xffbe14, transparent: true, depthWrite: false, side: 2 })); A.anello.rotation.x = -Math.PI / 2; A.anello.visible = false; S.add(A.anello);
-    }
-    return A;
+      raccogli(); return A;
   }
   const G9 = new THREE.Matrix4();
   // ---------- l'occorrente: tutto quello che puo' comparire in una partita tra a e b, un pezzo per funzione ----------
@@ -381,7 +390,8 @@ SB.vista = (function () {
     const f = function (a, b) {
       const k = [a, abiti[0][a] || '', b, abiti[1][b] || ''].join('/'); if (promessa && k === quale) return promessa;
       quale = k; const mio = ++giro, vale = function () { return mio === giro; }, P1 = SB.preparazione;
-      const crea = occorrente(a, b).reduce(function (p, f) { return p.then(function () { if (vale()) { f(); return P1.respiro(); } }); }, Promise.resolve());
+      const corpo = function (i, id) { const ab = abiti[i][id] || '', k9 = nomeCorpo(i, id, false, ab), passo = function () { const fine = performance.now() + 7; while (vale() && !magazzino[k9] && performance.now() < fine) avantiCorpo(k9, i, id, false, ab); if (vale() && !magazzino[k9]) return P1.respiro().then(passo); }; return passo; };
+      const crea = [corpo(0, a), corpo(1, b)].concat(occorrente(a, b)).reduce(function (p, f) { return p.then(function () { if (vale()) return Promise.resolve(f()).then(function () { return P1.respiro(); }); }); }, Promise.resolve());
       return promessa = crea.then(function () {
         if (!vale()) return; const corpi = Object.keys(magazzino).map(function (k) { return magazzino[k]; }).filter(function (A) { return !A.c || A.i >= 2 || A === attore(0, a) || A === attore(1, b); }).map(function (A) { return A.c ? A.c.perno : A; });
         if (R.capabilities.isWebGL2) creaFilm(); return Promise.all([P1.prepara(S, cam, [S].concat(corpi), vale), scenaG && P1.prepara(scenaG, camF, [scenaG], vale, true), P1.prepara(scenaF, camF, [scenaF], vale)]);
@@ -2169,24 +2179,49 @@ SB.vista = (function () {
   // ---------- vetrina: il lottatore scelto gira sulla pedana. Gira la telecamera insieme alle luci, cosi' gli effetti restano al loro posto ----------
   const polsoE = new THREE.Euler(); function polsoMolle(m, t) { polsoE.set(1.15 + 0.16 * Math.sin(t * 3.3), 0, 0); m.giunto.quaternion.setFromEuler(polsoE); m.giunto.updateMatrixWorld(true); }
   const vetrina = (function () {
-    let A = null, F = null, O = null, ped = null, cV = null, w = 1, h = 1, centro = 0.5, gira = 0.7, tempo = 0, mosso = 0, coda = [], tinto = new THREE.Color(), trattieni = false, turno = 0, provini = [];
+    let A = null, F = null, O = null, ped = null, cV = null, w = 1, h = 1, centro = 0.5, gira = 0.7, tempo = 0, mosso = 0, coda = [], tinto = new THREE.Color(), trattieni = false;
     const FRONTE = 1.32, FERMA = 0.95;
     function finto(id, x, lato) { return { id: id, st: 'fermo', t: 0, n: 0, x: x, y: 0, z: 0, lato: lato, vx: 0, passo: 0, lento: 0, confuso: 0, stordito: 0, brucia: 0, bagnato: 0, sanguina: 0, rabbia: 0, colpiPresi: 0, durata: 0, para: false, vita: 1, asta: null, fin: '', shot: 0, tinta: 0, buff: { t: 0, tipo: '' }, base: SB.LOTTATORI[id], i: x ? 1 : 0 }; }
     let messi = null;      // quello che era rimasto acceso dalla partita (ostacoli, sacco, oggetti): nel menu non si vede, e torna com'era quando si esce
     function sgombra() { if (messi) return; messi = S.children.filter(function (o) { return o.visible && !o.isLight && !o.isInstancedMesh && o !== ped && o !== terreno && o !== PUL && FISSI.indexOf(o) < 0 && !(A && o === A.c.perno); }); messi.forEach(function (o) { o.visible = false; }); }
+    function creaPedana() {
+      if (cV) return;
+      cV = new THREE.PerspectiveCamera(20, 1, 0.1, 40); ped = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.65, 0.09, 48), new THREE.MeshStandardMaterial({ color: 0x241a38, roughness: 0.85, metalness: 0 })); m.position.y = -0.047; m.receiveShadow = true; ped.add(m);
+      const an = function (a, b, o, y) { const q = new THREE.Mesh(new THREE.RingGeometry(a, b, 64), new THREE.MeshBasicMaterial({ transparent: true, opacity: o, depthWrite: false, side: 2, ...SOMMA })); q.rotation.x = -Math.PI / 2; q.position.y = y; ped.add(q); return q; };
+      ped.userData.anelli = [an(0.555, 0.58, 1, 0.006), an(0.66, 0.675, 0.75, -0.09)]; const al = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), new THREE.MeshBasicMaterial({ map: ALONE, transparent: true, opacity: 0.55, depthWrite: false, ...SOMMA })); al.rotation.x = -Math.PI / 2; al.position.y = -0.095; ped.add(al); ped.userData.anelli.push(al);
+    }
     function entra() {
-      pronta.lascia(); turno++; P = null; attori.forEach(function (a) { if (a) { S.remove(a.c.perno); nascondi(a); } }); if (CUG) { CUG.dentro = false; S.remove(CUG.c.perno); nascondi(CUG); } pulisci(); sgombra(); PUL.visible = false;
-      if (!cV) {
-        cV = new THREE.PerspectiveCamera(20, 1, 0.1, 40); ped = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.65, 0.09, 48), new THREE.MeshStandardMaterial({ color: 0x241a38, roughness: 0.85, metalness: 0 })); m.position.y = -0.047; m.receiveShadow = true; ped.add(m);
-        const an = function (a, b, o, y) { const q = new THREE.Mesh(new THREE.RingGeometry(a, b, 64), new THREE.MeshBasicMaterial({ transparent: true, opacity: o, depthWrite: false, side: 2, ...SOMMA })); q.rotation.x = -Math.PI / 2; q.position.y = y; ped.add(q); return q; };
-        ped.userData.anelli = [an(0.555, 0.58, 1, 0.006), an(0.66, 0.675, 0.75, -0.09)]; const al = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), new THREE.MeshBasicMaterial({ map: ALONE, transparent: true, opacity: 0.55, depthWrite: false, ...SOMMA })); al.rotation.x = -Math.PI / 2; al.position.y = -0.095; ped.add(al); ped.userData.anelli.push(al);
-      }
+      pronta.lascia(); P = null; attori.forEach(function (a) { if (a) { S.remove(a.c.perno); nascondi(a); } }); if (CUG) { CUG.dentro = false; S.remove(CUG.c.perno); nascondi(CUG); } pulisci(); sgombra(); PUL.visible = false;
+      creaPedana();
       S.add(ped); Object.assign(sole.shadow.camera, { left: -1.8, right: 1.8, top: 1.9, bottom: -1.9 }); sole.shadow.camera.updateProjectionMatrix(); terreno.scale.set(0.09, 0.16, 1); terreno.material.opacity = 0.6;
       cielo.color.set(0xb0a0d0); cielo.groundColor.set(0x3a2c44); cielo.intensity = 0.85; sole.color.set(0xffdcb0); sole.intensity = 1.0; viola.intensity = 1.25; SB.corpi.LUCE.caldo.value.set(0xffa858); SB.corpi.LUCE.rimbalzo.value.set(0x2c2042);
     }
-    // prepara in anticipo chi verra' scelto fra poco: corpo e shader subito, la prova sulla tela vera nel prossimo fotogramma (viene cancellata prima che si veda)
-    function scalda(id) { const io = turno, n = attore(0, id).c.perno, vale = function () { return io === turno; }; return SB.preparazione.prepara(S, cam, [n], vale).then(function () { if (A && vale()) provini.push(n); }); }
-    function esci() { if (messi) { messi.forEach(function (o) { o.visible = true; }); messi = null; } turno++; provini.length = 0; if (A) { S.remove(A.c.perno); nascondi(A); Object.keys(magazzino).forEach(function (k) { if (/^(drone|etapitron|macchina|mina|bandiera)/.test(k)) magazzino[k].visible = false; }); attori[0] = null; } A = null; pulisci(); if (ped) S.remove(ped); PUL.visible = true; terreno.scale.set(1, 1, 1); Object.assign(sole.shadow.camera, { left: -5.6, right: 5.6, top: 2.9, bottom: -2.9 }); sole.shadow.camera.updateProjectionMatrix(); sole.position.set(-2.5, 6, 4.5); viola.position.set(-5, 5, -6); }
+    // ---------- lottatori pronti prima di essere scelti ----------
+    // Costruire un lottatore e farlo digerire alla scheda grafica costa da un decimo a mezzo secondo. Invece di farlo al tocco, con il gioco
+    // fermo, si fa un pezzetto per fotogramma: tutti in fila gia' dal menu, e chi viene chiamato passa davanti agli altri.
+    let fila = [], chiamato = null; const lavori = {}, allestiti = {};
+    const nomeV = function (id, ab) { return nomeCorpo(0, id, false, ab || ''); };
+    function* allestisci(id, ab) {
+      if (!allestiti.pedana) { creaPedana(); yield* SB.preparazione.sullaTela(S, cV, [ped].concat(FISSI)); allestiti.pedana = true; }
+      const k = nomeV(id, ab); while (!magazzino[k]) { avantiCorpo(k, 0, id, false, ab || ''); yield; }
+      const B = magazzino[k]; yield* SB.preparazione.sullaTela(S, cV, [B.c.perno].concat(B.fuori || []));
+    }
+    // un passo su un lottatore: 0 se si puo' continuare subito, altrimenti ATTESA, RIPOSO (vedi preparazione.js) o FINITO
+    const FINITO = 3, P9 = SB.preparazione;
+    function passo(q) {
+      const k = nomeV(q[0], q[1]); if (allestiti[k]) return FINITO; const g = lavori[k] || (lavori[k] = allestisci(q[0], q[1])); let e;
+      try { e = g.next(); } catch (x) { console.warn('[vetrina]', x); e = { done: true }; }      // se qualcosa non va lo si prepara quando serve, come farebbe Three.js
+      if (!e.done) return e.value || 0; delete lavori[k]; allestiti[k] = true; return FINITO;
+    }
+    // da chiamare dentro ogni fotogramma, prima di disegnare: ms e' il tempo che si puo' spendere
+    function avanti(ms) {
+      const fine = performance.now() + ms, c = chiamato; let e = 0;
+      if (c) { do e = passo(c.chi); while (e !== P9.ATTESA && e !== FINITO && performance.now() < fine); if (e === FINITO) { chiamato = null; c.f(); } return; }
+      while (fila.length && (!e || e === FINITO) && performance.now() < fine) { e = passo(fila[0]); if (e === FINITO) fila.shift(); }
+    }
+    // f parte appena il lottatore e' pronto: subito, se lo e' gia'. Conta solo l'ultimo chiamato
+    function chiama(id, ab, f) { chiamato = null; if (allestiti[nomeV(id, ab)]) f(); else chiamato = { chi: [id, ab], f: f }; }
+    function esci() { if (messi) { messi.forEach(function (o) { o.visible = true; }); messi = null; } chiamato = null; if (A) { S.remove(A.c.perno); nascondi(A); Object.keys(magazzino).forEach(function (k) { if (/^(drone|etapitron|macchina|mina|bandiera)/.test(k)) magazzino[k].visible = false; }); attori[0] = null; } A = null; pulisci(); if (ped) S.remove(ped); PUL.visible = true; terreno.scale.set(1, 1, 1); Object.assign(sole.shadow.camera, { left: -5.6, right: 5.6, top: 2.9, bottom: -2.9 }); sole.shadow.camera.updateProjectionMatrix(); sole.position.set(-2.5, 6, 4.5); viola.position.set(-5, 5, -6); }
     function metti(id, colore, shot, recita) {
       const ab9 = abiti[0] && abiti[0][id] || '', nuovo = !A || A.id !== id || A.abito9 !== ab9; if (nuovo) { if (A) { S.remove(A.c.perno); nascondi(A); pulisci(); } A = attori[0] = attore(0, id); A.abito9 = ab9; attori[1] = null; A.polvere = false; S.add(A.c.perno); A.ora.set(SB.pose.guardia[id]); F = finto(id, 0, 1); O = finto(id === 'genos' ? 'johan' : 'genos', id === 'arbi' ? 1.15 : 5, -1); gira = FERMA; F.diva = id === 'cappels'; F.posa = !F.diva; A.suonato = A.scappato = false; }
       F.shot = shot; tinto.set(colore); viola.color.copy(tinto); SB.corpi.LUCE.freddo.value.copy(tinto); ped.userData.anelli.forEach(function (m) { m.material.color.copy(tinto); }); if (recita) recitaMossa(nuovo ? 0 : 1);
@@ -2196,16 +2231,17 @@ SB.vista = (function () {
     function prossima() { const c = coda.shift(); F.t = 0; F.fine = c ? c[2] : 0; F.st = c ? c[0] : 'fermo'; F.n = c ? c[1] : 0; }
     function misuraV(a, b, dpr, c) { w = a; h = b; centro = c; R.setPixelRatio(dpr); R.setSize(w, h, false); }
     function disegnaV(dt, giraDaSola) {
+      avanti(chiamato ? 18 : F && F.fine ? 3 : 6);      // mentre il lottatore fa la sua mossa si lavora poco, per non rovinargliela
       if (!A) return; orologio += dt; tempo += dt; F.t += dt; const recita = F.fine > 0; if (recita && F.t >= F.fine) prossima();
       if (F.fine > 0) { let d = (FERMA - gira) % 6.2832; if (d > Math.PI) d -= 6.2832; if (d < -Math.PI) d += 6.2832; if (!trattieni) gira += d * Math.min(1, dt * 7); mosso = 0; } else { mosso = Math.min(1, mosso + dt * 1.2); if (giraDaSola && !trattieni) gira += dt * 0.85 * mosso; }
       anima(A, F, O, dt, orologio); muoviEffetti(dt); muoviFumi(dt); muoviNeri(dt); muoviParole(dt); muoviGraffi(graffi, dt); lampo3.intensity *= Math.exp(-9 * dt); scossa = urto = 0;
       const ruota = function (o, x, y, z) { o.position.set(x * Math.cos(gira) + z * Math.sin(gira), y, z * Math.cos(gira) - x * Math.sin(gira)); }; ruota(sole, -2.2, 5.2, 4.8); ruota(viola, 3.4, 3.2, -5);
       const alto = A.id === 'herzeg' ? 2.98 : A.id === 'etapo' ? 2.66 : 2.2, l = Math.max(alto, 1.2 / (w / h * Math.min(1, centro * 2)));      // quanto spazio inquadrare: tutto il corpo, e in largo almeno le braccia
       cV.aspect = w / h; const d = l / 2 / Math.tan(cV.fov * Math.PI / 360); ruota(cV, 0, 1.75, d); cV.lookAt(0, alto / 2 - 0.2, 0); cV.setViewOffset(w, h, (0.5 - centro) * w, 0, w, h); cV.updateMatrixWorld(true); occhio.copy(cV.position); PZ.camG.value.copy(cV.position);
-      if (SB.vista.muta) return; if (provini.length) SB.preparazione.provaSullaTela(S, cV, provini.shift());
+      if (SB.vista.muta) return;
       R.setRenderTarget(null); R.setClearColor(0x000000, 0); R.clear(); R.render(S, cV);
     }
-    return { entra: entra, esci: function () { esci(); PZ.camG.value.copy(cam.position); }, metti: metti, misura: misuraV, disegna: disegnaV, recita: recitaMossa, scalda: scalda, trascina: function (dx) { gira -= dx; }, trattieni: function (v) { trattieni = v; }, get angolo() { return gira; }, set angolo(v) { gira = v; }, get F() { return F; } };
+    return { entra: entra, esci: function () { esci(); PZ.camG.value.copy(cam.position); }, metti: metti, misura: misuraV, disegna: disegnaV, recita: recitaMossa, chiama: chiama, avanti: avanti, allestisci: function (lista) { fila = lista.slice(); }, trascina: function (dx) { gira -= dx; }, trattieni: function (v) { trattieni = v; }, get angolo() { return gira; }, set angolo(v) { gira = v; }, get F() { return F; } };
   })();
   return { vesti: function (i, id, ab) { abiti[i] = {}; if (ab) abiti[i][id] = ab; abiti[4] = Object.assign({}, abiti[0], abiti[1]); }, vetrina: vetrina, leggera: function () { if (sole.shadow.mapSize.x > 1024) { sole.shadow.mapSize.set(1024, 512); if (sole.shadow.map) { sole.shadow.map.dispose(); sole.shadow.map = null; } return true; } return false; }, avvia: avvia, misura: misura, sfondi: sfondi, arena: mettiArena, pronta: pronta, prepara: prepara, disegna: disegna, evento: evento, schermo: schermo, ritratto: ritratto, piano: false, muta: false, get dida() { return DIDA; }, get film() { return FILM.on; }, get info() { return R.info; }, get attori() { return attori; } };
 })();

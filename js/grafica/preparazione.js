@@ -5,11 +5,14 @@
 //   1. compila()  consegna tutti gli shader insieme, senza aspettarli: il browser li lavora in parallelo;
 //   2. attendi()  chiede ogni tanto se hanno finito;
 //   3. comparse() disegna ogni oggetto una volta, anche quelli nascosti, su un francobollo che nessuno vede.
+// Due modi di usarlo: prepara() fa tutto da sola e avvisa quando ha finito (la partita); sullaTela() e' un lavoro a passi,
+// da portare avanti un poco a ogni fotogramma (i lottatori della vetrina).
 // Se qualcosa non va si gioca lo stesso: Three.js preparera' il pezzo mancante quando serve, come ha sempre fatto.
 SB.preparazione = (function () {
-  const FERMA = {}, FETTA = 7, ALLA_VOLTA = 20, PAZIENZA = 9000;      // millisecondi di lavoro per passo, oggetti per passo, attesa massima
+  const FERMA = {}, FETTA = 7, ALLA_VOLTA = 20, POCHI = 6, GRANDE = 300000, PAZIENZA = 9000;      // millisecondi di lavoro per passo, oggetti per passo (per la partita e per la vetrina), pixel di una texture grande, attesa massima
   let R = null, gl = null, parallela = null;
-  const fatti = new WeakMap();                                        // oggetto -> versione del materiale gia' preparata
+  // oggetto -> versione del materiale gia' preparata, per la partita e per la tela: hanno un formato di pixel diverso, e la scheda grafica li distingue
+  const fatti = new WeakMap(), fattiTela = new WeakMap();
 
   function avvia(renderer) {
     R = renderer; gl = R.getContext(); parallela = gl.getExtension('KHR_parallel_shader_compile');
@@ -28,8 +31,8 @@ SB.preparazione = (function () {
     try { f(); } finally { lista.forEach(function (o, i) { o.visible = prima[i][0]; o.frustumCulled = prima[i][1]; o.children = prima[i][2]; }); }
   }
 
-  function daFare(radici) {
-    const L = []; radici.forEach(function (r) { if (r) r.traverse(function (o) { if (o.material && o.geometry && fatti.get(o) !== versione(o)) L.push(o); }); }); return L;
+  function daFare(radici, giaFatti) {
+    const L = []; radici.forEach(function (r) { if (r) r.traverse(function (o) { if (o.material && o.geometry && giaFatti.get(o) !== versione(o)) L.push(o); }); }); return L;
   }
 
   // Three.js, appena creato un programma, ne chiede gli "uniform": la domanda blocca tutto finche' lo shader non e' pronto.
@@ -42,24 +45,35 @@ SB.preparazione = (function () {
     return lista.slice(i);
   }
 
+  function compilati() { return !parallela || R.info.programs.every(function (p) { return !p.program || p.pronto9 || (p.pronto9 = gl.getProgramParameter(p.program, parallela.COMPLETION_STATUS_KHR)); }); }
   function attendi(entro) {
-    const pronti = !parallela || R.info.programs.every(function (p) { return !p.program || p.pronto9 || (p.pronto9 = gl.getProgramParameter(p.program, parallela.COMPLETION_STATUS_KHR)); });
-    return pronti || performance.now() > entro ? Promise.resolve() : respiro(30).then(function () { return attendi(entro); });
+    return compilati() || performance.now() > entro ? Promise.resolve() : respiro(30).then(function () { return attendi(entro); });
   }
 
   // disegna gli oggetti della lista con le luci vere della scena (il numero di luci fa parte dello shader), ombre comprese
-  function comparse(scena, camera, lista, dove) {
+  function comparse(scena, camera, lista, dove, giaFatti) {
     const figli = scena.children, auto = scena.autoUpdate, prima = R.getRenderTarget();
     scena.children = figli.filter(function (o) { return o.isLight; }).concat(lista); scena.autoUpdate = false;
     try { R.setRenderTarget(dove); inMostra(lista, function () { R.render(scena, camera); }); } finally { scena.children = figli; scena.autoUpdate = auto; R.setRenderTarget(prima); }
-    lista.forEach(function (o) { fatti.set(o, versione(o)); });
+    lista.forEach(function (o) { giaFatti.set(o, versione(o)); });
   }
 
-  // la tela ha un formato di pixel suo, e la vetrina ci disegna direttamente: qui si prova un lottatore in un solo pixel.
-  // Va chiamata dentro un fotogramma, prima di pulire la tela
-  function provaSullaTela(scena, camera, radice) {
-    const lista = []; radice.traverse(function (o) { if (o.material && o.geometry) lista.push(o); });
-    R.setScissor(0, 0, 1, 1); R.setScissorTest(true); try { comparse(scena, camera, lista, null); } catch (e) { console.warn('[preparazione]', e); } R.setScissorTest(false);
+  // Lo stesso lavoro per la vetrina, che disegna direttamente sulla tela. Ogni next() ne fa un pezzetto e restituisce ATTESA se
+  // non c'e' che da aspettare la scheda grafica, RIPOSO se le si e' appena dato qualcosa di pesante (una texture grande, il primo
+  // oggetto che usa uno shader): chi non ha fretta per questo fotogramma si ferma li'. Gli oggetti si provano in un solo pixel della tela, che poi torna vuota: next()
+  // va chiamato dentro un fotogramma, prima di disegnarlo.
+  const ATTESA = 1, RIPOSO = 2, giaVisti = new Set();
+  function chiave(o) { return materiali(o).map(function (m) { const p = R.properties.get(m).programs, q = p && Array.from(p.values()).pop(); return [q ? 'p' + q.id : 'm' + m.id, m.transparent, m.blending, o.isInstancedMesh, o.castShadow].join(); }).join('/'); }
+  function* sullaTela(scena, camera, radici) {
+    const lista = daFare(radici, fattiTela), quadri = new Set(), entro = performance.now() + PAZIENZA; let resto = lista;
+    lista.forEach(function (o) { materiali(o).forEach(function (m) { if (m.map && m.map.image) quadri.add(m.map); }); });
+    for (const x of quadri) { R.initTexture(x); yield x.image.width * x.image.height > GRANDE ? RIPOSO : 0; }
+    while (resto.length) { resto = compila(scena, camera, resto); yield; }
+    while (!compilati() && performance.now() < entro) yield ATTESA;
+    const prova = function (L) { R.setScissor(0, 0, 1, 1); R.setScissorTest(true); try { comparse(scena, camera, L, null, fattiTela); R.clear(); } finally { R.setScissorTest(false); } };
+    const nuovi = [], altri = []; lista.forEach(function (o) { const k = chiave(o); if (giaVisti.has(k)) altri.push(o); else { giaVisti.add(k); nuovi.push(o); } });
+    for (const o of nuovi) { prova([o]); yield RIPOSO; }
+    for (let i = 0; i < altri.length; i += POCHI) { prova(altri.slice(i, i + POCHI)); yield; }
   }
 
   // aspetta che la scheda grafica abbia davvero smaltito il lavoro consegnato
@@ -74,11 +88,11 @@ SB.preparazione = (function () {
   // "piatta": il materiale verra' usato a tutto schermo, senza bordi da lisciare
   function prepara(scena, camera, radici, vale, piatta) {
     if (!R || !gl.fenceSync) return Promise.resolve();
-    const entro = performance.now() + PAZIENZA, serve = function () { return !vale || vale(); }; let lista = daFare(radici); const tutti = lista;
+    const entro = performance.now() + PAZIENZA, serve = function () { return !vale || vale(); }; let lista = daFare(radici, fatti); const tutti = lista;
     const consegna = function () { if (!serve()) return; lista = compila(scena, camera, lista); return lista.length ? respiro().then(consegna) : attendi(entro); };
-    let i = 0; const mostra = function () { const dove = SB.schermo.prova(!piatta); if (!serve() || !dove) return; if (i >= tutti.length) return smaltito(entro); comparse(scena, camera, tutti.slice(i, i += ALLA_VOLTA), dove); return respiro().then(mostra); };
+    let i = 0; const mostra = function () { const dove = SB.schermo.prova(!piatta); if (!serve() || !dove) return; if (i >= tutti.length) return smaltito(entro); comparse(scena, camera, tutti.slice(i, i += ALLA_VOLTA), dove, fatti); return respiro().then(mostra); };
     return Promise.resolve().then(consegna).then(mostra).catch(function (e) { console.warn('[preparazione]', e); });
   }
 
-  return { avvia: avvia, prepara: prepara, provaSullaTela: provaSullaTela, respiro: respiro };
+  return { avvia: avvia, prepara: prepara, sullaTela: sullaTela, ATTESA: ATTESA, RIPOSO: RIPOSO, respiro: respiro };
 })();
