@@ -11,41 +11,41 @@ SB.STROFE = {
 };
 
 SB.LOTTATORI = {
-  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.975, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
+  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 1.002, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
              speciale: 'Colonia di formiche', avanti: 'Ambra', ultimate: 'Tuttogiallo', sotto: 'Ombrello, orologio e formiche' },
   herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.185, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
              speciale: 'Metodo di pagamento', avanti: 'Patria', ultimate: 'La macchina speciale', sotto: 'Bandiera, pugni e una macchina' },
   johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.991, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
              speciale: 'Braccio di Lego', avanti: 'Lego in culo', ultimate: 'Etapitron 3000', sotto: 'Scienziato, robot e pistola laser' },
-  cappels: { nome: 'Cappels', vel: 7, des: 6,  forza: 9, int: 12, car: 17, res: 13,  mana: 11, vita: 125, cm: 181, calma: true, portata: 1.2, peso: 0.92, fragile: 0.922, mano: 1.291, ama: [1, 0.9, 1], tiro: null,
+  cappels: { nome: 'Cappels', vel: 7, des: 6,  forza: 9, int: 12, car: 17, res: 13,  mana: 11, vita: 125, cm: 181, calma: true, portata: 1.2, peso: 0.92, fragile: 0.918, mano: 1.291, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Testa calda che mi gira', avanti: 'Extrabeat', ultimate: 'Il panino', sotto: 'Metrica, panino e una canna gigante' },
-  ricky:   { nome: 'Ricky',   vel: 7, des: 11,  forza: 12, int: 11, car: 8,  res: 11, mana: 15, vita: 115, cm: 180, portata: 1.25, peso: 1.05, fragile: 1.028, mano: 0.764, duro: 1.13, ama: [1.1, 0.8, 0.9], tiro: 'schizzo',
+  ricky:   { nome: 'Ricky',   vel: 7, des: 11,  forza: 12, int: 11, car: 8,  res: 11, mana: 15, vita: 115, cm: 180, portata: 1.25, peso: 1.05, fragile: 1.023, mano: 0.764, duro: 1.13, ama: [1.1, 0.8, 0.9], tiro: 'schizzo',
              speciale: 'Tavolozza', avanti: 'Chiamo ammio cuggino', ultimate: 'Capolavoro', sotto: 'Pennello, colore e un cugino' },
-  emma:    { nome: 'Emma',    vel: 12, des: 15, forza: 9, int: 10, car: 10, res: 12, mana: 10, vita: 100, cm: 168, portata: 1.1, peso: 1, fragile: 1.006, mano: 0.848, duro: 0.92, ama: [1.1, 0.7, 0.8], tiro: 'unghia',
+  emma:    { nome: 'Emma',    vel: 12, des: 15, forza: 9, int: 10, car: 10, res: 12, mana: 10, vita: 100, cm: 168, portata: 1.1, peso: 1, fragile: 1.002, mano: 0.848, duro: 0.92, ama: [1.1, 0.7, 0.8], tiro: 'unghia',
              speciale: 'Smalto fresco', avanti: 'Colpo alle spalle', ultimate: 'Manicure completa', sotto: 'Pelle nera e unghie affilate' },
-  arbi:    { nome: 'Arbi',    vel: 14, des: 12, forza: 4, int: 2, car: 18, res: 5, mana: 15, vita: 90, cm: 188, portata: 3.8, peso: 0.7, fiato: 0.6, fragile: 0.75, mano: 2.25, ama: [1.2, 0.8, 0.6], tiro: null,
+  arbi:    { nome: 'Arbi',    vel: 14, des: 12, forza: 4, int: 2, car: 18, res: 5, mana: 15, vita: 90, cm: 188, portata: 3.8, peso: 0.7, fiato: 0.6, fragile: 0.74, mano: 2.25, ama: [1.2, 0.8, 0.6], tiro: null,
              speciale: 'Adesso ti spiego', avanti: "C'est Facil", ultimate: 'Il potere della bike life', sotto: 'La faccia arriva dappertutto' },
-  patryk:  { nome: 'La Patatrakasa', vel: 9, des: 13, forza: 5, int: 9, car: 4, res: 8, mana: 12, vita: 95, cm: 178, portata: 1.18, peso: 1, fragile: 0.773, mano: 1.781, barra: 0.35, ama: [1.1, 0.7, 0.9], tiro: null, shot: { vel: 3, forza: 4, car: 4 },
+  patryk:  { nome: 'La Patatrakasa', vel: 9, des: 13, forza: 5, int: 9, car: 4, res: 8, mana: 12, vita: 95, cm: 178, portata: 1.18, peso: 1, fragile: 0.784, mano: 1.781, barra: 0.35, ama: [1.1, 0.7, 0.9], tiro: null, shot: { vel: 3, forza: 4, car: 4 },
              scambio: true, speciale: 'Coltellino svizzero', avanti: 'Cicchetto', ultimate: 'UAHUUUU', sotto: 'Timido, finché non beve' },
   von:     { nome: 'Von', vel: 8, des: 8, forza: 2, int: 20, car: 19, res: 8, mana: 18, vita: 95, cm: 169, vittoria: 5.3, portata: 1.24, peso: 1, fragile: 0.841, mano: 1.505, duro: 1.06, ama: [1.1, 0.8, 0.9], tiro: null,
              speciale: 'Bomba Maradona', avanti: 'Speed', ultimate: 'Bibbia Etapica', sotto: 'Artificiere in bianco e nero' },
   // Lorenza: solo calci, e i colpi alti ogni tanto le passano sopra ("bassa" e' la probabilita')
-  lorenza: { nome: 'Lorenza', vel: 13, des: 14, forza: 4, int: 4, car: 11, res: 11, mana: 20, vita: 85, cm: 150, portata: 1.12, peso: 1, fragile: 0.855, mano: 1.522, duro: 1.1, bassa: 0.2, ama: [1.1, 0.9, 0.8], tiro: null,
+  lorenza: { nome: 'Lorenza', vel: 13, des: 14, forza: 4, int: 4, car: 11, res: 11, mana: 20, vita: 85, cm: 150, portata: 1.12, peso: 1, fragile: 0.849, mano: 1.522, duro: 1.1, bassa: 0.2, ama: [1.1, 0.9, 0.8], tiro: null,
              speciale: 'Quante volte', avanti: 'Festa a sorpresa', ultimate: 'Urli ripetuti', sotto: 'Piccola, rumorosa e instancabile' },
   // Kiai: karate veloce e palline che scoppiano
   kiai:    { nome: 'Kiai', vel: 15, des: 17, forza: 6, int: 11, car: 16, res: 5, mana: 10, vita: 90, cm: 177, calma: true, vittoria: 5, portata: 1.22, peso: 1, fragile: 0.812, mano: 1.585, finale: 0.13, ama: [1, 0.8, 1.2], tiro: null,
              speciale: 'Freestyle', avanti: 'Giocoleria pericolosa', ultimate: 'È qua la festa?', sotto: 'Karateka, giocoliere e rime taglienti' },
   // Peter: pistola da lontano, machete da vicino
-  peter:   { nome: 'Peter', vel: 13, des: 16, forza: 8, int: 12, car: 12, res: 7, mana: 11, vita: 100, cm: 190, vittoria: 5.2, mira: 1.2, portata: 1.25, peso: 1, fragile: 1.131, mano: 0.616, ama: [1.1, 0.8, 0.9], tiro: 'sparo',
+  peter:   { nome: 'Peter', vel: 13, des: 16, forza: 8, int: 12, car: 12, res: 7, mana: 11, vita: 100, cm: 190, vittoria: 5.2, mira: 1.2, portata: 1.25, peso: 1, fragile: 1.119, mano: 0.616, ama: [1.1, 0.8, 0.9], tiro: 'sparo',
              speciale: 'Kalash bosniaco', avanti: 'Lanciafiamme Homemade', ultimate: 'Raffica di ragnatele', sotto: 'Alto, svelto e armato male' },
   // Kevin: spadate di rame e schiaffoni, uno dopo l'altro
-  kevin:   { nome: 'Kevin', vel: 8, des: 11, forza: 15, int: 5, car: 16, res: 8, mana: 8, vita: 110, cm: 178, vittoria: 5, portata: 1.24, peso: 1.04, fragile: 1.042, mano: 0.717, ama: [1.2, 0.8, 1], tiro: null,
+  kevin:   { nome: 'Kevin', vel: 8, des: 11, forza: 15, int: 5, car: 16, res: 8, mana: 8, vita: 110, cm: 178, vittoria: 5, portata: 1.24, peso: 1.04, fragile: 1.03, mano: 0.717, ama: [1.2, 0.8, 1], tiro: null,
              speciale: 'Calvin Klein', avanti: 'Calci nel culo', ultimate: 'Tempesta di rame', sotto: 'Spada di rame e schiaffoni' },
   // Etapo: il creatore dell'universo etapico. Non tocca terra, e si sblocca solo battendolo nella finale del Torneo
-  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.095, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
+  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.143, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Onniscenza', avanti: 'Arma dei fedeli', ultimate: 'La Rivelazione del Gran Zebb', sotto: 'Creatore dell\'universo etapico' },
   // Mubarak: capo delle ombre, boss del Torneo delle Ombre
-  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, peso: 1.48, fiato: 1.9, fragile: 1.36, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
+  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, combo: 0.84, peso: 1.48, fiato: 1.9, fragile: 1.43, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
              speciale: 'Zi Zi Zi', avanti: 'Ce l\'hai cendino?', ultimate: 'Tramando nelle ombre', sotto: 'Capo delle ombre, senza cendino' }
 };
 
@@ -54,7 +54,7 @@ SB.motore = (function () {
   const SCALA = [0, 1, 2, 3, 3.7, 4.4, 4.9];          // quanto vale una combo di 1, 2, 3... colpi
   const POTENZA = 0.8;                                    // taratura generale dei danni (pugni e parole insieme)
   // T = i tempi che tengono alla pari pugni e parole (provati facendo giocare il computer contro sé stesso)
-  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 1.15 };
+  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 2.75 };
   const C = SB.LOTTATORI, BOSS = {};
 
   function lottatore(i, id) {
@@ -554,7 +554,7 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
       if (F.t > 2.7) vai(F, 'fermo');
     },
     patryk: function (P, F, O, prima) {                   // UAHUUUU: un urlo che scaraventa via, piu' forte a ogni shot
-      const s = F.shot, tot = [0.62, 0.78, 0.94, 1.1][s];
+      const s = F.shot, tot = [0.9, 0.95, 1, 1.1][s];
       if (prima < 1.0 && F.t >= 1.0) P.ev.push({ e: 'uahu', i: F.i, n: s });
       if (prima < 1.1 && F.t >= 1.1) { if (presa(P, F, O)) { vai(O, 'preso'); O.para = false; F.n = 1; } }
       if (F.n >= 1 && F.n < 6) O.x += F.lato * 1.1 * DT;
@@ -695,7 +695,7 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
       if (I.calcio && F.t > 0.018) F.codaC = true;
       if (prima < A && F.t >= A) {
         const n = F.n + 1, forte = F.n >= 2 && ultimo;
-        const danno = (F.lungo ? T.daLontano : 1) * pugno(F) * (SCALA[Math.min(6, n)] - SCALA[Math.min(6, n) - 1]), gira = F.id === 'genos' && O.st !== 'terra' && forte && F.fin !== 'stordisce';
+        const danno = (F.lungo ? T.daLontano : 1) * (F.base.combo || 1) * pugno(F) * (SCALA[Math.min(6, n)] - SCALA[Math.min(6, n) - 1]), gira = F.id === 'genos' && O.st !== 'terra' && forte && F.fin !== 'stordisce';
         F.aSegno = colpisci(P, F, O, { portata: F.base.portata + 0.12, danno: danno, forte: forte && !gira, tipo: 'colpo', aTempo: F.tempoColpo, effetto: F.fin, alto: F.n < 2 });
         if (F.aSegno) F.fila++; if (!F.aSegno) P.ev.push({ e: 'vuoto', i: F.i });
         else if (gira) F.gira = true;

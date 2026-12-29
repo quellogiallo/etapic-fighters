@@ -9,7 +9,7 @@
   const ARENE = [['Cittadella', 'Di notte, con la nebbia che sale'], ['Piazzetta della Lega', 'Tramonto, luminarie e piccioni'], ['Piazza della Libertà', 'Il mercato sotto l\'orologio'], ['Campagne di Borakë', 'Albania, tra pagliai, bunker e galline'], ['La Cantina Studios', 'Il cancello, le casse e la luce REC'], ['Di Noi Tre', 'Il pub: birra alla spina, neon e tifosi'], ['Cielo etapico', 'Sopra le nuvole, con Alessandria laggiù'], ['Alessandria in ombra', 'Sotto l\'eclissi, con la città a testa in giù']];
   // Le frasi. "da registrare" = manca ancora la voce o il testo vero
   const FRASI = {
-    genos: { parola: [{ testo: 'Sei un doffato', voce: 'parola2', ms: 1400 }], ulti: 'TUTTOGIALLO', vince: '' },
+    genos: { parola: [{ testo: 'Ma sei Paola!', voce: 'parola2', ms: 1400 }], ulti: 'TUTTOGIALLO', vince: '' },
     herzeg: { parola: [{ testo: 'GUERRA! GUERRA! GUERRA! VOGLIO SOLO GUERRA!', voce: 'parola1', ms: 3200 }, { testo: '!!!', voce: 'parola2', ms: 1400 }, { testo: '!!!', voce: 'parola3', ms: 1000 }], ulti: 'La macchina speciale', speciale: 'Hai assaggiato la specialità balcanica.', vince: '' },
     johan: { parola: ['!!!', { testo: 'Osama Bin Laden Oh', voce: 'parola1', ms: 2800 }, { testo: 'Fammi parlare, Stai zitto!', voce: 'parola2', ms: 1700 }, { testo: '**lingua arcaica**', voce: 'parola3', ms: 4700 }], ulti: 'Etapitron 3000 ci libererà da tutti gli infedeli!', vince: 'È stato più facile smontare te che un Lego, collega.' },
     patryk: { parola: [{ testo: 'Brutto coglione!', voce: 'parola1', ms: 1700 }], cicchetto: 'Dobra wódka, o kurwa!', shot2: 'Mi sembra molto esagerato, sinceramente', ulti: 'UAHUUUU', vince: 'Ja pierdolę!' },
