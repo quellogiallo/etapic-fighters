@@ -13,7 +13,7 @@ SB.STROFE = {
 SB.LOTTATORI = {
   genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.999, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
              speciale: 'Colonia di formiche', avanti: 'Ambra', ultimate: 'Tuttogiallo', sotto: 'Ombrello, orologio e formiche' },
-  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2, fragile: 1.301, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
+  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2, fragile: 1.22, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
              speciale: 'Metodo di pagamento', avanti: 'Patria', ultimate: 'La macchina speciale', sotto: 'Bandiera, pugni e una macchina' },
   johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.991, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
              speciale: 'Braccio di Lego', avanti: 'Lego in culo', ultimate: 'Etapitron 3000', sotto: 'Scienziato, robot e pistola laser' },
@@ -225,7 +225,7 @@ SB.motore = (function () {
         } else if (F.t > 0.72) { F.n = 99; F.t = 0; F.durata = 0.35; }
       } else if (F.n < 17) {
         F.vx = 0;
-        while (F.n < 17 && F.t >= 1 + F.n * 0.085) { togli(P, O, (F.id === 'herzeg' ? 34.5 : 25) / 16 * POTENZA * 1.25 * carisma(F), 'lama', F); P.ev.push({ e: 'coltellata', i: O.i, x: O.x, n: F.n }); F.n++; }
+        while (F.n < 17 && F.t >= 1 + F.n * 0.085) { togli(P, O, (F.id === 'herzeg' ? 27 : 25) / 16 * POTENZA * 1.25 * carisma(F), 'lama', F); P.ev.push({ e: 'coltellata', i: O.i, x: O.x, n: F.n }); F.n++; }
         if (F.n === 17) { vai(O, 'colpito'); O.durata = 0.7; O.vx = F.lato * 3.4; O.inv = 0.9; F.n = 99; F.t = 0; F.durata = 0.5; P.ev.push({ e: 'frase', i: F.i, quale: 'speciale' }); }
       } else if (F.t > F.durata) vai(F, 'fermo');
     },
@@ -571,7 +571,7 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
     herzeg: function (P, F, O, prima) {                   // la macchina arriva, lo fa salire, lo picchia fuori schermo, lo scarica
       if (prima < 1.15 && F.t >= 1.15) { if (presa(P, F, O)) { vai(O, 'preso'); O.para = false; F.n = 1; } }
       if (F.n === 1 && F.t < 1.7) { const m = (F.x + O.x) / 2, k = F.lato * 0.45; F.x += (m - k - F.x) * 0.16; O.x += (m + k - O.x) * 0.16; }
-      if (F.n >= 1 && F.n < 9 && F.t >= 2.5 + F.n * 0.16) { togli(P, O, 2.45 * DANNO_ULTI / 8 * carisma(F), 'botte', F); P.ev.push({ e: 'botta', i: O.i }); F.n++; }
+      if (F.n >= 1 && F.n < 9 && F.t >= 2.5 + F.n * 0.16) { togli(P, O, 1.9 * DANNO_ULTI / 8 * carisma(F), 'botte', F); P.ev.push({ e: 'botta', i: O.i }); F.n++; }
       if (F.n === 9 && prima < 4.9 && F.t >= 4.9) { P.ev.push({ e: 'scaricato', i: O.i }); abbatti(P, F, O); }
       if (F.t > (F.evitata ? 2.1 : 5.4)) vai(F, 'fermo');
     },
