@@ -30,10 +30,10 @@
 
   // i costumi: cambiano solo l'aspetto. Si comprano con le monete vinte giocando
   const COSTUMI = {
-    herzeg: { k: 'capitano', nome: 'Capitan Bosnia', prezzo: 300, rara: 'Epica', testo: 'Corazza di cuoio blu e scudo coi gigli: lo porta sulla schiena e lo alza quando para.' },
-    genos: { k: 'neon', nome: 'Timelord', prezzo: 300, rara: 'Epica', sotto: 'Lancetta gigante, orologio e formiche', testo: 'Giaccone giallo, tuta a placche coi profili dorati e, al posto dell\'ombrello, una lancetta gigante nera. L\'orologio non si tocca.' },
-    etapo: { k: 'divina', nome: 'Luce Divina', prezzo: 450, rara: 'Leggendaria', testo: 'Armatura tutta d\'oro, coi raggi del sole incisi sul petto, e un alone di luce dietro i ricci.' },
-    kevin: { k: 'rame', nome: 'Andrea Rame', prezzo: 450, rara: 'Leggendaria', testo: 'Una statua viva: cappellino, occhiali, faccia e scarpe, tutto di rame dalla testa ai piedi.' }
+    herzeg: { k: 'capitano', nome: 'Capitan Bosnia', prezzo: 450, rara: 'Epica', testo: 'Corazza di cuoio blu e scudo coi gigli: lo porta sulla schiena e lo alza quando para.' },
+    genos: { k: 'neon', nome: 'Timelord', prezzo: 450, rara: 'Epica', sotto: 'Lancetta gigante, orologio e formiche', testo: 'Giaccone giallo, tuta a placche coi profili dorati e, al posto dell\'ombrello, una lancetta gigante nera. L\'orologio non si tocca.' },
+    etapo: { k: 'divina', nome: 'Luce Divina', prezzo: 600, rara: 'Leggendaria', testo: 'Armatura tutta d\'oro, coi raggi del sole incisi sul petto, e un alone di luce dietro i ricci.' },
+    kevin: { k: 'rame', nome: 'Andrea Rame', prezzo: 600, rara: 'Leggendaria', testo: 'Una statua viva: cappellino, occhiali, faccia e scarpe, tutto di rame dalla testa ai piedi.' }
   };
   let abito = ['', ''], RE = null, REG = null, AL = null;      // costumi in campo, replay in corso, registrazione della partita, allenamento
   const abitoBuono = function (id, k) { return COSTUMI[id] && COSTUMI[id].k === k ? k : ''; }, ritr = function (id, k) { return SB.ritratti[id + (k ? '-' + k : '')] || SB.ritratti[id]; };
