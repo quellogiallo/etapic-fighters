@@ -183,6 +183,7 @@ manciata: function () { rumore(1800, 5200, 0.14, 0.3); for (let i = 0; i < 16; i
     piantaL: function () { tono(84, 24, 0.7, 1); rumore(700, 90, 0.45, 0.8, 'lowpass'); rumore(3000, 900, 0.12, 0.5); tono(420, 400, 0.5, 0.1, 'triangle', 0.02); },
     braghe: function () { rumore(2600, 5600, 0.13, 0.7, 'bandpass', 0, null, 2); tono(1500, 300, 0.32, 0.22, 'triangle', 0.08); rumore(900, 300, 0.12, 0.5, 'lowpass', 0.12); },
     risata: function () { for (let i = 0; i < 9; i++) { const q = i * 0.15 + (i > 4 ? 0.22 : 0), f = 230 - (i % 5) * 14; tono(f * 1.12, f * 0.86, 0.1, 0.3, 'sawtooth', q); rumore(1050, 800, 0.1, 0.5, 'bandpass', q, null, 5); rumore(2400, 2100, 0.09, 0.2, 'bandpass', q, null, 6); } },
+    guizzo: function () { rumore(500, 2400, 0.16, 0.42, 'bandpass'); rumore(260, 120, 0.09, 0.3, 'lowpass'); },
     fuga: function () { tono(520, 1900, 0.4, 0.2, 'triangle'); for (let i = 0; i < 18; i++) { rumore(700, 200, 0.05, 0.5 * (1 - i / 22), 'lowpass', 0.3 + i * 0.125); rumore(3000, 1500, 0.03, 0.2 * (1 - i / 22), 'bandpass', 0.31 + i * 0.125); } },
     formiche: function () { for (let i = 0; i < 46; i++) { const f = 2600 + Math.random() * 3400; rumore(f, f * 0.7, 0.016, 0.2 + 0.3 * Math.min(1, i / 14) * (i > 34 ? (46 - i) / 12 : 1), 'bandpass', i * 0.026 + Math.random() * 0.02, null, 5); } rumore(1500, 3200, 1.1, 0.12, 'bandpass', 0.05); },
     assalto: function () { for (let i = 0; i < 16; i++) { const f = 3000 + Math.random() * 3000; rumore(f, f * 0.6, 0.02, 0.4, 'bandpass', i * 0.018, null, 5); } tono(190, 80, 0.22, 0.4, 'triangle'); },
