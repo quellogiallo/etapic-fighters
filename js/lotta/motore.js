@@ -11,9 +11,9 @@ SB.STROFE = {
 };
 
 SB.LOTTATORI = {
-  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.999, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
+  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.975, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
              speciale: 'Colonia di formiche', avanti: 'Ambra', ultimate: 'Tuttogiallo', sotto: 'Ombrello, orologio e formiche' },
-  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2, fragile: 1.22, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
+  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.185, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
              speciale: 'Metodo di pagamento', avanti: 'Patria', ultimate: 'La macchina speciale', sotto: 'Bandiera, pugni e una macchina' },
   johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.991, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
              speciale: 'Braccio di Lego', avanti: 'Lego in culo', ultimate: 'Etapitron 3000', sotto: 'Scienziato, robot e pistola laser' },
@@ -42,10 +42,10 @@ SB.LOTTATORI = {
   kevin:   { nome: 'Kevin', vel: 8, des: 11, forza: 15, int: 5, car: 16, res: 8, mana: 8, vita: 110, cm: 178, vittoria: 5, portata: 1.24, peso: 1.04, fragile: 1.042, mano: 0.717, ama: [1.2, 0.8, 1], tiro: null,
              speciale: 'Calvin Klein', avanti: 'Calci nel culo', ultimate: 'Tempesta di rame', sotto: 'Spada di rame e schiaffoni' },
   // Etapo: il creatore dell'universo etapico. Non tocca terra, e si sblocca solo battendolo nella finale del Torneo
-  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.182, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
+  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.095, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Onniscenza', avanti: 'Arma dei fedeli', ultimate: 'La Rivelazione del Gran Zebb', sotto: 'Creatore dell\'universo etapico' },
   // Mubarak: capo delle ombre, boss del Torneo delle Ombre
-  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, peso: 1.48, fiato: 1.9, fragile: 1.4, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
+  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, peso: 1.48, fiato: 1.9, fragile: 1.36, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
              speciale: 'Zi Zi Zi', avanti: 'Ce l\'hai cendino?', ultimate: 'Tramando nelle ombre', sotto: 'Capo delle ombre, senza cendino' }
 };
 
