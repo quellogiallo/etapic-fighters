@@ -623,4 +623,4 @@ SB.effetti = {
 
 // ---------- online: due telefoni giocano insieme solo se hanno la stessa versione ----------
 SB.online = true;
-SB.versione = "2745a9d5";
+SB.versione = "39a2ddc9";

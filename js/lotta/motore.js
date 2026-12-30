@@ -11,15 +11,15 @@ SB.STROFE = {
 };
 
 SB.LOTTATORI = {
-  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.984, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
+  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.972, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
              speciale: 'Colonia di formiche', avanti: 'Ambra', ultimate: 'Tuttogiallo', sotto: 'Ombrello, orologio e formiche' },
-  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.181, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
+  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.163, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
              speciale: 'Metodo di pagamento', avanti: 'Patria', ultimate: 'La macchina speciale', sotto: 'Bandiera, pugni e una macchina' },
   johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.971, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
              speciale: 'Braccio di Lego', avanti: 'Lego in culo', ultimate: 'Etapitron 3000', sotto: 'Scienziato, robot e pistola laser' },
-  cappels: { nome: 'Cappels', vel: 7, des: 6,  forza: 9, int: 12, car: 17, res: 13,  mana: 11, vita: 125, cm: 181, calma: true, portata: 1.2, peso: 0.92, fragile: 0.918, mano: 1.291, ama: [1, 0.9, 1], tiro: null,
+  cappels: { nome: 'Cappels', vel: 7, des: 6,  forza: 9, int: 12, car: 17, res: 13,  mana: 11, vita: 125, cm: 181, calma: true, portata: 1.2, peso: 0.92, fragile: 0.939, mano: 1.291, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Testa calda che mi gira', avanti: 'Extrabeat', ultimate: 'Il panino', sotto: 'Metrica, panino e una canna gigante' },
-  ricky:   { nome: 'Ricky',   vel: 7, des: 11,  forza: 12, int: 11, car: 8,  res: 11, mana: 15, vita: 115, cm: 180, portata: 1.25, peso: 1.05, fragile: 1.023, mano: 0.764, duro: 1.13, ama: [1.1, 0.8, 0.9], tiro: 'schizzo',
+  ricky:   { nome: 'Ricky',   vel: 7, des: 11,  forza: 12, int: 11, car: 8,  res: 11, mana: 15, vita: 115, cm: 180, portata: 1.25, peso: 1.05, fragile: 1.007, mano: 0.764, duro: 1.13, ama: [1.1, 0.8, 0.9], tiro: 'schizzo',
              speciale: 'Tavolozza', avanti: 'Chiamo ammio cuggino', ultimate: 'Capolavoro', sotto: 'Pennello, colore e un cugino' },
   emma:    { nome: 'Emma',    vel: 12, des: 15, forza: 9, int: 10, car: 10, res: 12, mana: 10, vita: 100, cm: 168, portata: 1.1, peso: 1, fragile: 1.002, mano: 0.848, duro: 0.92, ama: [1.1, 0.7, 0.8], tiro: 'unghia',
              speciale: 'Smalto fresco', avanti: 'Colpo alle spalle', ultimate: 'Manicure completa', sotto: 'Pelle nera e unghie affilate' },
@@ -33,7 +33,7 @@ SB.LOTTATORI = {
   lorenza: { nome: 'Lorenza', vel: 13, des: 14, forza: 4, int: 4, car: 11, res: 11, mana: 20, vita: 85, cm: 150, portata: 1.12, peso: 1, fragile: 0.849, mano: 1.522, duro: 1.1, bassa: 0.2, ama: [1.1, 0.9, 0.8], tiro: null,
              speciale: 'Quante volte', avanti: 'Festa a sorpresa', ultimate: 'Urli ripetuti', sotto: 'Piccola, rumorosa e instancabile' },
   // Kiai: karate veloce e palline che scoppiano
-  kiai:    { nome: 'Kiai', vel: 15, des: 17, forza: 6, int: 11, car: 16, res: 5, mana: 10, vita: 90, cm: 177, calma: true, vittoria: 5, portata: 1.22, peso: 1, fragile: 0.797, mano: 1.585, finale: 0.13, ama: [1, 0.8, 1.2], tiro: null,
+  kiai:    { nome: 'Kiai', vel: 15, des: 17, forza: 6, int: 11, car: 16, res: 5, mana: 10, vita: 90, cm: 177, calma: true, vittoria: 5, portata: 1.22, peso: 1, fragile: 0.802, mano: 1.585, finale: 0.13, ama: [1, 0.8, 1.2], tiro: null,
              speciale: 'Freestyle', avanti: 'Giocoleria pericolosa', ultimate: 'È qua la festa?', sotto: 'Karateka, giocoliere e rime taglienti' },
   // Peter: pistola da lontano, machete da vicino
   peter:   { nome: 'Peter', vel: 13, des: 16, forza: 8, int: 12, car: 12, res: 7, mana: 11, vita: 100, cm: 190, vittoria: 5.2, mira: 1.2, portata: 1.25, peso: 1, fragile: 1.112, mano: 0.616, ama: [1.1, 0.8, 0.9], tiro: 'sparo',
@@ -45,10 +45,10 @@ SB.LOTTATORI = {
   victor:  { nome: 'Victor', vel: 6, des: 5, forza: 7, int: 5, car: 18, res: 11, mana: 13, vita: 125, cm: 172, calma: true, vittoria: 5.2, portata: 1.2, peso: 0.835, fragile: 0.81, mano: 1.6, ama: [1.1, 0.9, 0.9], tiro: null,
              speciale: 'Frate ce li hai mille euro?', avanti: 'Scatola di cioccolatini', ultimate: 'Jackpot', sotto: 'Portatile, cioccolatini e slot' },
   // Etapo: il creatore dell'universo etapico. Non tocca terra, e si sblocca solo battendolo nella finale del Torneo
-  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.128, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
+  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.121, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Onniscenza', avanti: 'Arma dei fedeli', ultimate: 'La Rivelazione del Gran Zebb', sotto: 'Creatore dell\'universo etapico' },
   // Mubarak: capo delle ombre, boss del Torneo delle Ombre
-  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, combo: 0.84, peso: 1.48, fiato: 1.9, fragile: 1.416, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
+  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, combo: 0.84, peso: 1.48, fiato: 1.9, fragile: 1.43, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
              speciale: 'Zi Zi Zi', avanti: 'Ce l\'hai cendino?', ultimate: 'Tramando nelle ombre', sotto: 'Capo delle ombre, senza cendino' }
 };
 
@@ -57,7 +57,7 @@ SB.motore = (function () {
   const SCALA = [0, 1, 2, 3, 3.7, 4.4, 4.9];          // quanto vale una combo di 1, 2, 3... colpi
   const POTENZA = 0.8;                                    // taratura generale dei danni (pugni e parole insieme)
   // T = i tempi che tengono alla pari pugni e parole (provati facendo giocare il computer contro sé stesso)
-  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 2.75, dolce: 4, zucchero: 0.3, furto: 7, mille: 20, offesa: 3, slot: 10, slotCura: 22, scoperto: 3 };
+  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 2.75, dolce: 4, zucchero: 0.3, furto: 7, mille: 20, offesa: 3, slot: 10, slotCura: 22, scoperto: 3, confusione: 3.1 };
   const C = SB.LOTTATORI, BOSS = {};
 
   function lottatore(i, id) {
@@ -268,8 +268,8 @@ SB.motore = (function () {
       if (prima < 0.6 && F.t >= 0.6) { F.buff = { car: 0, res: 0, forza: 0, vel: 0, t: T.tavolozza * carisma(F), tipo: 'tavolozza' }; F.tinta = 0; P.ev.push({ e: 'potenzia', i: F.i, tipo: 'tavolozza' }); }
       if (F.t > 0.85) vai(F, 'fermo');
     },
-    cappels: function (P, F, O, prima) {                  // mossa verbale: l'avversario resta confuso 2 secondi
-      if (prima < 0.85 && F.t >= 0.85 && O.st !== 'ko') { O.confuso = 2 * carisma(F); O.para = false; P.ev.push({ e: 'confuso', i: O.i, x: O.x }); }
+    cappels: function (P, F, O, prima) {                  // Testa calda: interrompe quel che l'altro sta facendo, e per tre secondi abbondanti lo lascia confuso: comandi al contrario, niente attacchi e niente parata
+      if (prima < 0.85 && F.t >= 0.85 && O.st !== 'ko') { O.confuso = T.confusione * carisma(F); O.para = false; if (['colpo', 'calcio', 'spazzata', 'tiro', 'parola', 'lancetta', 'nero', 'avanti', 'speciale'].indexOf(O.st) >= 0 && O.y <= 0.05) { if (O.st === 'avanti' || O.st === 'speciale' || O.st === 'parola') P.ev.push({ e: 'interrotto', i: O.i, x: O.x, che: O.st }); vai(O, 'colpito'); O.durata = 0.4; O.vx = 0; O.fin = ''; O.gira = O.codaC = O.aSegno = false; } P.ev.push({ e: 'confuso', i: O.i, x: O.x }); }
       if (F.t > 1.15) vai(F, 'fermo');
     }
   };
@@ -433,13 +433,19 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
       if (F.n === 99 && F.t > (O.st === 'volato' || O.st === 'terra' ? 1.95 : 1.25)) vai(F, 'fermo');
     },
     cappels: function (P, F, O, prima, I) {               // raffica in sedicesimi: 4 colpi, e altri 4 per ogni Colpisci a tempo (fino a 12)
-      const Q = P.quarto / 4, A = 0.24;
-      if (F.t < A) { F.vx = Math.abs(F.x - O.x) > 1.0 ? F.lato * 5.4 : 0; if (I.colpo) F.primo = true; return; }
+      const Q = P.quarto / 4, d0 = Math.abs(F.x - O.x);
+      if (F.t <= DT * 1.5) F.da = 0;
+      if (!F.da) {      // prima gli arriva addosso, da qualunque distanza; se l'altro e' per terra aspetta che si rialzi, ma non piu' di tanto
+        F.lato = O.x >= F.x ? 1 : -1; F.vx = d0 > 1.0 ? F.lato * 6.6 : 0;
+        if (F.t < 0.24 || F.t < 0.62 && d0 > 1.12 || F.t < 0.9 && (O.st === 'terra' || O.st === 'rialza')) return;
+        F.da = F.t; if (['fermo', 'colpito', 'colpo', 'calcio', 'spazzata', 'parola', 'tiro', 'avanti', 'speciale'].indexOf(O.st) >= 0) O.inv = 0;      // la protezione dopo una combo non vale contro la raffica
+      }
+      const A = F.da;
       F.vx = Math.abs(F.x - O.x) > 1.05 && F.n > 0 ? F.lato * 2.4 : 0;
       if (I.colpo && F.aTempo) { const b = Math.round(battuta(P)); if (b !== F.battuta && F.max < 12) { F.battuta = b; F.max += 4; P.ev.push({ e: 'allunga', i: F.i, n: F.max }); } }
       if (F.n < F.max && F.t >= A + F.n * Q) {
         F.n++; const fine = F.n === F.max, d = pugno(F) * T.extra * F.base.mano * carisma(F) * (F.n > 4 ? 0.85 : 1) * (fine ? 1.6 : 1);
-        O.colpiPresi = 0; const si = colpisci(P, F, O, { portata: 1.35, danno: d, forte: fine, durata: 0.32, tipo: 'extra', sicuro: F.n > 1 });
+        O.colpiPresi = 0; const si = colpisci(P, F, O, { portata: 1.35, danno: d, forte: fine, durata: 0.32, tipo: 'extra', sicuro: true });
         if (F.st !== 'avanti') return;
         if (si) P.ev.push({ e: 'sillaba', i: F.i, n: F.n }); else { P.ev.push({ e: 'vuoto', i: F.i }); F.max = F.n; }
       }
