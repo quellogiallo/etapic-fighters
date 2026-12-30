@@ -31,6 +31,8 @@ SB.pose = (function () {
     etapo: fai({ y: 0.95, tx: 0.03, ty: -0.34, hx: 0.02, hy: 0.3, L: [0.2, 1.2, 0.4], R: [-0.27, 1.1, 0.28], f: [0.1, 0.15, 0.1], g: [-0.11, 0.18, -0.14], pl: 0.5, pr: 0.62 }),
     // Mubarak: largo e fermo, lo spadone basso davanti
     mubarak: fai({ y: 0.86, tx: 0.06, ty: -0.4, hx: 0.06, hy: 0.34, L: [0.12, 1.2, 0.34], R: [-0.22, 1.02, 0.3], a: 34 * G, b: -6 * G, f: [0.16, 0.077, 0.28], g: [-0.17, 0.077, -0.24] }),
+    // Victor: spalle larghe, il portatile chiuso pronto in mano
+    victor: fai({ y: 0.85, tx: 0.05, ty: -0.4, hx: 0.02, hy: 0.32, R: [-0.28, 1.1, 0.33], L: [0.2, 1.24, 0.36], a: 30 * G, b: -8 * G, f: [0.15, 0.077, 0.25], g: [-0.16, 0.077, -0.22] }),
     edo: fai({ y: 0.88, tx: 0.04, ty: -0.15, hy: 0.15, L: [0.3, 1.04, 0.26], R: [-0.3, 1.04, 0.24], f: [0.15, 0.077, 0.14], g: [-0.15, 0.077, -0.14] }),
     johan: fai({}), cappels: fai({ L: [0.12, 1.3, 0.34], R: [-0.2, 1.02, 0.3], a: 22 * G, b: -8 * G })
   };
@@ -50,6 +52,11 @@ SB.pose = (function () {
       [g('mubarak', { y: 0.82, R: [-0.4, 1.2, -0.02], a: 78 * G, b: -78 * G, ty: -0.85, tx: 0.08 }), g('mubarak', Object.assign({ y: 0.84, R: [0.04, 1.22, 0.5], a: 88 * G, b: 26 * G, ty: 0.6, tx: 0.18, pr: -0.5 }, avanti))],
       [g('mubarak', { y: 0.74, R: [-0.28, 0.82, 0.02], a: 150 * G, b: -14 * G, ty: -0.7, tx: 0.34, hx: -0.2 }), g('mubarak', { y: 0.96, R: [-0.08, 1.56, 0.44], a: 30 * G, b: 6 * G, ty: 0.4, tx: -0.12, hx: 0.1, f: avanti.f, g: avanti.g, pr: -0.6 })]]; },
     // spadata, schiaffone, spadata
+    // Victor: portatile di piatto dall'alto, rovescio, poi lo apre e lo richiude addosso all'altro
+    victor: function () { return [
+      [g('victor', { y: 0.9, R: [-0.32, 1.62, 0.04], a: -30 * G, b: -14 * G, L: [0.24, 1.22, 0.28], ty: -0.7, tx: -0.08 }), g('victor', Object.assign({ R: [-0.04, 1.3, 0.56], a: 92 * G, b: 10 * G, L: [0.36, 1.1, 0.06], ty: 0.35, tx: 0.24 }, avanti))],
+      [g('victor', { R: [0.16, 1.26, 0.38], a: 60 * G, b: 60 * G, L: [0.34, 1.1, 0.16], ty: 0.7, tx: 0.02 }), g('victor', Object.assign({ R: [-0.14, 1.42, 0.58], a: 86 * G, b: -24 * G, L: [0.32, 1.06, 0.1], ty: -0.5, tx: 0.14 }, avanti))],
+      [g('victor', { y: 0.86, R: [-0.3, 1.36, 0.16], a: 60 * G, b: -10 * G, L: [0.26, 1.34, 0.2], ty: -0.5, tx: -0.14 }), g('victor', Object.assign({ R: [-0.05, 1.42, 0.6], a: 90 * G, b: 8 * G, L: [0.16, 1.34, 0.56], ty: 0.15, tx: 0.24, pr: -0.5 }, avanti))]]; },
     kevin: function () { return [
       [g('kevin', { y: 0.9, R: [-0.3, 1.66, 0.02], a: -34 * G, b: -14 * G, L: [0.26, 1.24, 0.24], ty: -0.75, tx: -0.08 }), g('kevin', Object.assign({ R: [-0.02, 1.16, 0.56], a: 98 * G, b: 14 * G, L: [0.34, 1.1, 0.04], ty: 0.35, tx: 0.26 }, avanti))],
       [g('kevin', { L: [0.54, 1.52, -0.08], R: [-0.24, 1.02, 0.22], a: 40 * G, b: -20 * G, ty: 0.85, tx: -0.04 }), g('kevin', Object.assign({ L: [-0.16, 1.54, 0.56], R: [-0.38, 1.0, 0.0], a: 130 * G, b: -20 * G, ty: -0.85, tx: 0.16, hx: 0.05 }, avanti))],
@@ -114,7 +121,7 @@ SB.pose = (function () {
       [g('herzeg', { R: [-0.2, 1.42, 0.2], a: -28 * G, tx: -0.12 }), g('herzeg', Object.assign({ R: [-0.1, 1.08, 0.38], a: 84 * G, tx: 0.28, ty: -0.3 }, avanti))],
       [g('herzeg', { R: [-0.3, 1.1, 0.05], a: 70 * G, b: -30 * G, ty: -0.8, giro: 0 }), g('herzeg', { R: [-0.1, 1.25, 0.4], a: 78 * G, ty: 0.1, tx: 0.12, giro: Math.PI * 2, f: avanti.f, g: avanti.g })]]; }
   };
-  const C = { mubarak: colpi.mubarak(), etapo: colpi.etapo(), kevin: colpi.kevin(), genos: colpi.genos(), herzeg: colpi.herzeg(), ricky: colpi.ricky(), emma: colpi.emma(), arbi: colpi.arbi(), patryk: colpi.patryk(), von: colpi.von(), lorenza: colpi.lorenza(), kiai: colpi.kiai(), peter: colpi.peter(), johan: colpi.pugni('johan'), cappels: colpi.cappels() };
+  const C = { mubarak: colpi.mubarak(), etapo: colpi.etapo(), kevin: colpi.kevin(), victor: colpi.victor(), genos: colpi.genos(), herzeg: colpi.herzeg(), ricky: colpi.ricky(), emma: colpi.emma(), arbi: colpi.arbi(), patryk: colpi.patryk(), von: colpi.von(), lorenza: colpi.lorenza(), kiai: colpi.kiai(), peter: colpi.peter(), johan: colpi.pugni('johan'), cappels: colpi.cappels() };
 
   const parata = {
     // Genos apre l'ombrello davanti a se'
@@ -137,6 +144,8 @@ SB.pose = (function () {
     // Kevin tiene la spada di traverso, una mano sulla lama
     etapo: g('etapo', { y: 0.92, L: [0.05, 1.46, 0.4], R: [-0.1, 1.24, 0.44], tx: 0.02, ty: -0.1, hx: 0.12, hy: 0.05 }),
     mubarak: g('mubarak', { y: 0.82, R: [-0.32, 1.14, 0.42], L: [0.2, 1.5, 0.34], a: 10 * G, b: 52 * G, tx: 0.12, ty: 0, hx: 0.16, hy: 0 }),
+    // Victor alza il portatile come uno scudo
+    victor: g('victor', { y: 0.81, R: [-0.07, 1.3, 0.42], a: 4 * G, b: 6 * G, L: [0.16, 1.42, 0.36], tx: 0.12, ty: -0.05, hx: 0.2, hy: 0 }),
     kevin: g('kevin', { y: 0.82, R: [-0.33, 1.2, 0.42], L: [0.2, 1.42, 0.32], a: 10 * G, b: 58 * G, tx: 0.14, ty: 0, hx: 0.14, hy: 0 }),
     // Johan e Cappels si coprono col braccio
     johan: g('johan', { y: 0.82, R: [-0.03, 1.6, 0.34], L: [0.1, 1.24, 0.3], tx: 0.18, ty: 0.12, hx: 0.3, hy: -0.1 }),
@@ -211,7 +220,7 @@ SB.pose = (function () {
   A.etapo = altre('etapo'); A.etapo.salto = g('etapo', { y: 1.0, tx: -0.05, ty: -0.1, hx: -0.1, L: [0.46, 1.36, 0.1], R: [-0.46, 1.36, 0.1], f: [0.1, 0.24, 0.02], g: [-0.1, 0.36, -0.2], pl: 0.8, pr: 0.9 });
   A.etapo.giu = g('etapo', { y: 0.5, z: -0.04, bx: 0.1, tx: 0.42, ty: 0, hx: -0.36, hy: 0.1, L: [0.2, 0.86, 0.34], R: [-0.24, 0.8, 0.28], f: [0.2, 0.1, 0.3], g: [-0.2, 0.16, 0.16], pl: 0.5, pr: 0.5 });      // si siede a mezz'aria
   A.mubarak = altre('mubarak'); A.mubarak.vince = g('mubarak', { y: 0.93, z: 0, tx: -0.04, ty: 0, hx: 0.14, hy: 0.1, R: [-0.02, 1.2, 0.36], a: 176 * G, b: 0, L: [0.03, 1.3, 0.34], f: [0.17, 0.077, 0.08], g: [-0.17, 0.077, -0.05] });
-  A.arbi = altre('arbi'); A.kevin = altre('kevin'); A.edo = altre('edo');
+  A.arbi = altre('arbi'); A.kevin = altre('kevin'); A.victor = altre('victor'); A.edo = altre('edo');
   A.kevin.vince = g('kevin', { y: 0.95, z: 0, tx: -0.24, ty: 0, hx: -0.2, hy: 0, L: [0.24, 0.99, -0.03], R: [-0.24, 0.99, -0.03], f: [0.15, 0.077, 0.07], g: [-0.15, 0.077, -0.04] });
   A.edo.carica0 = g('edo', { y: 0.78, tx: 0.24, ty: -0.9, L: [-0.06, 1.02, 0.16], R: [-0.42, 0.98, -0.16], f: avanti.f, g: avanti.g });
   A.edo.lancia = g('edo', { y: 0.84, tx: 0.18, ty: 0.3, hx: -0.06, hy: -0.1, L: [0.16, 1.46, 0.56], R: [-0.14, 1.5, 0.58], f: avanti.f, g: avanti.g });
@@ -287,6 +296,26 @@ SB.pose = (function () {
     riceveE: g('etapo', { y: 0.98, tx: -0.12, ty: -0.25, hx: -0.3, hy: 0.15, R: [-0.4, 1.82, 0.24], L: [0.42, 1.0, 0.08], a: 0, b: -4 * G, f: [0.09, 0.18, 0.02], g: [-0.09, 0.26, -0.14], pl: 0.75, pr: 0.85 }),
     tieneE: g('etapo', { y: 0.96, tx: -0.08, ty: 0.05, hx: -0.06, hy: 0, R: [-0.46, 1.2, 0.22], L: [0.46, 1.16, 0.2], a: -2 * G, b: -6 * G, f: [0.09, 0.17, 0.02], g: [-0.08, 0.24, -0.1], pl: 0.75, pr: 0.85 }),
     benedice: g('etapo', { y: 0.95, tx: 0.06, ty: 0.15, hx: 0.16, hy: 0, R: [-0.12, 1.46, 0.6], L: [0.44, 1.16, 0.16], f: [0.09, 0.17, 0.02], g: [-0.09, 0.22, -0.1], pl: 0.7, pr: 0.8 }),
+    // Victor: porge la scatola, si offende, chiede soldi, abbraccia e svuota le tasche, gira la slot
+    porgeV0: g('victor', { y: 0.88, tx: -0.02, ty: -0.1, hx: 0.05, hy: 0.1, L: [0.2, 1.08, 0.3], R: [-0.36, 0.98, 0.0], a: 160 * G, b: -10 * G, f: [0.13, 0.077, 0.14], g: [-0.14, 0.077, -0.12] }),
+    porgeV1: g('victor', { y: 0.88, tx: 0.14, ty: -0.25, hx: -0.1, hy: 0.25, L: [0.1, 1.2, 0.56], R: [-0.38, 0.98, -0.02], a: 160 * G, b: -10 * G, f: [0.13, 0.077, 0.26], g: [-0.14, 0.077, -0.2] }),
+    offesoV: g('victor', { y: 0.92, bx: -0.05, tx: -0.2, ty: 0.05, hx: -0.12, hy: 0.35, L: [0.46, 1.36, 0.16], R: [-0.44, 1.3, 0.06], a: 30 * G, b: -30 * G, f: [0.14, 0.077, 0.12], g: [-0.15, 0.077, -0.12] }),
+    chiedeV0: g('victor', { y: 0.86, tx: 0.16, ty: -0.2, hx: 0.0, hy: 0.2, L: [0.14, 1.14, 0.48], R: [-0.36, 1.0, 0.06], a: 150 * G, b: -10 * G }),
+    chiedeV1: g('victor', { y: 0.87, tx: 0.12, ty: -0.3, hx: -0.08, hy: 0.3, tz: 0.06, L: [0.12, 1.24, 0.52], R: [-0.36, 1.0, 0.06], a: 150 * G, b: -10 * G }),
+    correV: g('victor', { y: 0.82, tx: 0.34, ty: -0.3, hx: -0.16, L: [0.06, 1.42, 0.62], R: [-0.4, 1.06, -0.06], a: 140 * G, b: -14 * G, f: avanti.f, g: avanti.g }),
+    svuotaV0: g('victor', { y: 0.86, tx: 0.24, ty: 0.15, hx: 0.12, hy: 0.35, L: [0.18, 1.5, 0.56], R: [-0.14, 0.98, 0.5], a: 0, b: 0, f: [0.13, 0.077, 0.18], g: [-0.14, 0.077, -0.18] }),
+    svuotaV1: g('victor', { y: 0.86, tx: 0.16, ty: -0.2, hx: 0.24, hy: 0.0, L: [0.18, 1.5, 0.54], R: [-0.26, 1.02, 0.2], a: 0, b: 0, f: [0.13, 0.077, 0.18], g: [-0.14, 0.077, -0.18] }),
+    levaV0: g('victor', { y: 0.92, z: 0, tx: -0.12, ty: 0, hx: -0.4, hy: 0.05, L: [0.34, 1.86, 0.18], R: [-0.36, 1.06, 0.2], a: 40 * G, b: -14 * G, f: [0.14, 0.077, 0.1], g: [-0.14, 0.077, -0.08] }),
+    levaV1: g('victor', { y: 0.84, z: 0, tx: 0.08, ty: 0, hx: -0.42, hy: 0.05, L: [0.32, 1.18, 0.34], R: [-0.36, 1.06, 0.2], a: 40 * G, b: -14 * G, f: [0.14, 0.077, 0.12], g: [-0.14, 0.077, -0.1] }),
+    speraV: g('victor', { y: 0.86, z: 0, tx: -0.04, ty: 0, hx: -0.42, hy: 0, L: [0.12, 1.4, 0.34], R: [-0.3, 1.1, 0.24], a: 30 * G, b: -10 * G, f: [0.13, 0.077, 0.1], g: [-0.13, 0.077, -0.08] }),
+    vintoV: g('victor', { y: 0.95, z: 0, tx: -0.2, ty: 0, hx: -0.3, hy: 0, L: [0.42, 1.82, 0.1], R: [-0.42, 1.78, 0.1], a: 0, b: -20 * G, f: [0.17, 0.077, 0.08], g: [-0.17, 0.077, -0.06] }),
+    persoV: g('victor', { y: 0.82, z: 0, tx: 0.34, ty: 0, hx: 0.42, hy: 0, L: [0.12, 1.58, 0.3], R: [-0.3, 0.98, 0.2], a: 150 * G, b: -10 * G, f: [0.13, 0.077, 0.1], g: [-0.13, 0.077, -0.08] }),
+    scriveV0: g('victor', { y: 0.92, z: 0, tx: 0.1, ty: 0, hx: 0.42, hy: 0.05, L: [0.1, 1.18, 0.36], R: [-0.05, 1.3, 0.38], f: [0.14, 0.077, 0.06], g: [-0.14, 0.077, -0.04] }),
+    scriveV1: g('victor', { y: 0.92, z: 0, tx: 0.1, ty: 0, hx: 0.42, hy: 0.0, L: [0.1, 1.18, 0.36], R: [0.05, 1.24, 0.38], f: [0.14, 0.077, 0.06], g: [-0.14, 0.077, -0.04] }),
+    chinoV: g('victor', { y: 0.5, z: -0.06, tx: 0.62, ty: 0, hx: -0.1, hy: 0, L: [0.26, 0.62, 0.26], R: [-0.03, 0.5, 0.6], f: [0.17, 0.077, 0.2], g: [-0.18, 0.15, -0.24], pr: -0.8 }),
+    zittoV: g('victor', { y: 0.92, z: 0, tx: 0.08, ty: 0.1, hx: 0.04, hy: 0.05, L: [0.32, 1.04, 0.14], R: [-0.015, 1.425, 0.27], f: [0.14, 0.077, 0.06], g: [-0.14, 0.077, -0.04] }),
+    puntaV0: g('victor', { y: 0.92, z: 0, tx: 0.2, ty: 0.1, hx: 0.0, hy: 0.1, L: [0.22, 1.32, 0.34], R: [-0.24, 1.38, 0.3], f: [0.1, 0.42, 0.3], g: [-0.09, 0.15, -0.02], pl: -0.5, pr: -0.95 }),
+    puntaV1: g('victor', { y: 0.92, z: 0, tx: 0.2, ty: -0.1, hx: 0.0, hy: -0.1, L: [0.24, 1.38, 0.3], R: [-0.22, 1.32, 0.34], f: [0.09, 0.15, -0.02], g: [-0.1, 0.42, 0.3], pl: -0.95, pr: -0.5 }),
     acciuffa: g('kevin', { y: 0.82, tx: 0.32, ty: -0.35, hx: -0.1, L: [0.04, 1.42, 0.64], R: [-0.36, 1.02, -0.12], a: 146 * G, b: -14 * G, f: avanti.f, g: avanti.g }),
     girala: g('kevin', { y: 0.86, tx: 0.1, ty: 0.25, L: [0.2, 1.42, 0.52], R: [-0.4, 1.06, -0.04], a: 130 * G, b: -20 * G, f: [0.13, 0.077, 0.2], g: [-0.14, 0.077, -0.3] }),
     pedata0: g('kevin', { y: 0.87, bx: -0.08, tx: -0.06, ty: -0.1, hx: 0.12, L: [0.34, 1.34, 0.24], R: [-0.42, 1.16, 0.0], a: 60 * G, b: -40 * G, f: [0.1, 0.077, 0.02], g: [-0.1, 0.6, -0.34], pr: -0.9 }),
@@ -503,6 +532,7 @@ SB.pose = (function () {
   const ritratti = {
     mubarak: g('mubarak', { y: 0.93, z: 0, tx: 0.02, ty: -0.18, hx: 0.1, hy: 0.16, L: [0.28, 1.02, 0.14], R: [-0.32, 1.02, 0.28], a: 30 * G, b: -26 * G, f: [0.14, 0.077, 0.12], g: [-0.15, 0.077, -0.1] }),
     etapo: g('etapo', { y: 0.95, tx: -0.02, ty: -0.12, hx: -0.02, hy: 0.14, L: [0.38, 1.1, 0.22], R: [-0.38, 1.16, 0.26] }),
+    victor: g('victor', { y: 0.9, ty: -0.12, tx: 0, hy: 0.12, hx: -0.03, L: [0.3, 1.0, 0.14], R: [-0.33, 1.12, 0.28], a: 14 * G, b: -8 * G, f: [0.14, 0.077, 0.1], g: [-0.14, 0.077, -0.08] }),
     kevin: g('kevin', { y: 0.92, ty: -0.15, tx: 0, hy: 0.15, hx: -0.05, L: [0.26, 1.02, 0.12], R: [-0.32, 1.12, 0.26], a: 12 * G, b: -10 * G, f: [0.14, 0.077, 0.1], g: [-0.14, 0.077, -0.08] }),
     peter: g('peter', { y: 0.92, ty: -0.2, tx: 0, hy: 0.22, hx: -0.03, L: [0.31, 1.0, 0.06], R: [-0.26, 1.12, 0.3], a: 58 * G, b: -4 * G, f: [0.12, 0.077, 0.12], g: [-0.13, 0.077, -0.08] }),
     kiai: g('kiai', { y: 0.88, ty: -0.25, tx: 0.02, hy: 0.24, hx: 0.02, L: [0.12, 1.34, 0.4], R: [-0.2, 1.02, 0.12], f: [0.12, 0.077, 0.18], g: [-0.13, 0.077, -0.14] }),
@@ -525,6 +555,9 @@ SB.pose = (function () {
     // Mubarak: le mani sullo spadone piantato, la testa bassa; poi la alza e gli occhi bruciano di nero
     mubarak: [g('mubarak', { y: 0.935, z: 0, tx: 0.1, ty: 0, hx: 0.26, hy: 0, R: [-0.02, 1.2, 0.36], a: 176 * G, b: 0, L: [0.03, 1.3, 0.34], f: [0.17, 0.077, 0.08], g: [-0.17, 0.077, -0.05] }),
       g('mubarak', { y: 0.945, z: 0, tx: -0.04, ty: 0.05, hx: -0.04, hy: 0.1, R: [-0.02, 1.2, 0.36], a: 176 * G, b: 0, L: [0.03, 1.3, 0.34], f: [0.17, 0.077, 0.08], g: [-0.17, 0.077, -0.05] })],
+    // Victor fa vedere la slot sul portatile, tira la leva immaginaria ed esulta
+    victor: [g('victor', { y: 0.94, z: 0, tx: 0.02, ty: 0.05, hx: 0.1, hy: 0.15, L: [0.2, 1.02, 0.42], R: [-0.2, 1.02, 0.42], a: 0, b: 0, f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.04] }),
+      g('victor', { y: 0.95, z: 0, tx: -0.06, ty: -0.1, hx: -0.08, hy: 0.2, L: [0.34, 1.72, 0.2], R: [-0.32, 1.06, 0.24], a: 20 * G, b: -12 * G, f: [0.15, 0.077, 0.08], g: [-0.15, 0.077, -0.05] })],
     // Kevin sta li' tranquillo, si accorge di chi gioca, gli fa il dito medio e poi fa il galletto
     kevin: [g('kevin', { y: 0.948, z: 0, tx: 0.0, ty: 0.12, hx: 0.02, hy: 0.45, L: [0.33, 0.93, 0.07], R: [-0.33, 0.92, 0.05], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.03] }),
       g('kevin', { y: 0.952, z: 0, tx: -0.05, ty: 0.0, hx: -0.12, hy: 0.0, L: [0.36, 0.97, 0.08], R: [-0.36, 0.97, 0.06], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.03] }),
@@ -579,6 +612,9 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
   const balli = {
     // Mubarak non balla: la spada piantata, le braccia che chiamano le ombre, e lo spadone in spalla
     mubarak: [speciali.trama0, su('mubarak', { y: 0.95, tx: -0.14, hx: -0.16, L: [0.56, 1.5, 0.2], R: [-0.56, 1.5, 0.2], a: 0, b: -20 * G, f: [0.18, 0.077, 0.08], g: [-0.18, 0.077, -0.06] }), speciali.spallaM],
+    // Victor molleggia col portatile in mano, e alla fine fa piovere banconote
+    victor: [su('victor', { y: 0.9, tz: 0.1, L: [0.34, 1.62, 0.24], R: [-0.32, 1.08, 0.26], a: 20 * G, b: -10 * G, hy: 0.15, f: [0.16, 0.077, 0.06], g: [-0.16, 0.077, -0.02] }), su('victor', { y: 0.88, tz: -0.1, L: [0.32, 1.2, 0.34], R: [-0.36, 1.46, 0.22], a: 20 * G, b: -14 * G, hy: -0.15, f: [0.16, 0.077, 0.06], g: [-0.16, 0.077, -0.02] }),
+      su('victor', { y: 0.95, tx: -0.12, hx: -0.2, L: [0.24, 1.66, 0.36], R: [-0.36, 1.02, 0.18], a: 150 * G, b: -10 * G, f: [0.17, 0.077, 0.08], g: [-0.17, 0.077, -0.05] })],
     // Il galletto: gomiti che sbattono come ali, testa che becca, ginocchia alte, e alla fine il dito medio a chi guarda
     etapo: [su('etapo', { y: 0.97, tx: -0.1, ty: 0, hx: -0.05, hy: 0, L: [0.5, 1.1, 0.16], R: [-0.5, 1.1, 0.16], f: [0.09, 0.17, 0.02], g: [-0.08, 0.24, -0.1], pl: 0.75, pr: 0.85 }), su('etapo', { y: 0.99, tx: -0.24, ty: 0, hx: -0.34, hy: 0, L: [0.62, 1.56, 0.06], R: [-0.62, 1.56, 0.06], f: [0.08, 0.16, 0], g: [-0.07, 0.27, -0.14], pl: 0.85, pr: 0.95 })],
     kevin: [su('kevin', { y: 0.88, tx: 0.08, L: [0.33, 1.2, 0.2], R: [-0.33, 1.2, 0.2], f: [0.14, 0.4, 0.26], g: [-0.13, 0.077, -0.02], pl: 0.3 }), su('kevin', { y: 0.88, tx: 0.08, L: [0.33, 1.2, 0.2], R: [-0.33, 1.2, 0.2], f: [0.13, 0.077, -0.02], g: [-0.14, 0.4, 0.26], pr: 0.3 }),

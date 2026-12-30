@@ -45,7 +45,7 @@ SB.suoni = (function () {
   let rumoreB = null;
   function tono(f0, f1, d, v, tipo, q, dest) { const t = C.currentTime + (q || 0), o = C.createOscillator(), g = C.createGain(); o.type = tipo || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(dest || uscita); o.start(t); o.stop(t + d + 0.02); }
   function rumore(f0, f1, d, v, tipo, q, dest, ris) { const t = C.currentTime + (q || 0), s = C.createBufferSource(), f = C.createBiquadFilter(), g = C.createGain(); s.buffer = rumoreB; s.loop = true; f.type = tipo || 'bandpass'; f.Q.value = ris || 1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + d); s.connect(f); f.connect(g); g.connect(dest || uscita); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.02); }
-  const VOCE = { genos: 118, herzeg: 78, johan: 150, cappels: 132, ricky: 124, emma: 215, arbi: 138, patryk: 126, von: 108, lorenza: 285, kiai: 132, peter: 112, kevin: 120, etapo: 104, mubarak: 88 };
+  const VOCE = { genos: 118, herzeg: 78, johan: 150, cappels: 132, ricky: 124, emma: 215, arbi: 138, patryk: 126, von: 108, lorenza: 285, kiai: 132, peter: 112, kevin: 120, etapo: 104, mubarak: 88, victor: 122 };
   // finche' non ci sono le registrazioni: un borbottio con il tono di ognuno
   function borbotta(id, d) { let t = 0; while (t < d) { const f = VOCE[id] * (0.85 + Math.random() * 0.5), l = 0.06 + Math.random() * 0.06, q = C.currentTime + t, o = C.createOscillator(), b = C.createBiquadFilter(), g = C.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, q); o.frequency.linearRampToValueAtTime(f * 0.88, q + l); b.type = 'bandpass'; b.Q.value = 4; b.frequency.value = 450 + Math.random() * 1500; g.gain.setValueAtTime(0.0001, q); g.gain.linearRampToValueAtTime(0.5, q + 0.012); g.gain.linearRampToValueAtTime(0.0001, q + l); o.connect(b); b.connect(g); g.connect(uscita); o.start(q); o.stop(q + l + 0.02); t += l + 0.025 + Math.random() * 0.03; } }
   const S = {
@@ -56,6 +56,18 @@ SB.suoni = (function () {
     lama: function () { rumore(5200, 2200, 0.05, 0.35, 'highpass'); tono(130, 60, 0.07, 0.5); },
     laser: function () { tono(1900, 240, 0.2, 0.22, 'sawtooth'); },
     raggio: function () { tono(320, 900, 0.22, 0.2, 'square'); tono(640, 1800, 0.2, 0.12, 'sawtooth'); },
+    // Victor: scatola, banconote, registratore di cassa, slot
+    scatolaV: function () { rumore(1800, 900, 0.1, 0.4, 'bandpass'); [784, 988, 1175].forEach(function (f, i) { tono(f, f, 0.16, 0.1, 'triangle', 0.14 + i * 0.06); }); },
+    bancV: function (n) { rumore(3200 + (n || 0) * 260, 6200, 0.07, 0.5, 'bandpass', 0, null, 1.4); rumore(5200, 2600, 0.06, 0.35, 'highpass', 0.05); },
+    cassaV: function () { rumore(1500, 500, 0.06, 0.7, 'lowpass'); tono(1760, 1750, 0.5, 0.24, 'triangle', 0.07); tono(2637, 2630, 0.55, 0.16, 'triangle', 0.07); for (let i = 0; i < 7; i++) tono(2900 + (i * 613) % 1500, 2700, 0.06, 0.09, 'triangle', 0.16 + i * 0.045); },
+    slotV: function () { tono(150, 90, 0.12, 0.6); rumore(1600, 600, 0.09, 0.6, 'bandpass'); for (let i = 0; i < 24; i++) { const q = 0.12 + i * 0.062; tono(620 + (i % 4) * 130, 600 + (i % 4) * 130, 0.035, 0.12, 'square', q); rumore(2400, 1600, 0.02, 0.2, 'bandpass', q + 0.03); } },
+    rulloV: function (n) { tono(210, 80, 0.11, 0.8); rumore(2200, 500, 0.07, 0.7, 'lowpass'); tono(660 + n * 165, 660 + n * 165, 0.16, 0.2, 'square', 0.02); },
+    jackpotV: function () { for (let i = 0; i < 16; i++) tono([1047, 1319, 1568, 2093][i % 4], [1047, 1319, 1568, 2093][i % 4], 0.09, 0.17, 'square', i * 0.075); for (let i = 0; i < 30; i++) tono(2300 + (i * 733) % 2200, 2200, 0.06, 0.09, 'triangle', 0.1 + i * 0.045); rumore(6000, 9000, 1.2, 0.16, 'highpass'); },
+    persoV: function () { [392, 370, 349, 294].forEach(function (f, i) { tono(f, i === 3 ? f * 0.8 : f, i === 3 ? 0.55 : 0.17, 0.26, 'sawtooth', 0.3 + i * 0.19); }); },
+    scriveV: function () { for (let i = 0; i < 9; i++) rumore(3600 + (i % 3) * 700, 2700, 0.055, 0.3, 'bandpass', i * 0.075, null, 3); },
+    pacca9: function () { rumore(1500, 400, 0.08, 0.8, 'lowpass'); tono(180, 90, 0.08, 0.5); rumore(4200, 2600, 0.12, 0.2, 'highpass', 0.05); },
+    zittoV: function () { rumore(5200, 6400, 0.42, 0.34, 'bandpass', 0.05, null, 1.2); },
+    puntaV: function () { tono(1250, 1500, 0.06, 0.1, 'sine'); rumore(700, 350, 0.06, 0.35, 'lowpass'); },
     // la luce di Etapo: cori di seni accordati, soffi e botte profonde
     // Mubarak: sussurri, tasche, accendino, il demone, l'ombra
     ziziM: function () { for (let i = 0; i < 6; i++) { const q = i * 0.3; rumore(6200 + (i % 2) * 900, 4300, 0.17, 0.42, 'bandpass', q, null, 6); tono(210 - i * 6, 330 - i * 5, 0.15, 0.2, 'sawtooth', q + 0.02); tono(105, 98, 0.24, 0.24, 'sine', q); } },

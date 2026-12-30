@@ -11,11 +11,11 @@ SB.STROFE = {
 };
 
 SB.LOTTATORI = {
-  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 1.002, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
+  genos:   { nome: 'Genos',   vel: 8, des: 11, forza: 3,  int: 15, car: 19, res: 10, mana: 17, vita: 95,  cm: 178, mira: 0.5, vittoria: 9.4, portata: 1.25,  peso: 1.08, fragile: 0.984, mano: 0.785, duro: 1.09, ama: [0.8, 0.7, 1.8], tiro: 'raggio', spara: 1.9, ricarica: 2.4, lontano: 0.4,
              speciale: 'Colonia di formiche', avanti: 'Ambra', ultimate: 'Tuttogiallo', sotto: 'Ombrello, orologio e formiche' },
-  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.185, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
+  herzeg:  { nome: 'Herzeg',  vel: 9, des: 8,  forza: 17, int: 15, car: 5,  res: 16, mana: 3,  vita: 135, cm: 190, portata: 1.2,  peso: 1.36, fiato: 2.6, fragile: 1.181, mano: 0.531, mezza: true, duro: 0.88, ama: [1.3, 0.3, 0.7], tiro: null,
              speciale: 'Metodo di pagamento', avanti: 'Patria', ultimate: 'La macchina speciale', sotto: 'Bandiera, pugni e una macchina' },
-  johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.991, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
+  johan:   { nome: 'Johan',   vel: 6, des: 6,  forza: 10, int: 17, car: 18, res: 8, mana: 14, vita: 105, cm: 181, vittoria: 5.6, portata: 1.18, peso: 0.87, fragile: 0.971, mano: 1.081, mira: 1.1, duro: 1.03, ama: [0.9, 1, 1], tiro: 'laser',
              speciale: 'Braccio di Lego', avanti: 'Lego in culo', ultimate: 'Etapitron 3000', sotto: 'Scienziato, robot e pistola laser' },
   cappels: { nome: 'Cappels', vel: 7, des: 6,  forza: 9, int: 12, car: 17, res: 13,  mana: 11, vita: 125, cm: 181, calma: true, portata: 1.2, peso: 0.92, fragile: 0.918, mano: 1.291, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Testa calda che mi gira', avanti: 'Extrabeat', ultimate: 'Il panino', sotto: 'Metrica, panino e una canna gigante' },
@@ -23,29 +23,32 @@ SB.LOTTATORI = {
              speciale: 'Tavolozza', avanti: 'Chiamo ammio cuggino', ultimate: 'Capolavoro', sotto: 'Pennello, colore e un cugino' },
   emma:    { nome: 'Emma',    vel: 12, des: 15, forza: 9, int: 10, car: 10, res: 12, mana: 10, vita: 100, cm: 168, portata: 1.1, peso: 1, fragile: 1.002, mano: 0.848, duro: 0.92, ama: [1.1, 0.7, 0.8], tiro: 'unghia',
              speciale: 'Smalto fresco', avanti: 'Colpo alle spalle', ultimate: 'Manicure completa', sotto: 'Pelle nera e unghie affilate' },
-  arbi:    { nome: 'Arbi',    vel: 14, des: 12, forza: 4, int: 2, car: 18, res: 5, mana: 15, vita: 90, cm: 188, portata: 3.8, peso: 0.7, fiato: 0.6, fragile: 0.74, mano: 2.25, ama: [1.2, 0.8, 0.6], tiro: null,
+  arbi:    { nome: 'Arbi',    vel: 14, des: 12, forza: 4, int: 2, car: 18, res: 5, mana: 15, vita: 90, cm: 188, portata: 3.8, peso: 0.7, fiato: 0.6, fragile: 0.735, mano: 2.25, ama: [1.2, 0.8, 0.6], tiro: null,
              speciale: 'Adesso ti spiego', avanti: "C'est Facil", ultimate: 'Il potere della bike life', sotto: 'La faccia arriva dappertutto' },
   patryk:  { nome: 'La Patatrakasa', vel: 9, des: 13, forza: 5, int: 9, car: 4, res: 8, mana: 12, vita: 95, cm: 178, portata: 1.18, peso: 1, fragile: 0.784, mano: 1.781, barra: 0.35, ama: [1.1, 0.7, 0.9], tiro: null, shot: { vel: 3, forza: 4, car: 4 },
              scambio: true, speciale: 'Coltellino svizzero', avanti: 'Cicchetto', ultimate: 'UAHUUUU', sotto: 'Timido, finché non beve' },
-  von:     { nome: 'Von', vel: 8, des: 8, forza: 2, int: 20, car: 19, res: 8, mana: 18, vita: 95, cm: 169, vittoria: 5.3, portata: 1.24, peso: 1, fragile: 0.841, mano: 1.505, duro: 1.06, ama: [1.1, 0.8, 0.9], tiro: null,
+  von:     { nome: 'Von', vel: 8, des: 8, forza: 2, int: 20, car: 19, res: 8, mana: 18, vita: 95, cm: 169, vittoria: 5.3, portata: 1.24, peso: 1, fragile: 0.832, mano: 1.505, duro: 1.06, ama: [1.1, 0.8, 0.9], tiro: null,
              speciale: 'Bomba Maradona', avanti: 'Speed', ultimate: 'Bibbia Etapica', sotto: 'Artificiere in bianco e nero' },
   // Lorenza: solo calci, e i colpi alti ogni tanto le passano sopra ("bassa" e' la probabilita')
   lorenza: { nome: 'Lorenza', vel: 13, des: 14, forza: 4, int: 4, car: 11, res: 11, mana: 20, vita: 85, cm: 150, portata: 1.12, peso: 1, fragile: 0.849, mano: 1.522, duro: 1.1, bassa: 0.2, ama: [1.1, 0.9, 0.8], tiro: null,
              speciale: 'Quante volte', avanti: 'Festa a sorpresa', ultimate: 'Urli ripetuti', sotto: 'Piccola, rumorosa e instancabile' },
   // Kiai: karate veloce e palline che scoppiano
-  kiai:    { nome: 'Kiai', vel: 15, des: 17, forza: 6, int: 11, car: 16, res: 5, mana: 10, vita: 90, cm: 177, calma: true, vittoria: 5, portata: 1.22, peso: 1, fragile: 0.812, mano: 1.585, finale: 0.13, ama: [1, 0.8, 1.2], tiro: null,
+  kiai:    { nome: 'Kiai', vel: 15, des: 17, forza: 6, int: 11, car: 16, res: 5, mana: 10, vita: 90, cm: 177, calma: true, vittoria: 5, portata: 1.22, peso: 1, fragile: 0.797, mano: 1.585, finale: 0.13, ama: [1, 0.8, 1.2], tiro: null,
              speciale: 'Freestyle', avanti: 'Giocoleria pericolosa', ultimate: 'È qua la festa?', sotto: 'Karateka, giocoliere e rime taglienti' },
   // Peter: pistola da lontano, machete da vicino
-  peter:   { nome: 'Peter', vel: 13, des: 16, forza: 8, int: 12, car: 12, res: 7, mana: 11, vita: 100, cm: 190, vittoria: 5.2, mira: 1.2, portata: 1.25, peso: 1, fragile: 1.119, mano: 0.616, ama: [1.1, 0.8, 0.9], tiro: 'sparo',
+  peter:   { nome: 'Peter', vel: 13, des: 16, forza: 8, int: 12, car: 12, res: 7, mana: 11, vita: 100, cm: 190, vittoria: 5.2, mira: 1.2, portata: 1.25, peso: 1, fragile: 1.112, mano: 0.616, ama: [1.1, 0.8, 0.9], tiro: 'sparo',
              speciale: 'Kalash bosniaco', avanti: 'Lanciafiamme Homemade', ultimate: 'Raffica di ragnatele', sotto: 'Alto, svelto e armato male' },
   // Kevin: spadate di rame e schiaffoni, uno dopo l'altro
-  kevin:   { nome: 'Kevin', vel: 8, des: 11, forza: 15, int: 5, car: 16, res: 8, mana: 8, vita: 110, cm: 178, vittoria: 5, portata: 1.24, peso: 1.04, fragile: 1.03, mano: 0.717, ama: [1.2, 0.8, 1], tiro: null,
+  kevin:   { nome: 'Kevin', vel: 8, des: 11, forza: 15, int: 5, car: 16, res: 8, mana: 8, vita: 110, cm: 178, vittoria: 5, portata: 1.24, peso: 1.04, fragile: 1.028, mano: 0.717, ama: [1.2, 0.8, 1], tiro: null,
              speciale: 'Calvin Klein', avanti: 'Calci nel culo', ultimate: 'Tempesta di rame', sotto: 'Spada di rame e schiaffoni' },
+  // Victor: portatile, cioccolatini e slot. Lento, ma il Carisma fa tutto il lavoro
+  victor:  { nome: 'Victor', vel: 6, des: 5, forza: 7, int: 5, car: 18, res: 11, mana: 13, vita: 125, cm: 172, calma: true, vittoria: 5.2, portata: 1.2, peso: 0.835, fragile: 0.81, mano: 1.6, ama: [1.1, 0.9, 0.9], tiro: null,
+             speciale: 'Frate ce li hai mille euro?', avanti: 'Scatola di cioccolatini', ultimate: 'Jackpot', sotto: 'Portatile, cioccolatini e slot' },
   // Etapo: il creatore dell'universo etapico. Non tocca terra, e si sblocca solo battendolo nella finale del Torneo
-  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.143, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
+  etapo:   { nome: 'Etapo', vel: 8, des: 8, forza: 12, int: 19, car: 18, res: 10, mana: 17, vita: 115, cm: 185, vola: true, vittoria: 5.4, portata: 1.24, peso: 1, fragile: 1.128, mano: 0.499, ama: [1, 0.9, 1], tiro: null,
              speciale: 'Onniscenza', avanti: 'Arma dei fedeli', ultimate: 'La Rivelazione del Gran Zebb', sotto: 'Creatore dell\'universo etapico' },
   // Mubarak: capo delle ombre, boss del Torneo delle Ombre
-  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, combo: 0.84, peso: 1.48, fiato: 1.9, fragile: 1.43, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
+  mubarak: { nome: 'Mubarak', vel: 12, des: 18, forza: 18, int: 8, car: 4, res: 18, mana: 9, vita: 120, cm: 185, vittoria: 5.2, portata: 1.3, combo: 0.84, peso: 1.48, fiato: 1.9, fragile: 1.416, mano: 0.344, ama: [1.2, 0.5, 0.9], tiro: null,
              speciale: 'Zi Zi Zi', avanti: 'Ce l\'hai cendino?', ultimate: 'Tramando nelle ombre', sotto: 'Capo delle ombre, senza cendino' }
 };
 
@@ -54,13 +57,13 @@ SB.motore = (function () {
   const SCALA = [0, 1, 2, 3, 3.7, 4.4, 4.9];          // quanto vale una combo di 1, 2, 3... colpi
   const POTENZA = 0.8;                                    // taratura generale dei danni (pugni e parole insieme)
   // T = i tempi che tengono alla pari pugni e parole (provati facendo giocare il computer contro sé stesso)
-  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 2.75 };
+  const T = SB.TEMPI = { guizzo: 0.2, guizzoV: 7.6, guizzoPausa: 0.55, doppio2: 0.27, frase: 0.42, fraseFine: 0.6, frasePausa: 3.5, insulto: 0.45, calcio0: 4.5, calcio1: 0.75, gamba: 1.25, perfetta: 0.17, volante: 0.95, spazzata: 0.6, spazzato: 0.75, arena: 9, steso: 1.7, lancetta: 0.39, lego: 16, legoR: 0.62, patria: 0.6, patriaT: 8, raggioPatria: 1.7, extra: 0.3, ambra: 1.4, formiche: 24, morsi: 1.7, raggione: 0.6, tavolozza: 9.4, brucia: 4, cura: 2.6, cugino: 20, smalto: 8.6, coltello: 28, rabbia: 7.3, sbaglia: 0.8, lungo: 1.45, lungoPausa: 0.55, daLontano: 0.75, facil: 15, canto: 2.2, sanguina: 4, spalle: 13, doppio: 1.5, comboPausa: 0.85, riparo: 1.3, nero: 2.6, speed: 15, bomba: 24, spinta: 7.5, fondo: 8, pugno: 0.3, lacrima: 7.6, acido: 6, acidoT: 2.4, festa: 17, barra: 6.6, palla: 10, sballo: 14, fiamma: 2.5, kalash: 4, braccio: 4.5, scheggia: 0.16, pedatone: 17, polvere: 10, fiacco: 3, ascia: 20, zebb: 1.1, raggioZebb: 1.1, rivela: 1.2, zizi: 46, cendino: 16, canna: 15, furia: 5, ebbro: 0.06, shot2: 0.75, shot3: 1, demone: 2.75, dolce: 4, zucchero: 0.3, furto: 7, mille: 20, offesa: 3, slot: 10, slotCura: 22, scoperto: 3 };
   const C = SB.LOTTATORI, BOSS = {};
 
   function lottatore(i, id) {
     return { i: i, id: id, base: C[id], x: i ? 1.5 : -1.5, y: 0, z: 0, vx: 0, vy: 0, lato: i ? -1 : 1, st: 'fermo', t: 0, passo: 0,
       n: 0, shot: 0, righe: 0, copia: '', ultima: '', punto: 0, fila: 0, salvo: false, tEvita: 0, coda: false, aTempo: false, ritmo: 0, vita: C[id].vita, spec: C[id].barra || 0.12 + 0.02 * C[id].mana, ulti: true, evitata: false,
-      cdTiro: 0, cdParola: 0, cdCalcio: 0, guizzo: 0, guizzoV: 0, cdGuizzo: 0, toccoM: 0, toccoV: 0, toccoT: 0, asta: null, tinta: 0, brucia: 0, acido: 0, sanguina: 0, rabbia: 0, fiacco: 0, formiche: 0, lungo: false, paraT: 9, paraVecchia: 9, stordito: 0, fin: '', colpito: false, cdColpo: 0, lento: 0, confuso: 0, bagnato: 0, asciutto: 0, inv: 0, para: false, durata: 0, colpiPresi: 0,
+      cdTiro: 0, cdParola: 0, cdCalcio: 0, guizzo: 0, guizzoV: 0, cdGuizzo: 0, toccoM: 0, toccoV: 0, toccoT: 0, asta: null, tinta: 0, brucia: 0, acido: 0, dolce: 0, furto: 0, furtoV: 0, scoperto: 0, sanguina: 0, rabbia: 0, fiacco: 0, formiche: 0, lungo: false, paraT: 9, paraVecchia: 9, stordito: 0, fin: '', colpito: false, cdColpo: 0, lento: 0, confuso: 0, bagnato: 0, asciutto: 0, inv: 0, para: false, durata: 0, colpiPresi: 0,
       buff: { car: 0, res: 0, forza: 0, vel: 0, t: 0, tipo: '' } };
   }
 
@@ -79,7 +82,9 @@ SB.motore = (function () {
     P.ev.push({ e: 'round', n: P.round });
   }
 
-  const stat = function (F, k) { return F.base[k] + (F.buff.t > 0 ? (F.buff[k] || 0) : 0) + (F.shot ? F.shot * (F.base.shot[k] || 0) : 0); };
+  const FURTO = ['vel', 'des', 'forza', 'int', 'car', 'res', 'mana'];
+  // sopra le potenze di sempre: i cioccolatini di Victor raddoppiano Carisma e Mana, i mille euro spostano 2 punti da un lottatore all'altro
+  const stat = function (F, k) { const v = F.base[k] + (F.buff.t > 0 ? (F.buff[k] || 0) : 0) + (F.shot ? F.shot * (F.base.shot[k] || 0) : 0) + (F.dolce > 0 && (k === 'car' || k === 'mana') ? F.base[k] : 0) + (F.furto > 0 ? 2 * F.furtoV : 0); return v > 0 ? v : 0; };
   // Carisma: ogni punto vale il 2,5% su Speciali, mosse avanti e Ultimate. Resistenza: ogni punto toglie l'1,5% ai danni presi
   const battuta = function (P) { return (P.t - P.scarto) / P.quarto; };
   const carisma = function (F) { return Math.max(0.4, 1 + 0.045 * (stat(F, 'car') - 14) + 0.03 * (stat(F, 'mana') - 12)); };      // la potenza di mosse e speciali: conta soprattutto il Carisma, un po' il Mana
@@ -103,7 +108,7 @@ SB.motore = (function () {
 
   // Onniscenza: finche' dura la Speciale copiata, Etapo combatte come se fosse l'altro
   const chi = function (F) { return F.copia || F.id; }, miraDi = function (F) { return C[chi(F)].mira; };
-  const mangia = function (O) { return O.st === 'ulti' && (O.id === 'cappels' || O.id === 'kiai'); };      // Kiai alla sua festa lo fermano solo i calci e i finali di combo; mentre mangia il panino lo ferma solo un calcio: il resto fa male ma non lo smuove
+  const mangia = function (O) { return O.st === 'ulti' && (O.id === 'cappels' || O.id === 'kiai' || O.id === 'victor'); };      // Kiai alla sua festa lo fermano solo i calci e i finali di combo; mentre mangia il panino lo ferma solo un calcio: il resto fa male ma non lo smuove
   const NORMALI = ['colpo', 'calcio', 'lancetta', 'nero', 'raggio', 'laser', 'unghia', 'schizzo'];
   const perfetta = function (O) { return O.paraT <= T.perfetta && !O.goffo; };
   // un colpo che cerca di arrivare. Restituisce true se è andato a segno
@@ -135,7 +140,7 @@ SB.motore = (function () {
     if (o.aTempo && F.id === 'cappels') { F.ritmo++; if (F.ritmo >= 4) { F.ritmo = 0; d *= 1.8; tempo = true; } P.ev.push({ e: 'ritmo', i: F.i, n: tempo ? 4 : F.ritmo }); }
     const tira = O.st === 'speciale' && (chi(O) === 'lorenza' || chi(O) === 'peter' || chi(O) === 'kiai' || chi(O) === 'johan') && NORMALI.indexOf(o.tipo) >= 0;      // mentre piange nessun colpo normale la ferma: solo speciali, mosse e ultimate
     const duro = mangia(O) && o.tipo !== 'calcio' && !(O.id === 'kiai' && (o.tipo === 'lancetta' || o.tipo === 'nero' || o.tipo === 'colpo' && (o.forte || o.effetto))) && !(o.tipo === 'spinta' && F.id === 'kevin');      // i Calci nel culo di Kevin valgono come calcio
-    if (O.st === 'parola' || (O.st === 'ulti' && O.base.calma && !duro) || (!tira && O.st === 'speciale' && O.t < (miraDi(O) || 0.9)) || (O.st === 'avanti' && O.id !== 'cappels' && O.t < (O.id === 'ricky' ? 0.68 : O.id === 'arbi' ? 0.46 : O.id === 'von' ? 1.0 : chi(O) === 'etapo' ? 0.84 : 0.36))) P.ev.push({ e: 'interrotto', i: O.i, x: O.x, che: O.st });
+    if (O.st === 'parola' || (O.st === 'ulti' && O.base.calma && !duro) || (!tira && O.st === 'speciale' && O.t < (miraDi(O) || 0.9)) || (O.st === 'avanti' && O.id !== 'cappels' && O.t < (O.id === 'victor' ? O.n ? 0 : 0.95 : O.id === 'ricky' ? 0.68 : O.id === 'arbi' ? 0.46 : O.id === 'von' ? 1.0 : chi(O) === 'etapo' ? 0.84 : 0.36))) P.ev.push({ e: 'interrotto', i: O.i, x: O.x, che: O.st });
     if (O.st === 'ulti' && !O.base.calma) return false;
     if (duro) { togli(P, O, d, o.tipo, F); P.ev.push({ e: 'colpo', i: O.i, da: F.i, x: O.x, forte: !!o.forte || tempo, critico: critico, tempo: tempo, tipo: o.tipo }); if (!O.n) { O.n = 1; P.ev.push({ e: 'nonmolla', i: O.i, x: O.x }); } return F.st !== 'avanti' && F.st !== 'speciale'; }
     togli(P, O, d, o.tipo, F);
@@ -166,6 +171,21 @@ SB.motore = (function () {
   // le cinque della festa di Kiai: +6 a una caratteristica sola
   const FESTA = [['vel', 'Zucchero Turbo'], ['forza', 'Pillolina'], ['mana', 'Funghetto magico'], ['res', 'Polvere Equina'], ['car', 'Acqua Sporcata']];
   const SPECIALE = {
+    victor: function (P, F, O, prima) {                   // Frate ce li hai mille euro?: glielo chiede, gli mette un braccio intorno e lo svuota. Per 7 secondi 2 punti di ogni statistica passano a lui. Si para o si salta
+      const l = F.lato, W = T.mille * POTENZA * carisma(F) * F.base.mano; F.vx = 0;
+      if (F.n === 0) { if (F.t < 0.7) F.lato = O.x >= F.x ? 1 : -1;
+        if (F.t > 0.7) F.vx = l * 7;
+        if (F.t > 0.7 && Math.abs(F.x - O.x) < 0.95) { F.vx = 0;
+          if (O.y <= 0.45 && colpisci(P, F, O, { danno: W * 0.1, tipo: 'fruga', lontano: true, sicuro: true, durata: 0.5 }) && O.st !== 'ambra') { vai(O, 'preso'); O.para = O.basso = false; O.y = O.vy = O.vx = 0; F.n = 1; F.k = 0; F.t = 1.5; F.furto = O.furto = T.furto; F.furtoV = 1; O.furtoV = -1; P.ev.push({ e: 'furto', i: F.i, x: O.x }); }
+          else { if (F.st !== 'speciale') return; if (O.y > 0.45) P.ev.push({ e: 'evitata', i: O.i, x: O.x }); F.n = 99; F.fuga = F.t; }
+        } else if (F.t > 1.25) { P.ev.push({ e: 'vuoto', i: F.i }); F.n = 99; F.fuga = F.t; }
+      } else if (F.n === 1) {
+        const X = Math.max(-MURO + 0.8, Math.min(MURO - 0.8, O.x)); O.x += (X - O.x) * 0.2; F.x += (O.x - l * 0.72 - F.x) * 0.2;
+        while (F.k < 5 && F.t >= 1.62 + F.k * 0.17) { F.k++; togli(P, O, W * 0.1, 'fruga', F); P.ev.push({ e: 'banconota', i: F.i, x: O.x, k: F.k }); }
+        if (F.t >= 2.55) { togli(P, O, W * 0.4, 'pesante', F); P.ev.push({ e: 'colpo', i: O.i, da: F.i, x: O.x, forte: true, tipo: 'pesante' }); vai(O, 'volato'); O.y = 0.02; O.vy = 3.6; O.vx = l * 2.8; O.inv = 1.9; O.colpiPresi = 0; P.ev.push({ e: 'volato', i: O.i, x: O.x }); F.n = 2; F.fuga = F.t; }
+      }
+      if (F.n === 2 && F.t > F.fuga + 0.45 || F.n === 99 && F.t > F.fuga + 0.4) vai(F, 'fermo');
+    },
     mubarak: function (P, F, O, prima) {                  // Zi Zi Zi: lo ipnotizza e gli fa prendere a pugni se' stesso, poi gli ruba l'arma e lo colpisce con quella. Si para, si salta o si sta lontani
       const l = F.lato, W = T.zizi * POTENZA * carisma(F) * F.base.mano; F.vx = 0;
       if (F.n === 0) { if (F.t < 0.8) F.lato = O.x >= F.x ? 1 : -1;
@@ -281,6 +301,21 @@ SB.motore = (function () {
       if (F.t < 0.5) F.lato = O.x >= F.x ? 1 : -1; const l = F.lato; F.vx = F.t > 0.52 && F.t < 0.86 && Math.abs(F.x - O.x) > 1.55 ? l * 3.4 : 0;
       if (prima < 0.86 && F.t >= 0.86) { const si = colpisci(P, F, O, { portata: 2.35, danno: T.ascia * POTENZA * carisma(F) * F.base.mano, tipo: 'ascia', effetto: 'terra', forte: true, sicuro: true, lontano: true }); P.ev.push({ e: 'ascia', i: F.i, x: F.x + l * 1.75, preso: si }); if (F.st !== 'avanti') return; F.vx = 0; }
       if (F.t > 1.5) vai(F, 'fermo');
+    },
+    victor: function (P, F, O, prima) {                   // Scatola di cioccolatini: decide l'altro. Se non para li mangia e Victor raddoppia Carisma e Mana; se para li rifiuta, e lui si offende: un colpo che vale tre e sfonda la parata, si evita solo saltando
+      const l = F.lato; F.vx = 0;
+      if (F.n === 0) { F.lato = O.x >= F.x ? 1 : -1;
+        if (prima < 0.3 && F.t >= 0.3) P.ev.push({ e: 'offre', i: F.i, x: O.x });
+        if (F.t > 0.45 && O.st === 'fermo' && O.para) { F.n = 1; F.fuga = F.t; F.colpito = false; P.ev.push({ e: 'rifiutati', i: F.i, x: O.x }); return; }
+        if (F.t >= 0.95) { F.n = 2; F.fuga = F.t; F.dolce = T.dolce; F.spec = Math.min(1, F.spec + T.zucchero); P.ev.push({ e: 'graditi', i: F.i, x: O.x }); }
+      } else if (F.n === 1) { const u = F.t - F.fuga;
+        if (u < 0.55) F.lato = O.x >= F.x ? 1 : -1; else if (u < 0.98 && !F.colpito && Math.abs(F.x - O.x) > 1.02) F.vx = l * 7.6;
+        if (u > 0.62 && u < 1.02 && !F.colpito && Math.abs(F.x - O.x) < 1.25) { F.colpito = true;
+          if (O.y > 0.45) P.ev.push({ e: 'evitata', i: O.i, x: O.x });
+          else { const rotta = O.st === 'fermo' && O.para; if (rotta) O.para = false; if (colpisci(P, F, O, { portata: 1.4, danno: T.offesa * pugno(F), tipo: 'offesa', forte: true, sicuro: true }) && rotta) P.ev.push({ e: 'guardia', i: O.i, x: O.x }); if (F.st !== 'avanti') return; } }
+        if (u > 1.02 && !F.colpito) { F.colpito = true; P.ev.push({ e: 'vuoto', i: F.i }); }
+        if (u > 1.4) { vai(F, 'fermo'); F.cdColpo = 0.35; }
+      } else if (F.t > F.fuga + 0.45) vai(F, 'fermo');
     },
     kevin: function (P, F, O, prima) {                    // Calci nel culo: lo afferra per la spalla, lo gira e gli tira un calcione. Se l'altro para in tempo non succede niente
       const l = F.lato, W = T.pedatone * POTENZA * carisma(F) * F.base.mano; F.vx = 0;
@@ -500,12 +535,20 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
     if (O.st !== 'ulti' || O.base.calma || O.id === 'etapo' || F.salvo || O.t > (O.id === 'mubarak' ? 1.2 : RIFLESSI)) return;      // la Rivelazione non si para e non si salta
     if (F.para || (F.st === 'salto' && O.id !== 'kevin')) { F.salvo = true; P.ev.push({ e: 'salvo', i: F.i }); }
   }
-  const inGuardia = function (F, O) { return !(F.fiacco > 0) && F.salvo && O.st === 'ulti' && !O.base.calma && (!O.evitata || O.t < O.tEvita + 0.45); };
+  const inGuardia = function (F, O) { return !(F.fiacco > 0) && !(F.scoperto > 0) && F.salvo && O.st === 'ulti' && !O.base.calma && (!O.evitata || O.t < O.tEvita + 0.45); };
   function presa(P, F, O) {
     if (O.salvo || O.st === 'fontana' || mangia(O)) { F.evitata = true; F.tEvita = F.t; P.ev.push({ e: 'evitata', i: O.i, x: O.x }); return false; }
     return true;
   }
   const ULTI = {
+    victor: function (P, F, O, prima) {                   // Jackpot: tre rulli sopra la testa. 20% tutto al massimo, 60% una vincita normale, 20% perde tutto. Lo ferma solo un calcio, finche' girano
+      if (F.t <= DT * 1.5) { const r = P.caso(); F.quanti = r < 0.2 ? 2 : r < 0.8 ? 1 : 0; F.k = 0; P.ev.push({ e: 'slot', i: F.i, q: F.quanti }); }
+      while (F.k < 3 && F.t >= 0.8 + F.k * 0.4) { F.k++; P.ev.push({ e: 'rullo', i: F.i, k: F.k, q: F.quanti }); }
+      if (prima < 1.75 && F.t >= 1.75) { const b = F.base, q = F.quanti, B = { t: T.slot * (q ? carisma(F) / 1.2 : 1), tipo: q === 2 ? 'jackpot' : q ? 'vincita' : 'sfortuna' }; F.n = 9;
+        FURTO.forEach(function (k) { B[k] = q === 2 ? Math.max(0, 20 - b[k]) : q ? (k === 'forza' || k === 'vel' || k === 'car' ? 4 : 0) : -5; }); F.buff = B;
+        if (q === 2) F.vita = Math.min(b.vita, F.vita + T.slotCura); if (!q) F.scoperto = T.scoperto; P.ev.push({ e: 'potenzia', i: F.i, tipo: B.tipo }); }
+      if (F.t > 2.2) vai(F, 'fermo');
+    },
     mubarak: function (P, F, O, prima) {                  // Tramando nelle ombre: si spegne tutto e restano solo i suoi occhi. Quando torna la luce c'e' un demone gigante alle spalle dell'altro, e se lo mangia
       if (prima < 0.3 && F.t >= 0.3) P.ev.push({ e: 'spegne', i: F.i });
       if (prima < 1.2 && F.t >= 1.2 && presa(P, F, O)) { vai(O, 'preso'); O.para = O.basso = false; O.vy = 0; O.vx = 0; F.n = 1; F.punto = O.x; }
@@ -626,6 +669,9 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
     if (F.acido > 0 && F.st !== 'ko') { const b0 = F.acido; F.acido = F.vita > 0 ? Math.max(0, F.acido - DT) : 0; if (Math.floor(b0 / 0.4) !== Math.floor(F.acido / 0.4)) togli(P, F, T.acido / 6, 'acido', null); }
     if (F.sanguina > 0 && F.st !== 'ko') { const b0 = F.sanguina; F.sanguina = F.vita > 0 ? Math.max(0, F.sanguina - DT) : 0; if (Math.floor(b0 / 0.5) !== Math.floor(F.sanguina / 0.5)) togli(P, F, T.sanguina / 6, 'emorragia', null); }
     if (F.buff.t > 0) { F.buff.t -= DT; if (F.buff.t <= 0) { P.ev.push({ e: 'finito', i: F.i, tipo: F.buff.tipo }); if (F.buff.tipo === 'polvere' && F.vita > 0) { F.fiacco = T.fiacco; P.ev.push({ e: 'intontito', i: F.i }); } } }
+    if (F.dolce > 0) { F.dolce = Math.max(0, F.dolce - DT); if (F.dolce <= 0) P.ev.push({ e: 'finito', i: F.i, tipo: 'dolce' }); }
+    if (F.furto > 0) { F.furto = Math.max(0, F.furto - DT); if (F.furto <= 0) P.ev.push({ e: 'finito', i: F.i, tipo: F.furtoV > 0 ? 'furto' : 'derubato' }); }
+    if (F.scoperto > 0) { F.scoperto = Math.max(0, F.scoperto - DT); if (I.para) I = Object.assign({}, I, { para: false }); }      // ha perso tutto: per tre secondi non riesce nemmeno a parare
     if (F.fiacco > 0) { F.fiacco = Math.max(0, F.fiacco - DT); I = Object.assign({}, I, { colpo: false, calcio: false, parola: false, spec: false, mossa: false, ulti: false, para: false, su: false, basso: false }); if (F.fiacco <= 0) P.ev.push({ e: 'ripreso', i: F.i }); }      // intontito: puo' solo trascinarsi piano. Niente attacchi, parate, salti
     if (F.st !== 'preso' && F.st !== 'ko') { const s0 = F.spec; F.spec = Math.min(1, F.spec + DT / Math.max(11, 43 - 1.55 * stat(F, 'mana'))); if (s0 < 1 && F.spec >= 1) P.ev.push({ e: 'carico', i: F.i }); }
     if (I.colpo) { { const b = battuta(P); F.aTempo = Math.abs(b - Math.round(b)) < 0.235; } }
@@ -786,6 +832,7 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
     lorenza: { nome: 'Formato tascabile', d: 0.8, dur: 5.6, ev: [[0.8, 'pesta'], [1.3, 'pesta'], [1.8, 'pesta'], [3.0, 'pat'], [3.4, 'pat']] },
     peter: { nome: 'Fototessera', d: 2.3, m: 0.9, dur: 6.0, ev: [[0.5, 'pannello'], [0.95, 'mitraglia'], [3.45, 'foto'], [4.1, 'asse'], [4.55, 'crollo']] },
     kevin: { nome: 'Raccolta differenziata', d: 0.95, m: 1.5, dur: 5.8, ev: [[0.5, 'spoglia'], [1.35, 'lega'], [2.0, 'cassonetto'], [3.1, 'lancio'], [3.72, 'coperchio']] },
+    victor: { nome: 'Te li ridò domani', d: 0.8, m: 1.55, dur: 8.6, ev: [[0.6, 'svuotaV'], [0.98, 'svuotaV'], [1.36, 'svuotaV'], [1.74, 'svuotaV'], [2.12, 'svuotaV'], [2.5, 'cassaV'], [2.95, 'crollo'], [3.95, 'scriveV'], [4.95, 'attaccaV'], [5.85, 'zittoV'], [6.65, 'puntaV'], [7.0, 'puntaV'], [7.35, 'puntaV'], [7.7, 'puntaV'], [8.05, 'puntaV']] },      // lo svuota di tutto, gli lascia un pagherò addosso e se ne va in punta di piedi
     von: { nome: 'Mille anni', d: 1.2, m: 1.0, dur: 11.0, ev: [[0.55, 'scansiona'], [1.3, 'copia'], [2.12, 'botta'], [2.5, 'crollo'], [3.0, 'tv'], [3.3, 'voce'], [3.4, 'aspira'], [4.0, 'accende'], [4.9, 'dentro'], [5.87, 'bomba'], [6.05, 'bomba'], [6.25, 'centrifuga'], [6.8, 'fuoco'], [7.35, 'pietra'], [7.9, 'anni'], [9.0, 'fuori']] },
     cappels2: { nome: 'Fumo passivo', d: 1.75, dur: 7.4, ev: [[0.55, 'tira'], [2.55, 'espira'], [4.1, 'decolla'], [4.55, 'ride'], [5.7, 'tiretto'], [6.35, 'sbuffo']] },      // la seconda di Cappels: si sceglie col tasto Speciale
     herzeg2: { nome: 'Tiro salvezza', d: 1.7, m: 0.9, dur: 12.45, ev: [[1.0, 'mappaD'], [2.95, 'salvezza'], [5.2, 'rotolaD'], [6.4, 'unoD'], [7.45, 'muori'], [9.07, 'inciampaD'], [9.6, 'schiacciaD'], [10.25, 'cartaD'], [11.1, 'strappaD']] },      // la seconda di Herzeg: l'arena e' una mappa, lui e' il Master
@@ -813,6 +860,7 @@ lorenza: function (P, F, O, prima) {                  // Festa a sorpresa: pacch
     if (u.id === 'herzeg' && u.t > 2.05) { const z = Math.min(1, (u.t - 2.05) / 0.6); W.x = u.b - u.lato * 0.78 * z * (2 - z); }
     if (u.id === 'cappels' && u.t > 1.0) { const z = Math.min(1, (u.t - 1.0) / 0.35); W.x = u.b - u.lato * 0.42 * z * (2 - z); }
     if (u.id === 'von' && u.t < 1.9) { const z = Math.max(0, Math.min(1, (u.t - 1.5) / 0.35)); W.x -= u.lato * 0.62 * k * (1 - z * z * (3 - 2 * z)); }      // indietro per guardare dal telescopio, poi un passo e la botta
+    if (u.id === 'victor' && u.t > 3.1) { const f = function (a, d) { const z = Math.max(0, Math.min(1, (u.t - a) / d)); return z * z * (3 - 2 * z); }; W.x = u.b + u.lato * ((U.d + 1.1) * f(3.1, 0.75) - 3.1 * f(6.6, 1.9)); if (u.t > 6.46) W.lato = -u.lato; }
     if (u.id === 'patryk' && u.t > 1.4) { const z = Math.min(1, (u.t - 1.4) / 1.8); W.x = u.b - u.lato * 0.24 * z * (2 - z); }
     if (u.id === 'kiai' && u.t > 2.85) { const z = Math.min(1, (u.t - 2.85) / 0.4); W.x = u.b - u.lato * 0.38 * z * (2 - z); }
     if (u.id === 'von' && u.t > 2.6) { const z = Math.min(1, (u.t - 2.6) / 0.4); W.x = u.b - u.lato * 0.4 * z * (2 - z); }
