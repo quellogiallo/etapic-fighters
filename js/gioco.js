@@ -37,7 +37,8 @@
     kevin: { k: 'rame', nome: 'Andrea Rame', prezzo: 600, rara: 'Leggendaria', testo: 'Una statua viva: cappellino, occhiali, faccia e scarpe, tutto di rame dalla testa ai piedi.' },
     cappels: { k: 'vellacci', nome: 'Vellacci', prezzo: 450, rara: 'Epica', sotto: 'Metrica, panino e arti marziali', testo: 'Il lato serio e cupo di Cappels: benda sull\'occhio, tuta tattica con lo stemma a V e guanti. Lascia a casa la canna e combatte con le arti marziali.' },
     patryk: { k: 'pantera', nome: 'White Panther', prezzo: 450, rara: 'Epica', testo: 'Armatura nera con lo stemma alato, niente cappello e niente bottiglia: solo pugni e calci. Più beve, più l\'armatura si illumina.' },
-    peter: { k: 'cromo', nome: 'Chrome', prezzo: 450, rara: 'Epica', sotto: 'Arco, spada e mantello strappato', testo: 'Il ranger del bosco: capelli d\'argento, cicatrici, corazza di cuoio e mantello strappato. Da lontano tira con l\'arco, da vicino usa la spada.' }
+    peter: { k: 'cromo', nome: 'Chrome', prezzo: 450, rara: 'Epica', sotto: 'Arco, spada e mantello strappato', testo: 'Il ranger del bosco: capelli d\'argento, cicatrici, corazza di cuoio e mantello strappato. Da lontano tira con l\'arco, da vicino usa la spada.' },
+    johan: { k: 'conte', nome: 'Il Conte', prezzo: 450, rara: 'Epica', testo: 'Principe della notte: cappotto di velluto nero ricamato d\'oro, panciotto rosso, rubino al collo e un mantello lungo foderato di rosso che si gonfia quando si muove.' }
   };
   let abito = ['', ''], RE = null, REG = null, AL = null;      // costumi in campo, replay in corso, registrazione della partita, allenamento
   const abitoBuono = function (id, k) { return COSTUMI[id] && COSTUMI[id].k === k ? k : ''; }, ritr = function (id, k) { return SB.ritratti[id + (k ? '-' + k : '')] || SB.ritratti[id]; };
