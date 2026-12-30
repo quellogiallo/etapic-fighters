@@ -220,30 +220,42 @@
   function hoScelto() { O.mio = scelta[0]; O.abMio = abitoBuono(O.mio, abito[0]); SB.rete.manda({ t: 'scelta', id: O.mio, ab: O.abMio }); tuttiScelti(); }
   function tuttiScelti() { if (!O.mio) return; if (!O.suo) { $('#attesa').textContent = 'Aspetto che scelga anche ' + O.nome; mostra('attesa'); return; } const nome = L[O.suo].nome; if (O.io === 0) { scelta = [O.mio, O.suo]; abito = [O.abMio, O.abSuo]; arene(); mostra('arene'); } else { $('#attesa').textContent = 'Contro ' + nome + '. ' + O.nome + ' sceglie l\'arena'; mostra('attesa'); anticipa([O.suo, O.mio], [O.abSuo, O.abMio]); } }
   function lancia(da) {      // solo chi ha creato la stanza: detta arena, seme e anticipo
-    const g = SB.rete.giro || 80, m = { t: 'via', e: O.ep + 1, ids: da ? scelta : [O.mio, O.suo], arena: arena, seme: Math.floor(Math.random() * 0xffffff) + 1, d: Math.max(3, Math.min(14, Math.ceil(g / 2 / 16.7) + (SB.rete.diretto ? 2 : 4))), brano: SB.suoni.brano, da: da || null, ab: da ? abito : [O.abMio, O.abSuo], ev: da ? !!O.ev : eventiSi() }; SB.rete.manda(m); prepara(m);
+    const g = SB.rete.giro || 80, m = { t: 'via', e: O.ep + 1, ids: da ? scelta : [O.mio, O.suo], arena: arena, seme: Math.floor(Math.random() * 0xffffff) + 1, d: Math.max(3, Math.min(9, Math.ceil(g / 2 / 16.7) + (SB.rete.diretto ? 2 : 4))), brano: SB.suoni.brano, da: da || null, ab: da ? abito : [O.abMio, O.abSuo], ev: da ? !!O.ev : eventiSi() }; SB.rete.manda(m); prepara(m);
   }
   function prepara(m) {
-    abito = [0, 1].map(function (i) { return abitoBuono(m.ids[i], (m.ab || [])[i]); }); Object.assign(O, { ep: m.e, ev: !!m.ev, va: false, seme: m.seme, d: m.d, da: m.da, n: 0, fino: m.d - 1, code: [new Map(), new Map()], fuori: [], nuovi: false, storia: new Array(m.d).fill(0), mandatoA: 0, chiestoA: 0, conti: new Map(), pronto: false, lui: O.luiEp === m.e, riv: [false, false], salta: false, mossoA: performance.now(), tasti: [new Set(), new Set()], colpi: [new Set(), new Set()] });
+    abito = [0, 1].map(function (i) { return abitoBuono(m.ids[i], (m.ab || [])[i]); }); Object.assign(O, { ep: m.e, ev: !!m.ev, va: false, seme: m.seme, d: m.d, da: m.da, n: 0, fino: m.d - 1, code: [new Map(), new Map()], nuovi: false, r: m.d, suoR: 0, suoD: m.d, finestra: [0, 0, 99], vedo: null, dice: null, dicoN: 0, dettoN: -1, buone: 0, calma: 0, avanti: 0, storia: new Array(m.d).fill(0), mandatoA: 0, chiestoA: 0, conti: new Map(), pronto: false, lui: O.luiEp === m.e, riv: [false, false], salta: false, mossoA: performance.now(), tasti: [new Set(), new Set()], colpi: [new Set(), new Set()] });
     for (let i = 0; i < m.d; i++) { O.code[0].set(i, 0); O.code[1].set(i, 0); }
     (O.presto || []).forEach(function (q) { if (q.e === O.ep) ricevi(q); }); O.presto = (O.presto || []).filter(function (q) { return q.e > O.ep; });
     scelta = m.ids.slice(); arena = m.arena; if (!m.da) SB.suoni.brano = m.brano; modo = 4;
     if (m.da) { O.pronto = true; SB.rete.manda({ t: 'pronto', e: O.ep }); siParte(); } else comincia();
   }
   function siParte() { if (!O.pronto || !O.lui) { if (!O.da) $('#attesa').textContent = 'Aspetto il telefono dell\'altro'; return; } O.mossoA = performance.now(); if (O.da) { tasti = O.tasti; colpi = O.colpi; } entra(); }
-  function ricevi(m) { if (!Array.isArray(m.m) || m.m.length > 400 || !(m.n >= 0)) return; const C2 = O.code[1 - O.io]; m.m.forEach(function (v, i) { if (!C2.has(m.n + i) && m.n + i >= O.n) C2.set(m.n + i, v); }); }
+  function ricevi(m) {
+    if (!Array.isArray(m.m) || m.m.length > 400 || !(m.n >= 0)) return; const C2 = O.code[1 - O.io]; m.m.forEach(function (v, i) { if (!C2.has(m.n + i) && m.n + i >= O.n) C2.set(m.n + i, v); }); while (C2.has(O.r)) O.r++;
+    if (m.r > O.suoR) O.suoR = m.r; if (m.g && m.g[2] > O.dettoN) { O.dettoN = m.g[2]; regola(m.g[0], m.g[1], m.d); }
+  }
+  // l'altro telefono dice con quanti passi di margine gli arrivano i miei tasti (il minimo e la media dell'ultimo mezzo secondo).
+  // Se arrivano tardi li mando con piu' anticipo, se arrivano sempre comodi ne tolgo: cosi' il ritardo dei comandi resta il piu' basso possibile
+  function regola(minimo, media, suoD) {
+    if (minimo < 1) { O.d = Math.min(16, O.d + Math.min(3, 1 - minimo)); O.buone = 0; O.calma = 6; }
+    else if (O.calma > 0) O.calma--; else if (minimo > 2) { if (++O.buone >= (minimo > 4 ? 1 : 3)) { O.d = Math.max(2, O.d - (minimo > 6 ? 2 : 1)); O.buone = 0; } } else O.buone = 0;
+    if (O.vedo !== null && suoD > 0) O.avanti = (media - O.vedo - (O.d - suoD)) / 2;      // chi e' piu' avanti rallenta un filo, invece di fermarsi di colpo ad aspettare
+  }
+  function margine(v) { const w = O.finestra; w[0]++; w[1] += v; w[2] = Math.min(w[2], v); if (w[0] >= 30) { O.vedo = w[1] / w[0]; O.dice = [Math.round(w[2]), Math.round(O.vedo * 10) / 10, ++O.dicoN]; O.finestra = [0, 0, 99]; } }
   // un passo si fa solo quando ci sono i tasti di tutti e due
   function tocco() {
-    const n = O.n; if (!O.va || !O.code[0].has(n) || !O.code[1].has(n)) return false; O.mossoA = performance.now();
-    let m = 0; TIENI.forEach(function (k, i) { if (presi[0].has(k)) m |= 1 << i; }); PREMI.forEach(function (k, i) { if (premuti[0].has(k)) m |= 1 << (i + 4); }); premuti[0].clear(); if (O.salta) { m |= SALTA; O.salta = false; }
-    let v = m; if (O.io === 0 && n % 20 === 0) { const b = SB.suoni.battito(); if (b) v = [m, b.quarto, P.t - b.n * b.quarto]; }      // il tempo della musica lo detta il primo telefono
-    O.code[O.io].set(n + O.d, v); O.storia[n + O.d] = v; O.fuori.push(v); O.fino = n + O.d; if (O.fuori.length > 10) O.fuori.shift(); O.nuovi = true;
+    const n = O.n; if (!O.va || !O.code[0].has(n) || !O.code[1].has(n)) { if (O.va && !O.fermoA) O.fermoA = performance.now(); return false; } O.mossoA = performance.now(); margine(O.fermoA ? -(O.mossoA - O.fermoA) / 16.7 : O.r - n); O.fermoA = 0;
+    while (O.fino < n + O.d) {      // di solito e' un passo solo; due se serve piu' anticipo, nessuno se ne serve meno (i tasti premuti aspettano il prossimo)
+    let m = 0; const f = ++O.fino; TIENI.forEach(function (k, i) { if (presi[0].has(k)) m |= 1 << i; }); PREMI.forEach(function (k, i) { if (premuti[0].has(k)) m |= 1 << (i + 4); }); premuti[0].clear(); if (O.salta) { m |= SALTA; O.salta = false; }
+    let v = m; if (O.io === 0 && f % 20 === 0) { const b = SB.suoni.battito(); if (b) v = [m, b.quarto, P.t - b.n * b.quarto]; }      // il tempo della musica lo detta il primo telefono
+    O.code[O.io].set(f, v); O.storia[f] = v; O.nuovi = true; }
     [0, 1].forEach(function (i) { let q = O.code[i].get(n); if (Array.isArray(q)) { P.quarto = q[1]; P.scarto = q[2]; q = q[0]; } TIENI.forEach(function (k, j) { if (q & (1 << j)) O.tasti[i].add(k); else O.tasti[i].delete(k); }); O.colpi[i].clear(); PREMI.forEach(function (k, j) { if (q & (1 << (j + 4))) O.colpi[i].add(k); }); if ((q & SALTA) && P.fase === 'fine') P.salta = true; O.code[i].delete(n); });
     O.n++; return true;
   }
   // dal server intermedio si spedisce un po' meno spesso; se manca un pezzo lo si richiede
   function spedisci() {
-    const ora = performance.now(); if (ora - O.mossoA > 600 && ora - O.chiestoA > 600) { O.chiestoA = ora; SB.rete.manda({ t: 'manca', e: O.ep, n: O.n }); }
-    if (O.nuovi && (SB.rete.diretto || ora - O.mandatoA > 30)) { O.nuovi = false; O.mandatoA = ora; SB.rete.manda({ t: 'i', e: O.ep, n: O.fino - O.fuori.length + 1, m: O.fuori }); } const fermo = performance.now() - O.mossoA > 700 && stato === 'lotta'; if ($('#avviso').hidden === fermo) { $('#avviso').textContent = O.pausaSua ? 'L\'altro ha messo in pausa' : 'Aspetto l\'altro telefono…'; $('#avviso').hidden = !fermo; } }
+    const ora = performance.now(); if (ora - O.mossoA > 250 && ora - O.chiestoA > 250) { O.chiestoA = ora; SB.rete.manda({ t: 'manca', e: O.ep, n: O.n }); }
+    if (O.nuovi && (SB.rete.diretto || ora - O.mandatoA > 30) || ora - O.mandatoA > 90) { O.nuovi = false; O.mandatoA = ora; const da = Math.max(O.suoR, O.fino - 60, 0); SB.rete.manda({ t: 'i', e: O.ep, n: da, m: O.storia.slice(da, O.fino + 1), r: O.r, d: O.d, g: O.dice }, ora - O.mossoA > 150); }      /* tutto quello che l'altro non ha ancora confermato: un pacchetto perso non ferma niente */ const fermo = performance.now() - O.mossoA > 700 && stato === 'lotta'; if ($('#avviso').hidden === fermo) { $('#avviso').textContent = O.pausaSua ? 'L\'altro ha messo in pausa' : 'Aspetto l\'altro telefono…'; $('#avviso').hidden = !fermo; } }
   // telefoni diversi sbagliano all'ultima cifra in modo diverso: si arrotonda a ogni passo, cosi' le due partite restano uguali
   function liscia(o, visti, h) { if (visti.has(o)) return h; visti.add(o); const K = Object.keys(o); for (let i = 0; i < K.length; i++) { const k = K[i], v = o[k]; if (k === 'base' || k === 'ev' || k === 'xp' || k === 'yp' || k === 'durata') continue; if (typeof v === 'number') { if (Number.isFinite(v)) { o[k] = Math.round(v * 1e6) / 1e6; h = (h * 31 + Math.round(v * 1e3)) % 1000003; } } else if (v && typeof v === 'object') h = liscia(v, visti, h); } return h; }
   function pareggia() { const h = liscia(P, new Set(), 7), n = O.n; if (n % 60 === 0) { SB.rete.manda({ t: 'h', e: O.ep, n: n, h: h }); confronta(n, h); } }
@@ -474,14 +486,14 @@
     if (stato === 'replay' && RE) { cicloReplay(vero); return; }
     if (stato !== 'lotta' || !P || ferma) return;
     // se il telefono fatica si abbassa la risoluzione
-    if (inFilm) { filmN++; if (filmN > 10) filmT += Math.min(0.2, vero); if (filmN >= 34) { const m9 = filmT / 24; filmN = 10; filmT = 0; if (m9 > 0.036) { if (!SB.vista.filmLeggero) SB.vista.filmLeggero = 1; else if (dpr > 1) { dpr = Math.max(1, dpr - 0.35); misura(); } else if (SB.schermo.attivo) { SB.schermo.semplice(); misura(); } } } /* telefono lento: la ripresa si alleggerisce un gradino alla volta, ma non si spegne mai */ } else { filmN = filmT = 0; conta++; if (vero > 0.0215) lenti++; } if (conta >= 45) { if (lenti > 18) { if (SB.vista.leggera()) { /* prima le ombre piu' leggere */ } else if (dpr > 1) { dpr = Math.max(1, dpr - 0.35); misura(); } else if (SB.schermo.attivo) { SB.schermo.semplice(); misura(); } } conta = lenti = 0; }
+    if (inFilm) { filmN++; if (filmN > 10) filmT += Math.min(0.2, vero); if (filmN >= 34) { const m9 = filmT / 24; filmN = 10; filmT = 0; if (m9 > 0.036) { if (!SB.vista.filmLeggero) SB.vista.filmLeggero = 1; else if (dpr > 1) { dpr = Math.max(1, dpr - 0.35); misura(); } else if (SB.schermo.attivo) { SB.schermo.semplice(); misura(); } } } /* telefono lento: la ripresa si alleggerisce un gradino alla volta, ma non si spegne mai */ } else { filmN = filmT = 0; conta++; if (vero > 0.0215) lenti++; } if (conta >= (O ? 24 : 45)) { /* online un telefono lento frena anche l'altro: si alleggerisce prima */ if (lenti > (O ? 9 : 18)) { if (SB.vista.leggera()) { /* prima le ombre piu' leggere */ } else if (dpr > 1) { dpr = Math.max(1, dpr - 0.35); misura(); } else if (SB.schermo.attivo) { SB.schermo.semplice(); misura(); } } conta = lenti = 0; }
     avanza(vero);
   }
   function avanza(dt) {
     if (modo !== 4) { const b = SB.suoni.battito(); if (b) { P.quarto = b.quarto; P.scarto = P.t - b.n * b.quarto; } }      // il tempo del gioco segue la canzone
-    if (blocco > 0) { blocco -= dt; dipingi(0); barre(); return; }
-    let k = 1; if (rallenta > 0) { rallenta -= dt; k = 0.35; } resto += dt * k; let n = 0;
-    while (resto >= M.DT && n < 6 && stato === 'lotta') { if (O && modo === 4 && !tocco()) { resto = Math.min(resto, M.DT); break; } resto -= M.DT; n++; if (P.fase === 'lotta') P.durata = (P.durata || 0) + M.DT; cose().forEach(function (F) { F.xp = F.x; F.yp = F.y || 0; }); { const I0 = SB.prova.auto ? SB.prova.auto(P) : consuma(0), I1 = modo === 5 ? M.NIENTE : modo === 1 || modo === 3 ? cervello(P, 1) : consuma(1); segna(I0, I1); M.passo(P, I0, I1); } if (O && modo === 4) pareggia(); const ev = P.ev; P.ev = []; if (modo === 5) guardaMossa(); ev.forEach(evento); if (blocco > 0) break; }
+    if (blocco > 0) { blocco -= dt; if (O && modo === 4) spedisci(); dipingi(0); barre(); return; }
+    let k = 1; if (rallenta > 0) { rallenta -= dt; k = 0.35; } if (O && modo === 4 && O.avanti > 0.7) k *= 1 - Math.min(0.08, O.avanti * 0.025); resto += dt * k; let n = 0;
+    while (resto >= M.DT && n < 6 && stato === 'lotta') { if (O && modo === 4 && !tocco()) { resto = Math.min(resto, M.DT * 4); break; } resto -= M.DT; n++; if (P.fase === 'lotta') P.durata = (P.durata || 0) + M.DT; cose().forEach(function (F) { F.xp = F.x; F.yp = F.y || 0; }); { const I0 = SB.prova.auto ? SB.prova.auto(P) : consuma(0), I1 = modo === 5 ? M.NIENTE : modo === 1 || modo === 3 ? cervello(P, 1) : consuma(1); segna(I0, I1); M.passo(P, I0, I1); } if (O && modo === 4) pareggia(); const ev = P.ev; P.ev = []; if (modo === 5) guardaMossa(); ev.forEach(evento); if (blocco > 0) break; }
     if (O && modo === 4) spedisci(); if (n >= 6) resto = 0; if (stato !== 'lotta') return; dipingi(dt * k); barre();
   }
   // il motore va a passi fissi, lo schermo no: si disegna la posizione giusta tra un passo e l'altro, cosi' niente tremolii

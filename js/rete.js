@@ -73,15 +73,15 @@ SB.rete = (function () {
   // ---- il duello: messaggi importanti numerati e ripetuti finche' l'altro non conferma, tasti mandati e basta
   const LEGGERI = { i: 1, h: 1, p: 1, q: 1, manca: 1 };
   function duello(id, suo, k, chi) { D = { id: id, nome: suo, k: k, io: chi, fuori: [], n: 0, letto: 0, attesa: new Map(), ultimo: adesso(), nato: adesso(), giri: [], giro: 0, via: null }; eccomi(); elenco(); sala.f({ t: 'aperto', io: chi, nome: suo }); if (D && D.k === k) { batti(); diretto(); } }
-  function spedisci(o) { const v = D; if (!v) return; const s = v.via; if (s && s.readyState === 'open') try { s.send(JSON.stringify(o)); return; } catch (e) {} posta1(v.id, o); }
-  function manda(m) { if (!D) return false; if (LEGGERI[m.t]) { spedisci({ k: D.k, m: m }); return true; } const o = { k: D.k, n: ++D.n, m: m }; D.fuori.push(o); spedisci(Object.assign({ l: D.letto }, o)); return true; }
+  function spedisci(o, tutte) { const v = D; if (!v) return; const s = v.via; if (s && s.readyState === 'open') try { s.send(JSON.stringify(o)); if (!tutte) return; } catch (e) {} posta1(v.id, o); }
+  function manda(m, tutte) { if (!D) return false; if (LEGGERI[m.t]) { spedisci({ k: D.k, m: m }, tutte); return true; } const o = { k: D.k, n: ++D.n, m: m }; D.fuori.push(o); spedisci(Object.assign({ l: D.letto }, o)); return true; }
   function batti() { manda({ t: 'p', o: adesso() }); }
   function cura(t) { if (t - D.ultimo > 35000) { perso('muto'); return; } batti(); D.fuori.slice(0, 6).forEach(function (o) { spedisci(Object.assign({ l: D.letto }, o)); }); }
   function ricevuto(o) {
     const v = D, m = o.m; v.ultimo = adesso(); if (o.l !== undefined) v.fuori = v.fuori.filter(function (q) { return q.n > o.l; }); if (!m || typeof m !== 'object') return;
     if (o.n === undefined) {
       if (m.t === 'p') { spedisci({ k: v.k, l: v.letto, m: { t: 'q', o: m.o } }); return; }
-      if (m.t === 'q') { const r = adesso() - m.o; if (r >= 0 && r < 5000) { v.giri.push(r); if (v.giri.length > 8) v.giri.shift(); const s = v.giri.slice().sort(function (x, y) { return x - y; }); v.giro = s[Math.floor(s.length * 0.3)]; } return; }
+      if (m.t === 'q') { const r = adesso() - m.o; if (r >= 0 && r < 5000) { v.giri.push(r); if (v.giri.length > 8) v.giri.shift(); const s = v.giri.slice().sort(function (x, y) { return x - y; }); v.giro = s[0]; } return; }
       if (LEGGERI[m.t]) sala.f(m); return;
     }
     if (o.n > v.letto && o.n < v.letto + 200) v.attesa.set(o.n, m); spedisci({ k: v.k, l: v.letto + (o.n === v.letto + 1 ? 1 : 0), m: { t: 'q', o: 0 } });
@@ -93,10 +93,10 @@ SB.rete = (function () {
   // ---- la via diretta, se le due reti lo permettono
   function diretto() {
     if (SB.senzaDiretto || !window.RTCPeerConnection) return; const v = D; let pc; try { pc = v.pc = new RTCPeerConnection({ iceServers: STUN }); } catch (e) { return; } v.ghiaccio = [];
-    const canale = function (c) { c.onopen = function () { if (D === v) { v.via = c; v.giri = []; batti(); } }; c.onclose = function () { if (v.via === c) { v.via = null; v.giri = []; } }; c.onmessage = function (e) { if (D !== v) return; let o; try { o = JSON.parse(e.data); } catch (x) { return; } if (o && o.k === v.k) ricevuto(o); }; };
+    const canale = function (c) { v.canale = c; c.onopen = function () { if (D === v) { v.via = c; v.giri = []; batti(); } }; c.onclose = function () { if (v.via === c) { v.via = null; v.giri = []; } }; c.onmessage = function (e) { if (D !== v) return; let o; try { o = JSON.parse(e.data); } catch (x) { return; } if (o && o.k === v.k) ricevuto(o); }; };
     pc.onicecandidate = function (e) { if (D === v && e.candidate) manda({ t: '_s', c: e.candidate.toJSON() }); }; pc.ondatachannel = function (e) { canale(e.channel); };
-    pc.onconnectionstatechange = function () { if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') v.via = null; };
-    if (v.io === 0) { canale(pc.createDataChannel('tasti', { ordered: false })); pc.createOffer().then(function (d) { return pc.setLocalDescription(d); }).then(function () { if (D === v) manda({ t: '_s', d: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } }); }).catch(function () {}); }
+    pc.onconnectionstatechange = function () { if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') v.via = null; else if (pc.connectionState === 'connected' && v.canale && v.canale.readyState === 'open' && !v.via) { v.via = v.canale; v.giri = []; } };
+    if (v.io === 0) { canale(pc.createDataChannel('tasti', { ordered: false, maxRetransmits: 0 })); pc.createOffer().then(function (d) { return pc.setLocalDescription(d); }).then(function () { if (D === v) manda({ t: '_s', d: { type: pc.localDescription.type, sdp: pc.localDescription.sdp } }); }).catch(function () {}); }
   }
   function segnale(v, m) {
     const pc = v.pc; if (!pc) return; const no = function () {};
