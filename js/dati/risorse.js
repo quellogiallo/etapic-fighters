@@ -34,7 +34,7 @@ SB.immagini = {
 SB.ritratti = {
   "genos": "immagini/ritratti/genos.webp?v=d28de5b6",
   "herzeg": "immagini/ritratti/herzeg.webp?v=f1a4613c",
-  "johan": "immagini/ritratti/johan.webp?v=dc9877c6",
+  "johan": "immagini/ritratti/johan.webp?v=e9944d3b",
   "cappels": "immagini/ritratti/cappels.webp?v=01ddc4c6",
   "ricky": "immagini/ritratti/ricky.webp?v=e78be268",
   "emma": "immagini/ritratti/emma.webp?v=e2f5407c",
@@ -54,14 +54,14 @@ SB.ritratti = {
   "herzeg-capitano": "immagini/ritratti/herzeg-capitano.webp?v=7f3a16c0",
   "etapo-divina": "immagini/ritratti/etapo-divina.webp?v=ca4088bc",
   "kevin-rame": "immagini/ritratti/kevin-rame.webp?v=9637e191",
-  "cappels-vellacci": "immagini/ritratti/cappels-vellacci.webp?v=7260ea28",
+  "cappels-vellacci": "immagini/ritratti/cappels-vellacci.webp?v=1b5f35b8",
   "patryk-pantera": "immagini/ritratti/patryk-pantera.webp?v=d06f7921"
 };
 // i ritratti piccoli della griglia di scelta e del tabellone
 SB.mini = {
   "genos": "immagini/ritratti/mini/genos.webp?v=4bcc84ac",
   "herzeg": "immagini/ritratti/mini/herzeg.webp?v=6603542a",
-  "johan": "immagini/ritratti/mini/johan.webp?v=cb5d946d",
+  "johan": "immagini/ritratti/mini/johan.webp?v=3af751f0",
   "cappels": "immagini/ritratti/mini/cappels.webp?v=e1a27b4a",
   "ricky": "immagini/ritratti/mini/ricky.webp?v=ad6be865",
   "emma": "immagini/ritratti/mini/emma.webp?v=68cc8bce",
@@ -81,7 +81,7 @@ SB.mini = {
   "herzeg-capitano": "immagini/ritratti/mini/herzeg-capitano.webp?v=73a81fdf",
   "etapo-divina": "immagini/ritratti/mini/etapo-divina.webp?v=aafd13c2",
   "kevin-rame": "immagini/ritratti/mini/kevin-rame.webp?v=6e95929e",
-  "cappels-vellacci": "immagini/ritratti/mini/cappels-vellacci.webp?v=115a6cf9",
+  "cappels-vellacci": "immagini/ritratti/mini/cappels-vellacci.webp?v=729e5f2b",
   "patryk-pantera": "immagini/ritratti/mini/patryk-pantera.webp?v=b0f874e8"
 };
 SB.logo = "immagini/logo.webp?v=791283ec";
@@ -602,4 +602,4 @@ SB.effetti = {
 
 // ---------- online: due telefoni giocano insieme solo se hanno la stessa versione ----------
 SB.online = true;
-SB.versione = "f1a15b71";
+SB.versione = "1748ddda";

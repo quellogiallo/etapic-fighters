@@ -256,7 +256,7 @@ SB.pose = (function () {
   brillo[3].ritr = g('patryk', { y: 0.8, z: 0, tx: -0.1, ty: 0, hx: -0.04, hy: 0.05, R: [-0.46, 1.3, 0.24], a: 8 * G, b: -22 * G, L: [0.46, 1.02, 0.14], f: [0.2, 0.077, 0.1], g: [-0.2, 0.077, -0.08] });
   brillo[2].colpi = brillo[3].colpi = sventole; brillo[2].vince = brillo[3].vince = festa;
   A.emma.vince = g('emma', { y: 0.9, tx: -0.06, ty: 0.25, hx: 0.16, hy: 0.25, L: [0.17, 1.0, 0.1], R: [-0.04, 1.4, 0.34], f: [0.13, 0.077, 0.1], g: [-0.12, 0.077, -0.06] });
-  A.johan.vince = g('johan', { y: 0.9, tx: -0.02, ty: 0.2, hx: -0.08, hy: 0.4, L: [-0.06, 1.2, 0.26], R: [0.06, 1.14, 0.24], f: [0.12, 0.077, 0.06], g: [-0.12, 0.077, -0.06] });
+  A.johan.vince = g('johan', { y: 0.9, tx: -0.04, ty: 0.12, hx: -0.08, hy: 0.4, L: [0.31, 1.04, 0.07], R: [-0.31, 1.04, 0.07], f: [0.12, 0.077, 0.06], g: [-0.12, 0.077, -0.06] });
   const speciali = {
     // Mubarak: la mano che ipnotizza, il furto, le tasche, la canna, la furia, la trama nelle ombre, la spada piantata
     zizi0: g('mubarak', { y: 0.88, tx: 0.16, ty: 0.3, hx: 0.1, hy: -0.1, L: [0.06, 1.62, 0.56], R: [-0.34, 1.0, 0.04], a: 150 * G, b: -12 * G }),
@@ -514,7 +514,7 @@ SB.pose = (function () {
     emma: g('emma', { y: 0.9, tx: 0.04, ty: -0.1, hy: 0.12, hx: 0.02, R: [-0.2, 1.38, 0.3], L: [0.32, 1.02, 0.16], f: [0.12, 0.077, 0.14], g: [-0.13, 0.077, -0.12] }),
     ricky: g('ricky', { y: 0.9, ty: -0.1, hy: 0.1, R: [-0.36, 1.12, 0.24], a: 12 * G, b: -14 * G, L: [0.3, 0.96, 0.12] }),
     herzeg: g('herzeg', { y: 0.9, ty: -0.05, hy: 0.05, R: [-0.46, 1.12, 0.16], a: 3 * G, b: -7 * G, L: [0.36, 0.96, 0.1] }),
-    johan: g('johan', { y: 0.9, ty: -0.1, hy: 0.1, R: [0.08, 1.12, 0.25], L: [-0.08, 1.2, 0.29] }),
+    johan: g('johan', { y: 0.9, ty: -0.1, hy: 0.1, R: [-0.1, 1.4, 0.3], L: [0.31, 1.04, 0.08] }),
     cappels: g('cappels', { y: 0.9, ty: -0.1, hy: 0.12, L: [0.3, 0.98, 0.12], R: [-0.42, 1.1, 0.2], a: 4 * G, b: -8 * G })
   };
   // le pose del menu di scelta: due a testa, che si danno il cambio (quella di Cappels e' diva0/diva1)
@@ -556,7 +556,7 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
     herzeg: [g('herzeg', { y: 0.945, z: 0, tx: -0.12, ty: 0, hx: -0.14, hy: 0.1, R: [-0.41, 1.2, 0.16], a: 0, b: 0, L: [0.06, 1.35, 0.17], f: [0.19, 0.077, 0.04], g: [-0.19, 0.077, -0.04] }),
       g('herzeg', { y: 0.945, z: 0, tx: -0.1, ty: 0, hx: -0.14, hy: 0.1, R: [-0.41, 1.2, 0.16], a: 0, b: 0, L: [0.14, 1.35, 0.4], f: [0.19, 0.077, 0.04], g: [-0.19, 0.077, -0.04] })],
     // Johan pensa con la mano sul mento, poi alza il dito
-    johan: [g('johan', { y: 0.945, z: 0, tx: 0.08, ty: -0.05, hx: 0.16, hy: 0.25, R: [-0.03, 1.45, 0.21], L: [-0.08, 1.13, 0.25], f: [0.12, 0.077, 0.05], g: [-0.11, 0.077, -0.04] }),
+    johan: [g('johan', { y: 0.945, z: 0, tx: 0.08, ty: -0.05, hx: 0.16, hy: 0.25, R: [-0.07, 1.42, 0.26], L: [0.31, 1.04, 0.08], f: [0.12, 0.077, 0.05], g: [-0.11, 0.077, -0.04] }),
       g('johan', { y: 0.945, z: 0, tx: -0.04, ty: 0.1, hx: -0.08, hy: 0, R: [-0.27, 1.6, 0.26], L: [0.23, 1.0, -0.05], f: [0.12, 0.077, 0.05], g: [-0.11, 0.077, -0.04] })],
     // Ricky prende le misure col pollice, poi da' una pennellata in aria
     ricky: [g('ricky', { y: 0.945, z: 0, tx: -0.02, ty: -0.2, hx: 0.04, hy: 0.15, L: [0.05, 1.53, 0.6], R: [-0.34, 1.0, 0.1], a: 150 * G, b: -14 * G, f: [0.13, 0.077, 0.08], g: [-0.13, 0.077, -0.06] }),
@@ -631,7 +631,7 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
   // Vellacci (il costume di Cappels) combatte a mani nude: ogni posa con la canna ha la sua gemella di arti marziali
   const vella = (function () {
     const gu = g('cappels', { y: 0.845, z: 0.03, tx: 0.08, ty: -0.62, hx: 0.05, hy: 0.52, a: 0, b: 0, L: [0.09, 1.4, 0.44], R: [-0.13, 1.3, 0.24], f: [0.12, 0.077, 0.32], g: [-0.14, 0.077, -0.3] }), v = function (o) { return fai(Object.assign({ y: 0.845, z: 0.03, tx: 0.08, ty: -0.62, hx: 0.05, hy: 0.52, L: [0.09, 1.4, 0.44], R: [-0.13, 1.3, 0.24], f: [0.12, 0.077, 0.32], g: [-0.14, 0.077, -0.3] }, o)); };
-    const giu = { f: [0.13, 0.077, 0.44], g: [-0.14, 0.077, -0.33], y: 0.825, z: 0.08 }, m = new Map(), cp = C.cappels, a = A.cappels, k = A.kiai, conserte = v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: 0.22, L: [-0.07, 1.2, 0.25], R: [0.07, 1.14, 0.23], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] }), polso = v({ y: 0.905, z: 0, tx: 0.03, ty: 0.05, hx: 0.24, hy: 0.12, L: [0.05, 1.18, 0.33], R: [-0.07, 1.2, 0.35], f: [0.14, 0.077, 0.09], g: [-0.14, 0.077, -0.07] });
+    const giu = { f: [0.13, 0.077, 0.44], g: [-0.14, 0.077, -0.33], y: 0.825, z: 0.08 }, m = new Map(), cp = C.cappels, a = A.cappels, k = A.kiai, conserte = v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: 0.22, L: [0.05, 1.0, 0.31], R: [-0.05, 1.01, 0.32], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] }), polso = v({ y: 0.905, z: 0, tx: 0.03, ty: 0.05, hx: 0.24, hy: 0.12, L: [0.05, 1.18, 0.33], R: [-0.07, 1.2, 0.35], f: [0.14, 0.077, 0.09], g: [-0.14, 0.077, -0.07] });
     m.set(guardia.cappels, gu); m.set(parata.cappels, v({ y: 0.8, z: 0, L: [0.07, 1.56, 0.34], R: [-0.09, 1.4, 0.37], tx: 0.12, ty: -0.05, hx: 0.24, hy: 0.05 }));
     // diretto, gomitata che gira col busto, calcio laterale al viso
     m.set(cp[0][0], v({ R: [-0.22, 1.24, 0.02], ty: -0.85 })); m.set(cp[0][1], v(Object.assign({ R: [-0.01, 1.44, 0.76], L: [0.13, 1.34, 0.22], ty: 0.5, tx: 0.16, hy: -0.35, pr: -0.45 }, giu)));
@@ -640,7 +640,11 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
     // Extrabeat: pugni a catena
     m.set(speciali.extra0, v(Object.assign({ R: [-0.03, 1.4, 0.72], L: [0.08, 1.3, 0.28], ty: 0.35, tx: 0.16, hy: -0.2 }, giu))); m.set(speciali.extra1, v(Object.assign({ L: [0.03, 1.42, 0.72], R: [-0.08, 1.3, 0.28], ty: -0.6, tx: 0.16, hy: 0.45 }, giu)));
     m.set(speciali.ambraC, gu); m.set(a.vince, conserte); ['carica', 'calcia', 'volante', 'spazza0', 'spazza1'].forEach(function (n) { m.set(a[n], k[n]); });
-    m.set(ritratti.cappels, v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: -0.3, L: [-0.07, 1.2, 0.25], R: [0.07, 1.14, 0.23], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] })); mostra.cappels = [conserte, polso]; return { pose: m, conserte: conserte, polso: polso };
+    m.set(ritratti.cappels, v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: -0.3, L: [0.05, 1.0, 0.31], R: [-0.05, 1.01, 0.32], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] })); mostra.cappels = [conserte, polso]; // il fumogeno: lo stacca dalla cintura, lo mostra, strappa l'anello coi denti, lo lancia
+    const piedi = { f: [0.14, 0.077, 0.12], g: [-0.15, 0.077, -0.12] }, fz = function (o) { return v(Object.assign({ y: 0.9, z: 0, ty: 0, L: [0.24, 1.04, 0.12] }, piedi, o)); };
+    const fumo = [fz({ tx: 0.1, hx: 0.3, hy: -0.2, R: [-0.24, 1.0, 0.2] }), fz({ tx: 0, hx: 0.08, hy: -0.05, R: [-0.13, 1.36, 0.4] }), fz({ tx: 0.04, hx: 0.16, hy: 0, R: [-0.035, 1.4, 0.24] }), fz({ tx: -0.05, ty: -0.25, hx: -0.1, hy: 0.25, R: [-0.34, 1.2, 0.36], a: 10 * G, b: -10 * G }),
+      fz({ y: 0.86, tx: -0.04, ty: -0.85, hx: 0, hy: 0.75, R: [-0.34, 1.02, -0.3], L: [0.16, 1.24, 0.4], a: -20 * G, f: [0.13, 0.077, 0.3], g: [-0.14, 0.077, -0.24] }), fz({ y: 0.85, tx: 0.22, ty: 0.45, hx: 0, hy: -0.3, R: [-0.08, 1.24, 0.68], L: [0.3, 1.0, -0.04], f: [0.13, 0.077, 0.38], g: [-0.14, 0.077, -0.3] })];
+    return { pose: m, conserte: conserte, polso: polso, fumo: fumo };
   })();
   // White Panther (il costume della Patatrakasa): pugni e calci al posto della bottiglia, sempre piu' sciolti
   const pantera = (function () {
