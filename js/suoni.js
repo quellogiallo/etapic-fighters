@@ -209,6 +209,7 @@ manciata: function () { rumore(1800, 5200, 0.14, 0.3); for (let i = 0; i < 16; i
     schizzo: function () { rumore(700, 2600, 0.12, 0.45, 'bandpass', 0, null, 2); tono(520, 130, 0.16, 0.3); rumore(500, 200, 0.14, 0.4, 'lowpass', 0.09); },
     pennellata: function () { rumore(1200, 3600, 0.2, 0.34, 'bandpass', 0, null, 1.2); },
     strappo: function () { for (let i = 0; i < 9; i++) rumore(3200 - i * 180, 1600, 0.045, 0.5, 'bandpass', i * 0.026, null, 2); tono(130, 34, 0.5, 0.9); rumore(5200, 1200, 0.3, 0.4, 'highpass'); },
+    arcoR: function () { tono(210, 120, 0.16, 0.5, 'triangle'); tono(420, 260, 0.09, 0.25, 'sawtooth'); rumore(1800, 500, 0.06, 0.6, 'bandpass', 0, null, 2); rumore(2600, 5200, 0.2, 0.35, 'bandpass', 0.02, null, 1.4); rumore(700, 200, 0.07, 0.6, 'lowpass', 0.17); },      // la corda dell'arco e la freccia che fischia
     sparo: function () { rumore(4200, 300, 0.16, 0.9, 'lowpass'); tono(190, 45, 0.13, 0.7); rumore(7000, 3000, 0.04, 0.5, 'highpass'); rumore(900, 200, 0.4, 0.14, 'lowpass', 0.08); },
     mitra: function () { rumore(3200 + Math.random() * 900, 260, 0.095, 0.62, 'lowpass'); tono(150, 48, 0.085, 0.5); rumore(6500, 3500, 0.025, 0.3, 'highpass'); },
     fiammata: function () { rumore(5200, 7600, 0.14, 0.25, 'highpass'); rumore(420, 1500, 0.85, 0.75, 'bandpass', 0.05, null, 0.9); rumore(160, 420, 0.85, 0.6, 'lowpass', 0.05); },

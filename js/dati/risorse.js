@@ -55,7 +55,8 @@ SB.ritratti = {
   "etapo-divina": "immagini/ritratti/etapo-divina.webp?v=ca4088bc",
   "kevin-rame": "immagini/ritratti/kevin-rame.webp?v=9637e191",
   "cappels-vellacci": "immagini/ritratti/cappels-vellacci.webp?v=1b5f35b8",
-  "patryk-pantera": "immagini/ritratti/patryk-pantera.webp?v=d06f7921"
+  "patryk-pantera": "immagini/ritratti/patryk-pantera.webp?v=d06f7921",
+  "peter-cromo": "immagini/ritratti/peter-cromo.webp?v=d72ffbcb"
 };
 // i ritratti piccoli della griglia di scelta e del tabellone
 SB.mini = {
@@ -82,7 +83,8 @@ SB.mini = {
   "etapo-divina": "immagini/ritratti/mini/etapo-divina.webp?v=aafd13c2",
   "kevin-rame": "immagini/ritratti/mini/kevin-rame.webp?v=6e95929e",
   "cappels-vellacci": "immagini/ritratti/mini/cappels-vellacci.webp?v=729e5f2b",
-  "patryk-pantera": "immagini/ritratti/mini/patryk-pantera.webp?v=b0f874e8"
+  "patryk-pantera": "immagini/ritratti/mini/patryk-pantera.webp?v=b0f874e8",
+  "peter-cromo": "immagini/ritratti/mini/peter-cromo.webp?v=2a8653cc"
 };
 SB.logo = "immagini/logo.webp?v=791283ec";
 
@@ -602,4 +604,4 @@ SB.effetti = {
 
 // ---------- online: due telefoni giocano insieme solo se hanno la stessa versione ----------
 SB.online = true;
-SB.versione = "1748ddda";
+SB.versione = "049c178e";

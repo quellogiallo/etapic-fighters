@@ -35,7 +35,8 @@
     etapo: { k: 'divina', nome: 'Luce Divina', prezzo: 600, rara: 'Leggendaria', testo: 'Armatura tutta d\'oro, coi raggi del sole incisi sul petto, e un alone di luce dietro i ricci.' },
     kevin: { k: 'rame', nome: 'Andrea Rame', prezzo: 600, rara: 'Leggendaria', testo: 'Una statua viva: cappellino, occhiali, faccia e scarpe, tutto di rame dalla testa ai piedi.' },
     cappels: { k: 'vellacci', nome: 'Vellacci', prezzo: 450, rara: 'Epica', sotto: 'Metrica, panino e arti marziali', testo: 'Il lato serio e cupo di Cappels: benda sull\'occhio, tuta tattica con lo stemma a V e guanti. Lascia a casa la canna e combatte con le arti marziali.' },
-    patryk: { k: 'pantera', nome: 'White Panther', prezzo: 450, rara: 'Epica', testo: 'Armatura nera con lo stemma alato, niente cappello e niente bottiglia: solo pugni e calci. Più beve, più l\'armatura si illumina.' }
+    patryk: { k: 'pantera', nome: 'White Panther', prezzo: 450, rara: 'Epica', testo: 'Armatura nera con lo stemma alato, niente cappello e niente bottiglia: solo pugni e calci. Più beve, più l\'armatura si illumina.' },
+    peter: { k: 'cromo', nome: 'Chrome', prezzo: 450, rara: 'Epica', sotto: 'Arco, spada e mantello strappato', testo: 'Il ranger del bosco: capelli d\'argento, cicatrici, corazza di cuoio e mantello strappato. Da lontano tira con l\'arco, da vicino usa la spada.' }
   };
   let abito = ['', ''], RE = null, REG = null, AL = null;      // costumi in campo, replay in corso, registrazione della partita, allenamento
   const abitoBuono = function (id, k) { return COSTUMI[id] && COSTUMI[id].k === k ? k : ''; }, ritr = function (id, k) { return SB.ritratti[id + (k ? '-' + k : '')] || SB.ritratti[id]; };
@@ -43,7 +44,7 @@
 
   // ---------- schermate ----------
   function mostra(n) { if (RE && n !== 'replay') chiudiReplay(); document.querySelectorAll('.schermo').forEach(function (s) { s.hidden = s.dataset.nome !== n; }); document.body.dataset.stato = n; if (stato === 'fine' && n !== 'fine') SB.suoni.zitto(); stato = n;      // chi parla ancora sulla schermata finale smette quando la chiudi
-    vetrina(n === 'lottatori'); SB.suoni.tema(['menu', 'come', 'shop', 'lottatori', 'arene', 'attesa', 'tabellone', 'finale', 'online', 'tornei', 'difficolta'].indexOf(n) >= 0); const p = document.querySelector('.schermo:not([hidden]) [data-fuoco]'); if (p) p.focus({ preventScroll: true }); }
+    vetrina(n === 'lottatori' ? 'palco' : n === 'shop' ? 'espo' : false); SB.suoni.tema(['menu', 'come', 'shop', 'lottatori', 'arene', 'attesa', 'tabellone', 'finale', 'online', 'tornei', 'difficolta'].indexOf(n) >= 0); const p = document.querySelector('.schermo:not([hidden]) [data-fuoco]'); if (p) p.focus({ preventScroll: true }); }
   let bocca = false;
   let shotVisto = 0, urliVeri = false;
   // il colore di ognuno e' quello delle sue scarpe
@@ -84,7 +85,7 @@
     $('#mosseLott').innerHTML = '<b>Mossa</b><span>' + c.avanti + '</span><b>Speciale</b><span>' + c.speciale + '</span><b>Ultimate</b><span>' + c.ultimate + '</span>';
     const av = $('#avantiLott'), no9 = chiuso(id); av.classList.toggle('bloccato', no9); av.setAttribute('aria-disabled', no9); if (no9) av.innerHTML = LUCCHETTO + 'Battilo nel ' + delBoss(id).nome; else av.textContent = modo === 4 ? 'Sono pronto' : modo === 5 ? 'Al sacco' : modo === 3 ? 'Comincia' : turno === 0 ? 'Avanti' : 'Scegli l\'arena';
     { const q = COSTUMI[id], ha = q && comprato(id); $('#abitoLott').hidden = !ha; if (ha) { $('#abitoLott').querySelector('b').textContent = abito[turno] ? q.nome : 'Originale'; $('#abitoLott').className = 'vuoto' + (abito[turno] ? ' ' + q.rara.toLowerCase() : ''); $('#abitoLott').querySelector('span').textContent = abito[turno] ? q.rara : 'Toccalo per cambiare'; } }
-    if (inVetrina) mettiVetrina(recita);
+    if (inVetrina === 'palco') mettiVetrina(recita);
   }
   // la tela del gioco si sposta sulla pedana del menu e poi torna nell'arena
   function mettiVetrina(recita) {
@@ -100,9 +101,9 @@
     if (COSTUMI[id] && comprato(id)) L9.splice(1, 0, [id, indosso(id) ? '' : COSTUMI[id].k]);
     return L9;
   }
-  function vetrina(si) {
-    if (si === inVetrina) return; if (si) { anticipo++; SB.suoni.richiudi(); } inVetrina = si; const t = $('#tela');
-    if (si) { $('#palco').prepend(t); SB.vista.vetrina.entra(); misura(); mettiVetrina(true); } else { $('#scena').prepend(t); SB.vista.vetrina.esci(); }
+  function vetrina(dove) {      // dove: 'palco' nella scelta, 'espo' nello shop, false altrove
+    if (dove === inVetrina) return; const era = inVetrina; if (dove) { anticipo++; SB.suoni.richiudi(); } inVetrina = dove; const t = $('#tela');
+    if (dove) { $('#' + dove).prepend(t); if (!era) SB.vista.vetrina.entra(); misura(); if (dove === 'espo') mettiEspo(true); else mettiVetrina(true); } else { $('#scena').prepend(t); SB.vista.vetrina.esci(); }
   }
   // chi ha comprato il costume lo cambia toccando il personaggio (o il pulsantino): originale, costume, originale...
   function cambiaAbito() { const id = scelta[turno], q = COSTUMI[id]; if (!q || !comprato(id) || chiuso(id)) return false; abito[turno] = abito[turno] ? '' : q.k; if (!turno) indossa(id, abito[0]); SB.suoni.zitto(); SB.suoni.fai('soffio'); SB.suoni.fai('tasto'); scheda(true); const p = $('#palco'); p.classList.remove('cambio'); void p.offsetWidth; p.classList.add('cambio'); return true; }
@@ -335,7 +336,7 @@
       case 'schivata': S('fendente'); scritta(e.x, 1.95, 'Schivato'); break;
       case 'evitata': scritta(e.x, 2.0, 'Evitata!', 'giallo'); break;
       case 'interrotto': if (F.id === 'etapo') SB.suoni.zitto(); if (id === 'kevin' && e.che === 'ulti') SB.suoni.zitto(); if (id === 'genos' && e.che === 'avanti') SB.suoni.inciso(); if (id === 'johan' || ((id === 'cappels' || id === 'emma') && e.che === 'speciale') || (id === 'cappels' && e.che === 'parola') || (id === 'herzeg' && e.che === 'parola') || id === 'peter' || id === 'kiai' && e.che !== 'speciale' || id === 'patryk' && (e.che === 'avanti' || e.che === 'speciale')) SB.suoni.zitto(); scritta(e.x, 2.05, e.che === 'ulti' ? id === 'kiai' ? 'Festa rovinata!' : 'Addio panino' : id === 'patryk' && e.che === 'speciale' ? 'Rovesciato!' : 'Interrotto', 'viola'); { const f = document.querySelector('.frase[data-i="' + e.i + '"]'); if (f) f.remove(); } break;
-      case 'tiro': S(e.tipo); if (Math.random() < 0.7) SB.suoni.verso(id); break;
+      case 'tiro': S(e.tipo === 'sparo' && SB.vista.cromo(e.i) ? 'arcoR' : e.tipo); if (Math.random() < 0.7) SB.suoni.verso(id); break;
       case 'onda': S('onda'); break;
       case 'ambra': S('ambra'); blocco = Math.max(blocco, 0.1); scritta(e.x, 2.4, 'Danni +50%!', 'grosso'); break;
       case 'liberato': S('frantumi'); break;
@@ -454,7 +455,7 @@
   function fine(v) { SB.suoni.scarica(); const g9 = premia(v); if (modo === 3 && esitoTorneo(v)) return; $('#guadagno').hidden = !g9; if (g9) $('#guadagno').textContent = '+' + g9 + ' monete. Ne hai ' + monete(); $('#rivedi').hidden = !REG || !REG.fine; $('#ancora').disabled = false; $('#ancora').textContent = modo === 3 ? 'Riprova l\'incontro' : 'Rivincita'; $('#cambia').hidden = modo === 3; $('#casa').textContent = modo === 4 ? 'Torna in sala' : 'Menù'; const V = P.f[v]; $('#ritrattoFine').src = abito[v] ? ritr(V.id, abito[v]) : SB.ritratti[V.id + (V.shot || '')]; $('#chiVince').textContent = V.base.nome; $('#comeVince').textContent = 'vince ' + P.vinti[v] + ' a ' + P.vinti[1 - v] + (modo !== 2 ? (v === io ? '. Bravo!' : '. Riprova.') : ''); SB.suoni.musica(false); SB.suoni.panino(false); mostra('fine'); if (O && O.riv && O.riv[1 - O.io]) seRivincita(); }
 
   // ---------- misure e ciclo ----------
-  function misura() { if (RE) { misuraReplay(); return; } if (inVetrina) { const p = $('#palco'), q = $('#fianco'), a = Math.max(1, p.clientWidth); SB.vista.vetrina.misura(a, Math.max(1, p.clientHeight), Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1)), (a - q.offsetWidth) / 2 / a); return; } const s = $('#scena'), w = Math.max(1, s.clientWidth), h = Math.max(1, s.clientHeight); SB.vista.misura(w, h, dpr); }
+  function misura() { if (RE) { misuraReplay(); return; } if (inVetrina) { const p = $('#' + inVetrina), q = inVetrina === 'palco' ? $('#fianco') : { offsetWidth: 0 }, a = Math.max(1, p.clientWidth); SB.vista.vetrina.misura(a, Math.max(1, p.clientHeight), Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1)), (a - q.offsetWidth) / 2 / a); return; } const s = $('#scena'), w = Math.max(1, s.clientWidth), h = Math.max(1, s.clientHeight); SB.vista.misura(w, h, dpr); }
   addEventListener('resize', function () { misura(); setTimeout(misura, 250); });
   let lenti = 0, conta = 0;
   let didaT = '', didaA = '', inFilm = false, filmN = 0, filmT = 0;
@@ -489,13 +490,32 @@
   function incassaMonete(n) { memoria.scrivi('monete', { n: monete() + n }); }
   // contro il computer 30, 50 o 80 secondo la bravura, nel Torneo secondo la difficolta' (GRADI), online 60, umiliazione 20 in piu'. In due sullo stesso PC niente
   function premia(v) { if (guadagno !== null) return guadagno; const mio = modo === 4 ? O && O.io : 0, si = v === mio; if (modo === 2 || modo === 5 || modo === 4 && !O) return guadagno = 0; let n = si ? modo === 1 ? [30, 50, 80][bravura] : modo === 3 ? T && T.n === 5 ? grado().finale : grado().vinta : 60 : modo === 4 ? 25 : modo === 3 ? grado().persa : 10; if (si && umiliato === mio) n += 20; incassaMonete(n); return guadagno = n; }
+  // la skin sulla pedana gira in 3D come nella scelta del lottatore; "lato" 1 fa vedere l'originale per confrontarli
+  let esposto = '', lato = 0;
+  function mettiEspo(recita) {
+    const id = esposto, q = COSTUMI[id], ab = lato ? '' : q.k, V9 = SB.vista.vetrina, p = $('#espo'), n = Object.keys(COSTUMI), i = n.indexOf(id);
+    const f = function () { p.classList.remove('attesa'); SB.vista.vesti(0, id, ab); V9.metti(id, q.rara === 'Epica' ? '#b06cff' : '#ffb52e', 0, recita); };
+    $('#espFoto').src = ritr(id, ab); if (V9.chiama) { p.classList.add('attesa'); V9.chiama(id, ab, f); const v = [n[(i + 1) % n.length], n[(i + n.length - 1) % n.length]]; V9.allestisci([[id, lato ? q.k : '']].concat(v.map(function (x) { return [x, COSTUMI[x].k]; }))); } else f();
+  }
+  function espone(id, o) { const nuovo = id !== esposto; if (!nuovo && o === lato) { SB.vista.vetrina.recita(1); return; } esposto = id; lato = o; SB.suoni.fai('tasto'); shop(); const p = $('#espo'); p.classList.remove('cambio', 'preso'); void p.offsetWidth; p.classList.add('cambio'); mettiEspo(nuovo); }
   function shop() {
-    $('#borsa').textContent = monete(); const g = $('#merce'); g.innerHTML = '';
-    Object.keys(COSTUMI).forEach(function (id) { const q = COSTUMI[id], ha = comprato(id), su = indosso(id) === q.k, d = document.createElement('div'), b = document.createElement('button'), manca = q.prezzo - monete(); d.className = 'capo' + (ha ? ' mio' : ''); d.style.setProperty('--c', COLORE[id]);
-      d.classList.add(q.rara.toLowerCase()); d.innerHTML = '<em class="rara">' + q.rara + '</em><div class="due9"><img alt=""><i></i><img alt=""></div><div class="dati"><small></small><h3></h3><p></p></div>'; const im = d.querySelectorAll('img'); im[0].src = SB.ritratti[id]; im[1].src = ritr(id, q.k); d.querySelector('small').textContent = 'Costume per ' + L[id].nome; d.querySelector('h3').textContent = q.nome; d.querySelector('p').textContent = q.testo;
-      b.className = su || !ha && manca > 0 ? 'vuoto' : 'pieno'; b.textContent = ha ? su ? 'Togli' : 'Indossa' : manca > 0 ? q.prezzo + ' monete: te ne mancano ' + manca : 'Compra per ' + q.prezzo + ' monete'; b.disabled = !ha && manca > 0;
-      b.onclick = function () { if (ha) { indossa(id, su ? '' : q.k); SB.suoni.fai('tasto'); } else { if (monete() < q.prezzo) return; incassaMonete(-q.prezzo); const a = memoria.leggi('armadio') || {}; a[id] = q.k; memoria.scrivi('armadio', a); indossa(id, q.k); SB.suoni.fai('moneta'); } shop(); }; d.querySelector('.dati').appendChild(b); g.appendChild(d); });
-    if (stato !== 'shop') mostra('shop');
+    const n = Object.keys(COSTUMI); if (!esposto) { esposto = n.filter(function (id) { return !comprato(id); }).pop() || n[0]; lato = 0; }
+    const id = esposto, q = COSTUMI[id], ha = comprato(id), su = indosso(id) === q.k, manca = q.prezzo - monete(), s = document.querySelector('[data-nome=shop]'), g = $('#merce'), scorre = g.scrollLeft, c = $('#espCompra'), d = $('#espDati');
+    s.classList.remove('epica', 'leggendaria'); s.classList.add(q.rara.toLowerCase()); $('#borsa').textContent = monete(); $('#espRara').textContent = q.rara; d.querySelector('small').textContent = 'Skin per ' + L[id].nome + (chiuso(id) ? ', da sbloccare nel ' + delBoss(id).nome : ''); d.querySelector('h3').textContent = lato ? L[id].nome : q.nome; d.querySelector('p').textContent = lato ? 'Il suo aspetto di sempre.' : q.testo;
+    document.querySelectorAll('#espLato button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.o === lato); });
+    c.className = ha ? su ? 'togli' : 'ha' : ''; c.disabled = !ha && manca > 0; c.style.setProperty('--p', Math.round(100 * Math.min(1, monete() / q.prezzo)) + '%'); c.querySelector('b').textContent = ha ? su ? 'Togli' : 'Indossa' : manca > 0 ? 'Ti mancano ' + manca + ' monete' : 'Compra'; c.querySelector('span').textContent = q.prezzo;
+    g.innerHTML = ''; n.forEach(function (k) { const w = COSTUMI[k], b = document.createElement('button'), mio = comprato(k), in9 = mio && indosso(k) === w.k; b.className = 'pezzo ' + w.rara.toLowerCase() + (in9 ? ' su' : mio ? ' mio' : ''); b.setAttribute('aria-pressed', k === id); b.setAttribute('aria-label', w.nome + ', ' + w.rara + ', ' + (in9 ? 'indossata' : mio ? 'tua' : w.prezzo + ' monete')); b.innerHTML = '<img alt=""><span></span>'; b.querySelector('img').src = ritr(k, w.k); b.querySelector('span').innerHTML = in9 ? 'In uso' : mio ? 'Tua' : '<i></i>' + w.prezzo; b.onclick = function () { espone(k, 0); }; g.appendChild(b); });
+    g.scrollLeft = scorre; if (stato !== 'shop') mostra('shop'); const x = g.children[n.indexOf(id)]; if (x.offsetLeft - g.offsetLeft < g.scrollLeft || x.offsetLeft - g.offsetLeft + x.offsetWidth > g.scrollLeft + g.clientWidth) g.scrollLeft = x.offsetLeft - g.offsetLeft - g.clientWidth / 2 + x.offsetWidth / 2;
+  }
+  function compra() {
+    const id = esposto, q = COSTUMI[id]; if (comprato(id)) { indossa(id, indosso(id) === q.k ? '' : q.k); SB.suoni.fai('tasto'); } else { if (monete() < q.prezzo) return; incassaMonete(-q.prezzo); const a = memoria.leggi('armadio') || {}; a[id] = q.k; memoria.scrivi('armadio', a); indossa(id, q.k); SB.suoni.fai('moneta'); if (lato) { lato = 0; mettiEspo(false); } [['#espo', 'preso'], ['#borsaRiga', 'meno']].forEach(function (x) { const e = $(x[0]); e.classList.remove('cambio', x[1]); void e.offsetWidth; e.classList.add(x[1]); }); SB.vista.vetrina.recita(1); }
+    shop();
+  }
+  function bottega() {
+    const p = $('#espo'); let da = null, x0 = 0, mosso = 0; $('#espCompra').addEventListener('click', compra); document.querySelectorAll('#espLato button').forEach(function (b) { b.addEventListener('click', function () { if (+b.dataset.o !== lato) espone(esposto, +b.dataset.o); }); });
+    p.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; da = e.pointerId; x0 = e.clientX; mosso = 0; try { p.setPointerCapture(da); } catch (x) {} });
+    p.addEventListener('pointermove', function (e) { if (e.pointerId !== da) return; const d = e.clientX - x0; x0 = e.clientX; mosso += Math.abs(d); if (mosso > 6) { SB.vista.vetrina.trattieni(true); SB.vista.vetrina.trascina(d * 0.013); } });
+    const su = function (e) { if (e.pointerId !== da) return; da = null; SB.vista.vetrina.trattieni(false); if (e.type === 'pointerup' && mosso <= 6) SB.vista.vetrina.recita(1); }; p.addEventListener('pointerup', su); p.addEventListener('pointercancel', su);
   }
 
   // ---------- l'arena interviene: si puo' spegnere ----------
@@ -593,7 +613,7 @@
       click('#mandaLink', function () { const u = location.href.split(/[?#]/)[0] + '?stanza=' + $('#codice').textContent; if (navigator.share) navigator.share({ title: 'Ultimate Etapic Fighters', text: 'Entra nella mia sala, codice ' + $('#codice').textContent, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { scrivi('Link copiato: mandalo ai tuoi amici.'); }, function () { scrivi(u); }); else scrivi(u); });
     }
     click('#allena', function () { modo = 5; turno = 0; lottatori(); mostra('lottatori'); }); click('#azzera', azzera);
-    click('#shop', shop); click('#shopCasa', function () { mostra('menu'); });
+    bottega(); click('#shop', function () { esposto = ''; shop(); }); click('#shopCasa', function () { mostra('menu'); });
     click('#abitoLott', cambiaAbito);
     click('#evSi', function () { memoria.scrivi('eventi', { no: eventiSi() }); mostraEventi(); });
     click('#rAvanti', function () { if (RE) RE.dopo(); }); click('#rAncora', function () { if (RE) riparti(); }); click('#rSalva', salvaVideo); click('#rivedi', function () { replay(function () { mostra('fine'); }); });

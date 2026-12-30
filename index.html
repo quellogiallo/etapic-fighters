@@ -12,23 +12,23 @@
 <link rel="preload" as="image" href="immagini/ritratti/kevin.webp?v=f2d7456c">
 <link rel="preload" as="image" href="immagini/ritratti/peter.webp?v=72d02adf">
 <link rel="stylesheet" href="css/carattere-anton.css?v=f95f2a8f">
-<link rel="stylesheet" href="css/stile.css?v=14dd6846">
+<link rel="stylesheet" href="css/stile.css?v=2120856d">
 <script defer src="js/librerie/three.min.js?v=eb854986"></script>
-<script defer src="js/dati/risorse.js?v=f3de69c1"></script>
+<script defer src="js/dati/risorse.js?v=8f8f0c90"></script>
 <script defer src="js/ambra/base.js?v=79643ed0"></script>
 <script defer src="js/ambra/sartoria.js?v=f210579d"></script>
 <script defer src="js/ambra/ragazzo.js?v=5b47b8de"></script>
 <script defer src="js/ambra/bici.js?v=4bc200da"></script>
 <script defer src="js/lotta/motore.js?v=1e18eb13"></script>
 <script defer src="js/lotta/computer.js?v=347426e8"></script>
-<script defer src="js/grafica/corpi.js?v=bf3485e8"></script>
-<script defer src="js/grafica/pose.js?v=6b9fd5d9"></script>
+<script defer src="js/grafica/corpi.js?v=f9f7c560"></script>
+<script defer src="js/grafica/pose.js?v=36ab31f1"></script>
 <script defer src="js/grafica/schermo.js?v=0cea1dfc"></script>
 <script defer src="js/grafica/preparazione.js?v=d82c2411"></script>
-<script defer src="js/grafica/vista.js?v=c5f7752b"></script>
-<script defer src="js/suoni.js?v=44836ec1"></script>
+<script defer src="js/grafica/vista.js?v=7433bba7"></script>
+<script defer src="js/suoni.js?v=a9f83862"></script>
 <script defer src="js/rete.js?v=f8800de7"></script>
-<script defer src="js/gioco.js?v=9b66e8e0"></script>
+<script defer src="js/gioco.js?v=d47382de"></script>
 </head>
 <body>
 <section class="schermo chiuso" data-nome="menu">
@@ -120,10 +120,12 @@
  <button class="pieno" id="ancora">Rivincita</button><button class="vuoto" id="rivedi">Rivedi il replay</button><div class="riga"><button class="vuoto" id="cambia">Cambia lottatori</button><button class="vuoto" id="casa">Menù</button></div>
 </div></section>
 
-<section class="schermo" data-nome="shop" hidden><div class="colonna larga">
+<section class="schermo" data-nome="shop" hidden><div class="bottega">
  <div class="riga" id="shopAlto"><h2>Shop</h2><p id="borsaRiga"><i></i><b id="borsa">0</b> monete</p></div>
- <div id="merce"></div><p class="nota9">Le monete si vincono combattendo contro il computer, nei tornei e online. Un'umiliazione vale 20 in più. I costumi cambiano solo l'aspetto.</p>
- <div class="riga fondo"><button class="vuoto stretto" id="shopCasa">Menù</button></div>
+ <div id="espo"><div class="fasci"></div><img id="espFoto" alt=""><em id="espRara"></em><div id="espLato" role="group" aria-label="Cosa vedere"><button data-o="1">Originale</button><button data-o="0">Skin</button></div></div>
+ <div id="espDati"><small></small><h3></h3><p></p></div>
+ <div id="merce"></div>
+ <div id="espFondo"><button class="vuoto stretto" id="shopCasa">Menù</button><button id="espCompra"><i></i><b></b><span></span></button></div>
 </div></section>
 
 <section class="schermo" data-nome="replay" hidden><div id="rScena"><canvas id="rTela"></canvas></div>

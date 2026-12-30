@@ -659,5 +659,8 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
     ['carica', 'calcia', 'volante', 'spazza0', 'spazza1'].forEach(function (n) { m.set(a[n], k[n]); }); m.set(brillo[0].ritr, eroe); m.set(mostra.patryk[0], eroe);
     return { pose: m };
   })();
-  return { pantera: pantera, vella: vella, balli: balli, mostra: mostra, brillo: brillo, nudo: nudo, ritratti: ritratti, N: N, K: K, guardia: guardia, colpi: C, parata: parata, altre: A, speciali: speciali };
+  // Chrome (il costume di Peter): l'arco lo tiene la destra tesa, la sinistra tende la corda
+  const cromo = (function () { const c = function (o) { return g('peter', Object.assign({ y: 0.87, z: 0, tx: 0.02, ty: 0.75, hx: 0.02, hy: -0.7, a: 0, b: 0, R: [-0.08, 1.46, 0.6], f: [0.13, 0.077, 0.26], g: [-0.14, 0.077, -0.26] }, o)); };
+    return { incocca: c({ R: [-0.12, 1.3, 0.48], L: [0.1, 1.26, 0.36], ty: 0.3, hy: -0.2 }), tende: c({ L: [0.05, 1.47, 0.04] }), scocca: c({ L: [0.26, 1.4, -0.14], ty: 0.85 }), ritratto: g('peter', { y: 0.92, ty: -0.12, tx: 0, hy: 0.1, hx: 0, L: [0.29, 0.98, 0.07], R: [-0.36, 1.12, 0.26], a: 0, b: 0, f: [0.13, 0.077, 0.08], g: [-0.13, 0.077, -0.05] }) }; })();
+  return { cromo: cromo, pantera: pantera, vella: vella, balli: balli, mostra: mostra, brillo: brillo, nudo: nudo, ritratti: ritratti, N: N, K: K, guardia: guardia, colpi: C, parata: parata, altre: A, speciali: speciali };
 })();
