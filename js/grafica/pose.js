@@ -628,5 +628,32 @@ kiai: [g('kiai', { y: 0.94, z: 0, tx: -0.03, ty: 0, hx: -0.1, hy: 0, R: [-0.24, 
   balli.cappels[0] = speciali.diva0; balli.cappels[1] = speciali.diva1;
   // Herzeg senza bandiera combatte a mani nude
   const nudo = { guardia: g('herzeg', { L: [0.12, 1.38, 0.38], R: [-0.14, 1.32, 0.27], a: 0 }), colpi: colpi.pugni('herzeg'), parata: g('herzeg', { y: 0.82, R: [-0.03, 1.62, 0.36], L: [0.1, 1.24, 0.3], tx: 0.18, ty: 0.12, hx: 0.3, hy: -0.1 }) };
-  return { balli: balli, mostra: mostra, brillo: brillo, nudo: nudo, ritratti: ritratti, N: N, K: K, guardia: guardia, colpi: C, parata: parata, altre: A, speciali: speciali };
+  // Vellacci (il costume di Cappels) combatte a mani nude: ogni posa con la canna ha la sua gemella di arti marziali
+  const vella = (function () {
+    const gu = g('cappels', { y: 0.845, z: 0.03, tx: 0.08, ty: -0.62, hx: 0.05, hy: 0.52, a: 0, b: 0, L: [0.09, 1.4, 0.44], R: [-0.13, 1.3, 0.24], f: [0.12, 0.077, 0.32], g: [-0.14, 0.077, -0.3] }), v = function (o) { return fai(Object.assign({ y: 0.845, z: 0.03, tx: 0.08, ty: -0.62, hx: 0.05, hy: 0.52, L: [0.09, 1.4, 0.44], R: [-0.13, 1.3, 0.24], f: [0.12, 0.077, 0.32], g: [-0.14, 0.077, -0.3] }, o)); };
+    const giu = { f: [0.13, 0.077, 0.44], g: [-0.14, 0.077, -0.33], y: 0.825, z: 0.08 }, m = new Map(), cp = C.cappels, a = A.cappels, k = A.kiai, conserte = v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: 0.22, L: [-0.07, 1.2, 0.25], R: [0.07, 1.14, 0.23], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] }), polso = v({ y: 0.905, z: 0, tx: 0.03, ty: 0.05, hx: 0.24, hy: 0.12, L: [0.05, 1.18, 0.33], R: [-0.07, 1.2, 0.35], f: [0.14, 0.077, 0.09], g: [-0.14, 0.077, -0.07] });
+    m.set(guardia.cappels, gu); m.set(parata.cappels, v({ y: 0.8, z: 0, L: [0.07, 1.56, 0.34], R: [-0.09, 1.4, 0.37], tx: 0.12, ty: -0.05, hx: 0.24, hy: 0.05 }));
+    // diretto, gomitata che gira col busto, calcio laterale al viso
+    m.set(cp[0][0], v({ R: [-0.22, 1.24, 0.02], ty: -0.85 })); m.set(cp[0][1], v(Object.assign({ R: [-0.01, 1.44, 0.76], L: [0.13, 1.34, 0.22], ty: 0.5, tx: 0.16, hy: -0.35, pr: -0.45 }, giu)));
+    m.set(cp[1][0], v({ L: [0.28, 1.3, 0.04], R: [-0.1, 1.36, 0.34], ty: 0.55, hy: -0.4 })); m.set(cp[1][1], v(Object.assign({ L: [-0.14, 1.47, 0.32], R: [-0.17, 1.22, 0.16], ty: -1.0, tx: 0.16, hy: 0.7 }, giu, { z: 0.18 })));
+    m.set(cp[2][0], v({ y: 0.94, z: 0.04, tx: 0.02, ty: -0.2, hy: 0.2, L: [0.14, 1.36, 0.36], R: [-0.2, 1.2, 0.22], f: [0.07, 0.077, 0], g: [-0.1, 0.72, 0.28], pr: 0.35 })); m.set(cp[2][1], v({ y: 0.965, z: 0.05, bx: -0.3, tx: -0.2, ty: 0.1, hx: 0.26, hy: -0.02, L: [0.24, 1.26, 0.22], R: [-0.36, 1.1, -0.04], f: [0.07, 0.077, -0.04], g: [-0.04, 1.34, 0.86], pr: 0.8 }));
+    // Extrabeat: pugni a catena
+    m.set(speciali.extra0, v(Object.assign({ R: [-0.03, 1.4, 0.72], L: [0.08, 1.3, 0.28], ty: 0.35, tx: 0.16, hy: -0.2 }, giu))); m.set(speciali.extra1, v(Object.assign({ L: [0.03, 1.42, 0.72], R: [-0.08, 1.3, 0.28], ty: -0.6, tx: 0.16, hy: 0.45 }, giu)));
+    m.set(speciali.ambraC, gu); m.set(a.vince, conserte); ['carica', 'calcia', 'volante', 'spazza0', 'spazza1'].forEach(function (n) { m.set(a[n], k[n]); });
+    m.set(ritratti.cappels, v({ y: 0.91, z: 0, tx: -0.03, ty: 0.12, hx: 0.07, hy: -0.3, L: [-0.07, 1.2, 0.25], R: [0.07, 1.14, 0.23], f: [0.14, 0.077, 0.07], g: [-0.14, 0.077, -0.06] })); mostra.cappels = [conserte, polso]; return { pose: m, conserte: conserte, polso: polso };
+  })();
+  // White Panther (il costume della Patatrakasa): pugni e calci al posto della bottiglia, sempre piu' sciolti
+  const pantera = (function () {
+    const v = function (o) { return g('patryk', Object.assign({ z: 0.02, tx: 0.08, a: 0, b: 0 }, o)); }, giu = { f: [0.13, 0.077, 0.44], g: [-0.14, 0.077, -0.33], y: 0.825, z: 0.08 }, m = new Map(), c = C.patryk, a = A.patryk, k = A.kiai;
+    const eroe = v({ y: 0.91, z: 0, tx: -0.06, ty: 0.1, hx: 0.02, hy: 0.15, L: [0.27, 1.02, 0.1], R: [-0.27, 1.02, 0.1], f: [0.16, 0.077, 0.07], g: [-0.16, 0.077, -0.05] });
+    m.set(guardia.patryk, v({ y: 0.85, ty: -0.55, hx: 0.08, hy: 0.45, L: [0.08, 1.38, 0.4], R: [-0.13, 1.26, 0.24], f: [0.12, 0.077, 0.28], g: [-0.13, 0.077, -0.26] }));
+    // diretto, gancio, calcio girato
+    m.set(c[0][0], v({ R: [-0.22, 1.24, 0.02], ty: -0.8 })); m.set(c[0][1], v(Object.assign({ R: [-0.01, 1.42, 0.75], L: [0.14, 1.3, 0.2], ty: 0.5, tx: 0.16, hy: -0.35, pr: -0.45 }, giu)));
+    m.set(c[1][0], v({ L: [0.4, 1.34, 0.06], ty: 0.6, hy: -0.4 })); m.set(c[1][1], v(Object.assign({ L: [-0.02, 1.46, 0.62], R: [-0.18, 1.22, 0.16], ty: -0.75, tx: 0.12, hy: 0.6 }, giu)));
+    const su0 = v({ y: 0.93, z: 0.04, ty: 0.1, hy: 0, L: [0.16, 1.34, 0.32], R: [-0.24, 1.18, 0.18], f: [0.07, 0.077, 0], g: [-0.22, 0.7, 0.2], pr: 0.35 }), su1 = v({ y: 0.965, z: 0.05, bx: -0.26, tx: -0.24, ty: 0.45, hx: 0.26, hy: -0.35, L: [0.3, 1.24, 0.1], R: [-0.4, 1.08, -0.02], f: [0.07, 0.077, -0.04], g: [-0.02, 1.32, 0.85], pr: 0.75 });
+    m.set(c[2][0], su0); m.set(c[2][1], su1); m.set(sventole[2][0], su0); m.set(sventole[2][1], v({ y: 0.985, z: 0.06, bx: -0.34, tx: -0.42, ty: 0.55, tz: -0.12, hx: 0.36, hy: -0.4, L: [0.46, 1.36, 0.08], R: [-0.5, 1.2, -0.1], f: [0.08, 0.077, -0.05], g: [0.02, 1.42, 0.84], pr: 0.8 }));
+    ['carica', 'calcia', 'volante', 'spazza0', 'spazza1'].forEach(function (n) { m.set(a[n], k[n]); }); m.set(brillo[0].ritr, eroe); m.set(mostra.patryk[0], eroe);
+    return { pose: m };
+  })();
+  return { pantera: pantera, vella: vella, balli: balli, mostra: mostra, brillo: brillo, nudo: nudo, ritratti: ritratti, N: N, K: K, guardia: guardia, colpi: C, parata: parata, altre: A, speciali: speciali };
 })();
